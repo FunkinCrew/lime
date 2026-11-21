@@ -470,6 +470,7 @@
 #define SDL_POWER_MACOSX 1			  /**< macOS power management */
 #define SDL_SENSOR_DUMMY 1			  /**< Dummy sensor driver (no native support) */
 #define SDL_VIDEO_DRIVER_COCOA 1	  /**< Cocoa video driver */
+#define SDL_VIDEO_METAL 1          /**< Metal support */
 #define SDL_VIDEO_OPENGL 1			  /**< OpenGL support */
 #define SDL_VIDEO_OPENGL_CGL 1		  /**< Core Graphics Layer (CGL) OpenGL support */
 /** @} */
@@ -499,6 +500,7 @@
 #endif
 
 #define SDL_VIDEO_DRIVER_UIKIT 1 /**< UIKit video driver */
+#define SDL_VIDEO_METAL 1		 /**< Metal support */
 #define SDL_VIDEO_OPENGL_ES2 1	 /**< OpenGL ES 2.0 support */
 /** @} */
 
@@ -546,6 +548,10 @@
 #define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_CURSOR "libwayland-cursor.so.0" /**< Wayland cursor library */
 #define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_EGL "libwayland-egl.so.1"		 /**< Wayland EGL library */
 #define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_LIBDECOR "libdecor-0.so.0"		 /**< Wayland client-side decorations library */
+#define HAVE_LIBDECOR_H 1
+#define SDL_LIBDECOR_VERSION_MAJOR 0
+#define SDL_LIBDECOR_VERSION_MINOR 2
+#define SDL_LIBDECOR_VERSION_PATCH 5
 #define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_XKBCOMMON "libxkbcommon.so.0"	 /**< Wayland keymap library */
 
 /**
