@@ -19,7 +19,7 @@ abstract MALoshelfNode(MANode) from MANode to MANode
 		return null;
 	}
 
-	public function reinit(pConfig:MALoshelfNodeConfig)
+	public function reinit(pConfig:MALoshelfNodeConfig):MAResult
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return pConfig != null ? NativeCFFI.lime_ma_loshelf_node_reinit(pConfig.toDynamicObject(), this) : MAResult.INVALID_ARGS;

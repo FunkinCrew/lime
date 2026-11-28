@@ -19,7 +19,7 @@ abstract MAHpfNode(MANode) from MANode to MANode
 		return null;
 	}
 
-	public function reinit(pConfig:MAHpfNodeConfig)
+	public function reinit(pConfig:MAHpfNodeConfig):MAResult
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return pConfig != null ? NativeCFFI.lime_ma_hpf_node_reinit(pConfig.toDynamicObject(), this) : MAResult.INVALID_ARGS;

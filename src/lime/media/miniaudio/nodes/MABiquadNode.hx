@@ -19,7 +19,7 @@ abstract MABiquadNode(MANode) from MANode to MANode
 		return null;
 	}
 
-	public function reinit(pConfig:MABiquadNodeConfig)
+	public function reinit(pConfig:MABiquadNodeConfig):MAResult
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return pConfig != null ? NativeCFFI.lime_ma_biquad_node_reinit(pConfig.toDynamicObject(), this) : MAResult.INVALID_ARGS;

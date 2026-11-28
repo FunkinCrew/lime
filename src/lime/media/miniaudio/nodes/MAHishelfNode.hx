@@ -19,7 +19,7 @@ abstract MAHishelfNode(MANode) from MANode to MANode
 		return null;
 	}
 
-	public function reinit(pConfig:MAHishelfNodeConfig)
+	public function reinit(pConfig:MAHishelfNodeConfig):MAResult
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return pConfig != null ? NativeCFFI.lime_ma_hishelf_node_reinit(pConfig.toDynamicObject(), this) : MAResult.INVALID_ARGS;
