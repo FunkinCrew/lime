@@ -1477,6 +1477,66 @@ namespace lime
 		}
 	}
 
+	void lime_ma_reverb_node_set_room_size(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_room_size((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_room_size(value pReverbNode)
+	{
+		return ma_reverb_node_get_room_size((ma_reverb_node *)val_data(pReverbNode));
+	}
+
+	void lime_ma_reverb_node_set_damping(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_damping((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_damping(value pReverbNode)
+	{
+		return ma_reverb_node_get_damping((ma_reverb_node *)val_data(pReverbNode));
+	}
+
+	void lime_ma_reverb_node_set_width(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_width((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_width(value pReverbNode)
+	{
+		return ma_reverb_node_get_width((ma_reverb_node *)val_data(pReverbNode));
+	}
+
+	void lime_ma_reverb_node_set_wet(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_wet((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_wet(value pReverbNode)
+	{
+		return ma_reverb_node_get_wet((ma_reverb_node *)val_data(pReverbNode));
+	}
+
+	void lime_ma_reverb_node_set_dry(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_dry((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_dry(value pReverbNode)
+	{
+		return ma_reverb_node_get_dry((ma_reverb_node *)val_data(pReverbNode));
+	}
+
+	void lime_ma_reverb_node_set_mode(value pReverbNode, double value)
+	{
+		ma_reverb_node_set_mode((ma_reverb_node *)val_data(pReverbNode), value);
+	}
+
+	double lime_ma_reverb_node_get_mode(value pReverbNode)
+	{
+		return ma_reverb_node_get_mode((ma_reverb_node *)val_data(pReverbNode));
+	}
+
 	void gc_ma_vocoder_node(value handle)
 	{
 		ma_vocoder_node *vocoderNode = (ma_vocoder_node *)val_data(handle);
@@ -2675,6 +2735,18 @@ namespace lime
 	DEFINE_PRIME1v(lime_ma_ltrim_node_uninit);
 	DEFINE_PRIME2(lime_ma_reverb_node_init);
 	DEFINE_PRIME1v(lime_ma_reverb_node_uninit);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_room_size);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_room_size);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_damping);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_damping);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_width);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_width);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_wet);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_wet);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_dry);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_dry);
+	DEFINE_PRIME2v(lime_ma_reverb_node_set_mode);
+	DEFINE_PRIME1(lime_ma_reverb_node_get_mode);
 	DEFINE_PRIME2(lime_ma_vocoder_node_init);
 	DEFINE_PRIME1v(lime_ma_vocoder_node_uninit);
 	DEFINE_PRIME1(lime_ma_engine_init);
