@@ -120,6 +120,16 @@ class AudioSource
 		__backend.stop();
 	}
 
+	public function addFilter(filter:AudioFilter):Bool
+	{
+		return __backend.addFilter(filter);
+	}
+
+	public function removeFilter(filter:AudioFilter):Void
+	{
+		__backend.removeFilter(filter);
+	}
+
 	#if lime_miniaudio
 	public function addPreRingBuffer(rb:MAAudioRingBuffer):Bool
 	{

@@ -4,17 +4,20 @@ package lime._internal.backend.native;
 import cpp.Pointer;
 #end
 
+import lime.media.AudioFilter;
 import lime.media.AudioManager;
 import lime.media.AudioSource;
 import lime.media.miniaudio.MAAudioBuffer;
 import lime.media.miniaudio.MAAudioBufferConfig;
 import lime.media.miniaudio.MAAudioRingBuffer;
+import lime.media.miniaudio.MANode;
 import lime.media.miniaudio.MASound;
 import lime.media.miniaudio.MASoundConfig;
 
 @:access(lime.media.AudioBuffer)
 class NativeAudioSource
 {
+	private var filters:Array<AudioFilter> = [];
 	private var preRingBuffers:Array<MAAudioRingBuffer> = [];
 	private var postRingBuffers:Array<MAAudioRingBuffer> = [];
 	private var buffer:MAAudioBuffer;
@@ -36,6 +39,18 @@ class NativeAudioSource
 
 			parent.buffer.__audioSources.remove(parent);
 		}
+
+		for (filter in filters)
+		{
+			final filterNode:MANode = filter.node;
+
+			if (filterNode != null)
+			{
+				filterNode.detach_output_bus(0);
+			}
+		}
+
+		filters = [];
 
 		if (buffer != null)
 		{
@@ -111,6 +126,11 @@ class NativeAudioSource
 					handle.add_tap(ringBuffer, true);
 				}
 
+				if (filters.length > 0)
+				{
+					rebuildFilterChain();
+				}
+
 				parent.buffer.__audioSources.push(parent);
 			}
 		}
@@ -139,6 +159,45 @@ class NativeAudioSource
 			handle.stop();
 
 			handle.seek_to_pcm_frame(0);
+		}
+	}
+
+	public function addFilter(filter:AudioFilter):Bool
+	{
+		if (filter == null)
+		{
+			return false;
+		}
+
+		if (!filters.contains(filter))
+		{
+			filters.push(filter);
+
+			if (!rebuildFilterChain())
+			{
+				filters.remove(filter);
+
+				rebuildFilterChain();
+
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	public function removeFilter(filter:AudioFilter):Void
+	{
+		if (filter != null && filters.remove(filter))
+		{
+			rebuildFilterChain();
+
+			final filterNode:MANode = filter.node;
+
+			if (filterNode != null)
+			{
+				filterNode.detach_output_bus(0);
+			}
 		}
 	}
 
@@ -188,6 +247,60 @@ class NativeAudioSource
 				handle.remove_tap(rb, true);
 			}
 		}
+	}
+
+	private function rebuildFilterChain():Bool
+	{
+		if (handle != null)
+		{
+			final endpoint:MANode = AudioManager.engine.get_endpoint();
+
+			if (endpoint == null)
+			{
+				return false;
+			}
+
+			final chain:Array<MANode> = [handle];
+
+			for (filter in filters)
+			{
+				if (filter == null)
+				{
+					continue;
+				}
+
+				final filterNode:MANode = filter.node;
+
+				if (filterNode != null && !chain.contains(filterNode))
+				{
+					chain.push(filterNode);
+				}
+			}
+
+			chain.push(endpoint);
+
+			final chains:Int = chain.length - 1;
+
+			for (i in 0...chains)
+			{
+				chain[i].detach_output_bus(0);
+			}
+
+			for (i in 0...chains)
+			{
+				if (chain[i].attach_output_bus(0, chain[i + 1], 0) != SUCCESS)
+				{
+					for (j in 0...i)
+					{
+						chain[j].detach_output_bus(0);
+					}
+
+					return false;
+				}
+			}
+		}
+
+		return true;
 	}
 
 	// Event Handlers

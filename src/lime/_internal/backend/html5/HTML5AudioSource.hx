@@ -1,5 +1,6 @@
 package lime._internal.backend.html5;
 
+import lime.media.AudioFilter;
 import lime.media.AudioBuffer;
 import lime.media.AudioSource;
 import lime.media.howlerjs.Howl;
@@ -146,6 +147,17 @@ class HTML5AudioSource
 		}
 
 		time = 0;
+	}
+
+	public function addFilter(filter:AudioFilter):Bool
+	{
+		// TODO: Implement audio filters on HTML5
+		return false;
+	}
+
+	public function removeFilter(filter:AudioFilter):Void
+	{
+		// TODO: Implement audio filters on HTML5
 	}
 
 	private function waitForLoad(howl:Howl):Void
