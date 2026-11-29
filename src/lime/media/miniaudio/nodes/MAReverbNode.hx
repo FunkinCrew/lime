@@ -38,7 +38,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_room_size(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
@@ -54,7 +54,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_damping(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
@@ -70,7 +70,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_width(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
@@ -86,7 +86,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_wet(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
@@ -102,7 +102,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_dry(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
@@ -118,7 +118,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		return NativeCFFI.lime_ma_reverb_node_get_mode(this);
 		#else
-		return 0.0;
+		return 0;
 		#end
 	}
 
