@@ -20,7 +20,8 @@
 #include <extras/decoders/libopus/miniaudio_libopus.c>
 #include <extras/decoders/libvorbis/miniaudio_libvorbis.c>
 
-// Reverb node
+// Bridge and Reverb nodes
+#include <extras/nodes/bridge/miniaudio_bridge_node.c>
 #include <extras/nodes/reverb/miniaudio_reverb_node.c>
 
 namespace lime
@@ -1377,6 +1378,65 @@ namespace lime
 		return ma_delay_node_get_decay((ma_delay_node *)val_data(pDelayNode));
 	}
 
+	void gc_ma_bridge_node(value handle)
+	{
+		ma_bridge_node *bridgeNode = (ma_bridge_node *)val_data(handle);
+
+		if (bridgeNode)
+		{
+			ma_bridge_node_uninit(bridgeNode, NULL);
+
+			delete bridgeNode;
+		}
+	}
+
+	value lime_ma_bridge_node_init(value pNodeGraph, value pConfig)
+	{
+		ma_bridge_node_config bridgeNodeConfig;
+
+		bridgeNodeConfig.nodeConfig = ma_node_config_init();
+		bridgeNodeConfig.channels = val_int(val_field(pConfig, val_id("channels")));
+		bridgeNodeConfig.sampleRate = val_int(val_field(pConfig, val_id("sampleRate")));
+		bridgeNodeConfig.sizeInFrames = val_int(val_field(pConfig, val_id("sizeInFrames")));
+		bridgeNodeConfig.prefillFrames = val_int(val_field(pConfig, val_id("prefillFrames")));
+		bridgeNodeConfig.bypassOnUnderrun = val_bool(val_field(pConfig, val_id("bypassOnUnderrun")));
+
+		ma_bridge_node *bridgeNode = new ma_bridge_node();
+
+		if (ma_bridge_node_init((ma_node_graph *)val_data(pNodeGraph), &bridgeNodeConfig, NULL, bridgeNode) != MA_SUCCESS)
+		{
+			delete bridgeNode;
+
+			return alloc_null();
+		}
+
+		return CFFIPointer(bridgeNode, gc_ma_bridge_node);
+	}
+
+	void lime_ma_bridge_node_uninit(value pBridgeNode)
+	{
+		ma_bridge_node *bridgeNode = (ma_bridge_node *)val_data(pBridgeNode);
+
+		if (bridgeNode)
+		{
+			ma_bridge_node_uninit(bridgeNode, NULL);
+
+			free_abstract(pBridgeNode);
+
+			delete bridgeNode;
+		}
+	}
+
+	value lime_ma_bridge_node_get_input_ring_buffer(value pBridgeNode)
+	{
+		return CFFIPointer(ma_bridge_node_get_input_ring_buffer((ma_bridge_node *)val_data(pBridgeNode)), NULL);
+	}
+
+	value lime_ma_bridge_node_get_output_ring_buffer(value pBridgeNode)
+	{
+		return CFFIPointer(ma_bridge_node_get_output_ring_buffer((ma_bridge_node *)val_data(pBridgeNode)), NULL);
+	}
+
 	void gc_ma_reverb_node(value handle)
 	{
 		ma_reverb_node *reverbNode = (ma_reverb_node *)val_data(handle);
@@ -2635,6 +2695,10 @@ namespace lime
 	DEFINE_PRIME1v(lime_ma_delay_node_uninit);
 	DEFINE_PRIME2v(lime_ma_delay_node_set_decay);
 	DEFINE_PRIME1(lime_ma_delay_node_get_decay);
+	DEFINE_PRIME2(lime_ma_bridge_node_init);
+	DEFINE_PRIME1v(lime_ma_bridge_node_uninit);
+	DEFINE_PRIME1(lime_ma_bridge_node_get_input_ring_buffer);
+	DEFINE_PRIME1(lime_ma_bridge_node_get_output_ring_buffer);
 	DEFINE_PRIME2(lime_ma_reverb_node_init);
 	DEFINE_PRIME1v(lime_ma_reverb_node_uninit);
 	DEFINE_PRIME2v(lime_ma_reverb_node_set_room_size);
