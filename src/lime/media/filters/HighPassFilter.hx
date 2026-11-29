@@ -18,9 +18,14 @@ class HighPassFilter implements AudioFilter
 
 	#if lime_miniaudio
 	/**
-		The underlying `MANode` of this filter, which is used to connect it to other nodes in the audio graph.
+		The node that receives audio from the previous filter or the sound.
 	**/
-	public var node(get, never):MANode;
+	public var inputNode(get, never):MANode;
+
+	/**
+		The node that sends audio to the next filter or the engine endpoint.
+	**/
+	public var outputNode(get, never):MANode;
 
 	@:noCompletion private var __hpfNodeConfig:MAHpfNodeConfig;
 	@:noCompletion private var __hpfNode:MAHpfNode;
@@ -73,7 +78,12 @@ class HighPassFilter implements AudioFilter
 
 	// Get & Set Methods
 	#if lime_miniaudio
-	@:noCompletion private function get_node():MANode
+	@:noCompletion private function get_inputNode():MANode
+	{
+		return __hpfNode;
+	}
+
+	@:noCompletion private function get_outputNode():MANode
 	{
 		return __hpfNode;
 	}

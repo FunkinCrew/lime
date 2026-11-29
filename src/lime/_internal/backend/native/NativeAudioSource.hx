@@ -42,11 +42,11 @@ class NativeAudioSource
 
 		for (filter in filters)
 		{
-			final filterNode:MANode = filter.node;
+			final outputNode:MANode = filter.outputNode;
 
-			if (filterNode != null)
+			if (outputNode != null)
 			{
-				filterNode.detach_output_bus(0);
+				outputNode.detach_output_bus(0);
 			}
 		}
 
@@ -192,11 +192,11 @@ class NativeAudioSource
 		{
 			rebuildFilterChain();
 
-			final filterNode:MANode = filter.node;
+			final outputNode:MANode = filter.outputNode;
 
-			if (filterNode != null)
+			if (outputNode != null)
 			{
-				filterNode.detach_output_bus(0);
+				outputNode.detach_output_bus(0);
 			}
 		}
 	}
@@ -260,39 +260,39 @@ class NativeAudioSource
 				return false;
 			}
 
-			final chain:Array<MANode> = [handle];
+			final active:Array<AudioFilter> = [];
 
 			for (filter in filters)
 			{
-				if (filter == null)
+				if (filter != null && filter.inputNode != null && filter.outputNode != null && !active.contains(filter))
 				{
-					continue;
-				}
-
-				final filterNode:MANode = filter.node;
-
-				if (filterNode != null && !chain.contains(filterNode))
-				{
-					chain.push(filterNode);
+					active.push(filter);
 				}
 			}
 
-			chain.push(endpoint);
+			final sources:Array<MANode> = [handle];
+			final targets:Array<MANode> = [];
 
-			final chains:Int = chain.length - 1;
-
-			for (i in 0...chains)
+			for (filter in active)
 			{
-				chain[i].detach_output_bus(0);
+				targets.push(filter.inputNode);
+				sources.push(filter.outputNode);
 			}
 
-			for (i in 0...chains)
+			targets.push(endpoint);
+
+			for (source in sources)
 			{
-				if (chain[i].attach_output_bus(0, chain[i + 1], 0) != SUCCESS)
+				source.detach_output_bus(0);
+			}
+
+			for (i in 0...sources.length)
+			{
+				if (sources[i].attach_output_bus(0, targets[i], 0) != SUCCESS)
 				{
 					for (j in 0...i)
 					{
-						chain[j].detach_output_bus(0);
+						sources[j].detach_output_bus(0);
 					}
 
 					return false;
