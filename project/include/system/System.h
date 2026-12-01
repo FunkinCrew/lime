@@ -16,13 +16,6 @@ namespace lime
 		USER
 	};
 
-	enum SystemTheme
-	{
-		UNKNOWN,
-		LIGHT,
-		DARK
-	};
-
 	class System
 	{
 	  public:
@@ -42,7 +35,9 @@ namespace lime
 
 		static double GetTimer();
 
-		static SystemTheme GetTheme();
+		static int GetTheme();
+
+		static value GetPowerInfo();
 
 		static void OpenFile(const char *path);
 		static void OpenURL(const char *url, const char *target);

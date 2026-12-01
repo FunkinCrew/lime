@@ -368,9 +368,24 @@ namespace lime
 		return SDL_GetTicksNS();
 	}
 
-	SystemTheme System::GetTheme()
+	int System::GetTheme()
 	{
-		return (SystemTheme)SDL_GetSystemTheme();
+		return SDL_GetSystemTheme();
+	}
+
+	value System::GetPowerInfo()
+	{
+		int percent = 0;
+
+		SDL_PowerState state = SDL_GetPowerInfo(NULL, &percent);
+
+		value powerInfo = alloc_empty_object();
+
+		alloc_field(powerInfo, val_id("percent"), alloc_int(percent));
+
+		alloc_field(powerInfo, val_id("state"), alloc_int(state));
+
+		return powerInfo;
 	}
 
 	void System::OpenFile(const char *path)

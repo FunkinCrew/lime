@@ -115,6 +115,7 @@ class NativeCFFI
 	private static final lime_system_get_preferred_locales = Prime.load("lime", "lime_system_get_preferred_locales", "o");
 	private static final lime_system_get_timer = Prime.load("lime", "lime_system_get_timer", "d");
 	private static final lime_system_get_theme = Prime.load("lime", "lime_system_get_theme", "i");
+	private static final lime_system_get_power_info = Prime.load("lime", "lime_system_get_power_info", "o");
 	private static final lime_system_open_file = Prime.load("lime", "lime_system_open_file", "sv");
 	private static final lime_system_open_url = Prime.load("lime", "lime_system_open_url", "ssv");
 	private static final lime_text_event_manager_register = Prime.load("lime", "lime_text_event_manager_register", "oov");
@@ -276,6 +277,7 @@ class NativeCFFI
 	private static final lime_system_get_platform_version = CFFI.load("lime", "lime_system_get_platform_version", 0);
 	private static final lime_system_get_timer = CFFI.load("lime", "lime_system_get_timer", 0);
 	private static final lime_system_get_theme = CFFI.load("lime", "lime_system_get_theme", 0);
+	private static final lime_system_get_power_info = CFFI.load("lime", "lime_system_get_power_info", 0);
 	private static final lime_system_open_file = CFFI.load("lime", "lime_system_open_file", 1);
 	private static final lime_system_open_url = CFFI.load("lime", "lime_system_open_url", 2);
 	private static final lime_system_get_preferred_locales = CFFI.load("lime", "lime_system_get_preferred_locales", 0);
