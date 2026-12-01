@@ -2,7 +2,7 @@ package lime.ui;
 
 import lime._internal.backend.native.NativeCFFI;
 import lime.app.Event;
-import lime.system.CFFI;
+import lime.system.PowerInfo;
 
 @:access(lime._internal.backend.native.NativeCFFI)
 class Joystick
@@ -27,6 +27,23 @@ class Joystick
 	{
 		this.id = id;
 		connected = true;
+	}
+
+	public function getPowerInfo():PowerInfo
+	{
+		#if (lime_cffi && !macro)
+		var result:Dynamic = NativeCFFI.lime_joystick_get_power_info(this.id);
+
+		if (result != null)
+		{
+			var powerInfo:PowerInfo = new PowerInfo();
+			powerInfo.percent = result.percent;
+			powerInfo.state = result.state;
+			return powerInfo;
+		}
+		#end
+
+		return null;
 	}
 
 	public function rumble(lowFrequencyRumble:Float, highFrequencyRumble:Float, duration:Int):Void

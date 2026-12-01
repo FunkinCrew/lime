@@ -55,6 +55,26 @@ namespace lime
 		return SDL_GetJoystickName(it->second);
 	}
 
+	value Joystick::GetPowerInfo(int id)
+	{
+		auto it = joysticks.find(id);
+
+		if (it == joysticks.end())
+			return alloc_null();
+
+		int percent = 0;
+
+		SDL_PowerState state = SDL_GetJoystickPowerInfo(it->second, &percent);
+
+		value powerInfo = alloc_empty_object();
+
+		alloc_field(powerInfo, val_id("percent"), alloc_int(percent));
+
+		alloc_field(powerInfo, val_id("state"), alloc_int(state));
+
+		return powerInfo;
+	}
+
 	int Joystick::GetNumAxes(int id)
 	{
 		auto it = joysticks.find(id);

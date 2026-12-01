@@ -762,6 +762,11 @@ namespace lime
 		return name ? alloc_string(name) : alloc_null();
 	}
 
+	value lime_joystick_get_power_info(int id)
+	{
+		return Joystick::GetPowerInfo(id);
+	}
+
 	int lime_joystick_get_num_axes(int id)
 	{
 		return Joystick::GetNumAxes(id);
@@ -1805,6 +1810,7 @@ namespace lime
 	DEFINE_PRIME2v(lime_joystick_event_manager_register);
 	DEFINE_PRIME1(lime_joystick_get_device_guid);
 	DEFINE_PRIME1(lime_joystick_get_device_name);
+	DEFINE_PRIME1(lime_joystick_get_power_info);
 	DEFINE_PRIME1(lime_joystick_get_num_axes);
 	DEFINE_PRIME1(lime_joystick_get_num_buttons);
 	DEFINE_PRIME1(lime_joystick_get_num_hats);
