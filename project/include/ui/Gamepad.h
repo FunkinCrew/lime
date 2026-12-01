@@ -1,5 +1,7 @@
 #pragma once
 
+#include <system/CFFI.h>
+
 namespace lime
 {
 
@@ -11,6 +13,7 @@ namespace lime
 		static void AddMapping(const char *content);
 		static char *GetDeviceGUID(int id);
 		static const char *GetDeviceName(int id);
+		static value GetPowerInfo(int id);
 		static void Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
 		static void SetLED(int id, int red, int green, int blue);
 	};

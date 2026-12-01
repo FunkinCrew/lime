@@ -59,6 +59,7 @@ class NativeCFFI
 	private static final lime_gamepad_add_mappings = Prime.load("lime", "lime_gamepad_add_mappings", "ov");
 	private static final lime_gamepad_get_device_guid = Prime.load("lime", "lime_gamepad_get_device_guid", "io");
 	private static final lime_gamepad_get_device_name = Prime.load("lime", "lime_gamepad_get_device_name", "io");
+	private static final lime_gamepad_get_power_info = Prime.load("lime", "lime_gamepad_get_power_info", "io");
 	private static final lime_gamepad_rumble = Prime.load("lime", "lime_gamepad_rumble", "iddiv");
 	private static final lime_gamepad_set_led = Prime.load("lime", "lime_gamepad_set_led", "iiiiv");
 	private static final lime_gamepad_event_manager_register = Prime.load("lime", "lime_gamepad_event_manager_register", "oov");
@@ -222,6 +223,7 @@ class NativeCFFI
 	private static final lime_gamepad_add_mappings = CFFI.load("lime", "lime_gamepad_add_mappings", 1);
 	private static final lime_gamepad_get_device_guid = CFFI.load("lime", "lime_gamepad_get_device_guid", 1);
 	private static final lime_gamepad_get_device_name = CFFI.load("lime", "lime_gamepad_get_device_name", 1);
+	private static final lime_gamepad_get_power_info = CFFI.load("lime", "lime_gamepad_get_power_info", 1);
 	private static final lime_gamepad_rumble = CFFI.load("lime", "lime_gamepad_rumble", 4);
 	private static final lime_gamepad_set_led = CFFI.load("lime", "lime_gamepad_set_led", 4);
 	private static final lime_gamepad_event_manager_register = CFFI.load("lime", "lime_gamepad_event_manager_register", 2);

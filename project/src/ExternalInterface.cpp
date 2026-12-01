@@ -631,6 +631,11 @@ namespace lime
 		return name ? alloc_string(name) : alloc_null();
 	}
 
+	value lime_gamepad_get_power_info(int id)
+	{
+		return Gamepad::GetPowerInfo(id);
+	}
+
 	void lime_gamepad_rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
 	{
 		Gamepad::Rumble(id, lowFrequencyRumble, highFrequencyRumble, duration);
@@ -1788,6 +1793,7 @@ namespace lime
 	DEFINE_PRIME2v(lime_gamepad_event_manager_register);
 	DEFINE_PRIME1(lime_gamepad_get_device_guid);
 	DEFINE_PRIME1(lime_gamepad_get_device_name);
+	DEFINE_PRIME1(lime_gamepad_get_power_info);
 	DEFINE_PRIME4v(lime_gamepad_rumble);
 	DEFINE_PRIME4v(lime_gamepad_set_led);
 	DEFINE_PRIME2(lime_gzip_compress);

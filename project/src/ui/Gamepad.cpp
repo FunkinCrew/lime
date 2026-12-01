@@ -63,6 +63,26 @@ namespace lime
 		return SDL_GetGamepadName(it->second);
 	}
 
+	value Gamepad::GetPowerInfo(int id)
+	{
+		auto it = gameControllers.find(id);
+
+		if (it == gameControllers.end())
+			return alloc_null();
+
+		int percent = 0;
+
+		SDL_PowerState state = SDL_GetGamepadPowerInfo(it->second, &percent);
+
+		value powerInfo = alloc_empty_object();
+
+		alloc_field(powerInfo, val_id("percent"), alloc_int(percent));
+
+		alloc_field(powerInfo, val_id("state"), alloc_int(state));
+
+		return powerInfo;
+	}
+
 	void Gamepad::Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
 	{
 		auto it = gameControllers.find(id);
