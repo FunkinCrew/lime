@@ -33,8 +33,6 @@
 #include <system/CFFI.h>
 #include <system/CFFIPointer.h>
 #include <system/Clipboard.h>
-#include <system/Endian.h>
-#include <system/FileWatcher.h>
 #include <system/JNI.h>
 #include <system/System.h>
 #include <text/Font.h>

@@ -7,13 +7,7 @@ namespace lime
 
 	char *Clipboard::GetText()
 	{
-		System::GCEnterBlocking();
-
-		char *text = SDL_GetClipboardText();
-
-		System::GCExitBlocking();
-
-		return text;
+		return SDL_GetClipboardText();
 	}
 
 	bool Clipboard::HasText()

@@ -26,12 +26,6 @@ namespace lime
 	class System
 	{
 	  public:
-		static void GCEnterBlocking();
-		static void GCExitBlocking();
-
-		static void GCTryEnterBlocking();
-		static void GCTryExitBlocking();
-
 		static char *GetDeviceModel();
 		static char *GetDeviceVendor();
 		static char *GetPlatformLabel();

@@ -23,26 +23,6 @@
 namespace lime
 {
 
-	void System::GCEnterBlocking()
-	{
-		gc_enter_blocking();
-	}
-
-	void System::GCExitBlocking()
-	{
-		gc_exit_blocking();
-	}
-
-	void System::GCTryEnterBlocking()
-	{
-		gc_try_blocking();
-	}
-
-	void System::GCTryExitBlocking()
-	{
-		gc_try_unblocking();
-	}
-
 #ifdef HX_WINDOWS
 	char *GetWMIValue(BSTR query, BSTR field)
 	{
@@ -183,8 +163,6 @@ namespace lime
 	{
 		char *result = nullptr;
 
-		System::GCEnterBlocking();
-
 		switch (type)
 		{
 			case APPLICATION:
@@ -217,8 +195,6 @@ namespace lime
 				break;
 			}
 		}
-
-		System::GCExitBlocking();
 
 		return result;
 	}
