@@ -10,7 +10,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: recursive
 
       - name: Setup Haxe
         uses: krdlab/setup-haxe@v2
@@ -37,11 +37,6 @@ jobs:
           haxelib dev lime ${{ github.workspace }}
           haxelib run lime config ANDROID_NDK_ROOT ${{ steps.setup-ndk.outputs.ndk-path }} -nocffi
           haxelib run lime config ANDROID_SETUP true -nocffi
-
-      - name: Update SDL_image's submodules
-        run: |
-          cd ./project/lib/sdl_image
-          git submodule update --init --recursive --force
 
       - name: Remove Previous NDLLs
         run: |
