@@ -23,6 +23,11 @@ import sys.thread.Thread;
 **/
 class BridgeFilter implements AudioFilter
 {
+	/**
+		How many frames the buffer holds and how many are read from the input ring buffer per pass.
+	**/
+	@:noCompletion private static inline final FRAME_COUNT:Int = 512;
+
 	#if lime_miniaudio
 	/**
 		The node that receives audio from the previous filter or the sound.
@@ -70,7 +75,7 @@ class BridgeFilter implements AudioFilter
 			__processor = processor;
 			__inputRingBuffer = __bridgeNode.get_input_ring_buffer();
 			__outputRingBuffer = __bridgeNode.get_output_ring_buffer();
-			__buffer = new Float32Array(512 * __bridgeNodeConfig.channels);
+			__buffer = new Float32Array(FRAME_COUNT * __bridgeNodeConfig.channels);
 			__running.store(true);
 			__stopLock = new Lock();
 			__thread = Thread.create(__process);
@@ -119,7 +124,7 @@ class BridgeFilter implements AudioFilter
 
 		while (__running.load())
 		{
-			final frames:Int = __inputRingBuffer.read_pcm_frames(#if cpp bufferPtr #else null #end, 512);
+			final frames:Int = __inputRingBuffer.read_pcm_frames(#if cpp bufferPtr #else null #end, FRAME_COUNT);
 
 			if (frames <= 0)
 			{
