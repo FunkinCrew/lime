@@ -2233,9 +2233,9 @@ namespace lime
 		if (rendererName == NULL)
 			return selectedRenderer;
 
-		if (SDL_strcmp(rendererName, "d3d12") == 0)
+		if (SDL_strcmp(rendererName, "direct3d12") == 0)
 			selectedRenderer = bgfx::RendererType::Direct3D12;
-		else if (SDL_strcmp(rendererName, "d3d11") == 0)
+		else if (SDL_strcmp(rendererName, "direct3d11") == 0)
 			selectedRenderer = bgfx::RendererType::Direct3D11;
 		else if (SDL_strcmp(rendererName, "vulkan") == 0)
 			selectedRenderer = bgfx::RendererType::Vulkan;
