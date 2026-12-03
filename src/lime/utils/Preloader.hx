@@ -18,8 +18,6 @@ import lime.utils.Log;
 import js.html.Image;
 import js.html.SpanElement;
 import js.Browser;
-
-import lime.net.HTTPRequest;
 #end
 
 @:access(lime.utils.AssetLibrary)

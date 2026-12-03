@@ -20,8 +20,6 @@ import lime.media.miniaudio.MADataFormat;
 import lime.media.miniaudio.MADecoder;
 import lime.media.miniaudio.MADecoderConfig;
 import lime.media.miniaudio.MAFormat;
-import lime.system.ThreadPool;
-import lime.system.WorkOutput;
 
 #if cpp
 import cpp.Pointer;
@@ -89,8 +87,6 @@ class AudioBuffer
 	@:noCompletion private var __srcObjectURL:String;
 	#end
 	#elseif lime_miniaudio
-	@:noCompletion private static var __localThreadPool:ThreadPool;
-
 	@:noCompletion private var __audioSources:Array<AudioSource>;
 
 	@:noCompletion private var __srcMADecoder:MADecoder;
@@ -262,18 +258,7 @@ class AudioBuffer
 
 		return promise.future;
 		#elseif (lime_cffi && lime_miniaudio && !macro)
-		if (__localThreadPool == null)
-		{
-			__localThreadPool = new ThreadPool(0, 1);
-			__localThreadPool.onComplete.add(localThreadPool_onComplete);
-			__localThreadPool.onError.add(localThreadPool_onError);
-		}
-
-		var promise = new lime.app.Promise<AudioBuffer>();
-
-		__localThreadPool.run(localThreadPool_doWork, {promise: promise, bytes: bytes});
-
-		return promise.future;
+		return Future.ofWork(fromBytes.bind(bytes, false));
 		#else
 		return Future.withValue(null);
 		#end
@@ -319,18 +304,7 @@ class AudioBuffer
 
 		return promise.future;
 		#elseif (lime_cffi && lime_miniaudio && !macro)
-		if (__localThreadPool == null)
-		{
-			__localThreadPool = new ThreadPool(0, 1);
-			__localThreadPool.onComplete.add(localThreadPool_onComplete);
-			__localThreadPool.onError.add(localThreadPool_onError);
-		}
-
-		var promise = new lime.app.Promise<AudioBuffer>();
-
-		__localThreadPool.run(localThreadPool_doWork, {promise: promise, path: path});
-
-		return promise.future;
+		return Future.ofWork(fromFile.bind(path, false));
 		#else
 		return Future.withValue(null);
 		#end
@@ -472,50 +446,6 @@ class AudioBuffer
 		}
 
 		return null;
-	}
-
-	@:noCompletion private static function localThreadPool_doWork(state:Dynamic, output:WorkOutput):Void
-	{
-		var decoder:MADecoder = null;
-
-		if (state.path != null)
-		{
-			decoder = MADecoder.init_file(state.path, MADecoderConfig.init(S16, 0, 0));
-		}
-		else if (state.bytes != null)
-		{
-			decoder = MADecoder.init_memory(state.bytes, MADecoderConfig.init(S16, 0, 0));
-		}
-
-		if (decoder != null)
-		{
-			var audioBuffer:AudioBuffer = __createFromMADecoder(decoder);
-
-			if (audioBuffer != null)
-			{
-				output.sendComplete({
-					state: state,
-					audioBuffer: audioBuffer
-				});
-
-				return;
-			}
-		}
-
-		output.sendError({
-			state: state,
-			message: "Cannot load file: " + state.path
-		});
-	}
-
-	@:noCompletion private static function localThreadPool_onComplete(data:Dynamic):Void
-	{
-		data.state.promise.complete(data.audioBuffer);
-	}
-
-	@:noCompletion private static function localThreadPool_onError(data:Dynamic):Void
-	{
-		data.state.promise.error(data.message);
 	}
 	#end
 

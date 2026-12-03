@@ -9,7 +9,14 @@ import lime._internal.format.GZip;
 import lime._internal.format.LZMA;
 import lime._internal.format.Zlib;
 import lime.app.Future;
-import lime.net.HTTPRequest;
+
+#if (js && html5)
+import js.html.ProgressEvent;
+import js.html.XMLHttpRequest;
+import js.html.XMLHttpRequestResponseType;
+
+import lime.app.Promise;
+#end
 
 @:access(haxe.io.Bytes)
 @:access(lime._internal.backend.native.NativeCFFI)
@@ -111,13 +118,52 @@ abstract Bytes(HaxeBytes) from HaxeBytes to HaxeBytes
 
 	public static function loadFromBytes(bytes:haxe.io.Bytes):Future<Bytes>
 	{
+		#if (js && html5)
 		return Future.withValue(fromBytes(bytes));
+		#else
+		return Future.ofWork(fromBytes.bind(bytes));
+		#end
 	}
 
 	public static function loadFromFile(path:String):Future<Bytes>
 	{
-		var request = new HTTPRequest<Bytes>();
-		return request.load(path);
+		#if (js && html5)
+		var promise:Promise<Bytes> = new Promise<Bytes>();
+
+		var xhr:XMLHttpRequest = new XMLHttpRequest();
+
+		xhr.open("GET", path, true);
+
+		xhr.responseType = XMLHttpRequestResponseType.ARRAYBUFFER;
+
+		xhr.onprogress = function(e:ProgressEvent):Void
+		{
+			promise.progress(Std.int(e.loaded), Std.int(e.total));
+		}
+
+		xhr.onload = function(_):Void
+		{
+			if (xhr.status >= 200 && xhr.status < 400)
+			{
+				promise.complete(Bytes.ofData(xhr.response));
+			}
+			else
+			{
+				promise.error(xhr.status);
+			}
+		}
+
+		xhr.onerror = function(_):Void
+		{
+			promise.error(xhr.status);
+		}
+
+		xhr.send();
+
+		return promise.future;
+		#else
+		return Future.ofWork(fromFile.bind(path));
+		#end
 	}
 
 	public static function ofData(b:BytesData):Bytes

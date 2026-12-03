@@ -25,7 +25,6 @@ import lime.math.ColorMatrix;
 import lime.math.Rectangle;
 import lime.math.RGBA;
 import lime.math.Vector2;
-import lime.net.HTTPRequest;
 import lime.system.CFFI;
 import lime.system.Endian;
 import lime.system.System;
@@ -602,7 +601,7 @@ class Image
 
 		`Image.loadFromFile` works asynchronously, and should
 		behave consistently on all platforms.
-		@param	path	The source file path or URL of an encoded image file
+		@param	path	The source file path
 		@return	A new `Image` instance
 	**/
 	public static function fromFile(path:String):Image
@@ -770,14 +769,7 @@ class Image
 		#if (js && html5 && !display)
 		return HTML5HTTPRequest.loadImage("data:" + type + ";base64," + base64);
 		#else
-		if (base64 != null)
-		{
-			return loadFromBytes(Base64.decode(base64));
-		}
-		else
-		{
-			return cast Future.withError("");
-		}
+		return Future.ofWork(function():Image return fromBytes(Base64.decode(base64)));
 		#end
 	}
 
@@ -791,7 +783,7 @@ class Image
 		if (bytes == null)
 			return Future.withValue(null);
 
-		#if (js && html5)
+		#if (js && html5 && !display)
 		var type = "";
 
 		if (__isPNG(bytes))
@@ -815,19 +807,16 @@ class Image
 			// throw "Image tried to read PNG/JPG Bytes, but found an invalid header.";
 			return Future.withValue(null);
 		}
-		#if !display
+
 		return HTML5HTTPRequest.loadImageFromBytes(bytes, type);
 		#else
-		return loadFromBase64(Base64.encode(bytes), type);
-		#end
-		#else
-		return new Future(fromBytes.bind(bytes), true);
+		return Future.ofWork(fromBytes.bind(bytes));
 		#end
 	}
 
 	/**
-		Creates a new `Image` instance from a file path or URL, loaded asynchronously
-		@param	path	A file path or URL containing an encoded image
+		Creates a new `Image` instance from a file path, loaded asynchronously
+		@param	path	A file path.
 		@return	A `Future` to return a new `Image` instance
 	**/
 	public static function loadFromFile(path:String):Future<Image>
@@ -838,18 +827,7 @@ class Image
 		#if (js && html5 && !display)
 		return HTML5HTTPRequest.loadImage(path);
 		#else
-		var request = new HTTPRequest<Image>();
-		return request.load(path).then(function(image)
-		{
-			if (image != null)
-			{
-				return Future.withValue(image);
-			}
-			else
-			{
-				return cast Future.withError("");
-			}
-		});
+		return Future.ofWork(fromFile.bind(path));
 		#end
 	}
 
