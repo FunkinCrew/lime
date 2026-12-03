@@ -97,6 +97,14 @@ import lime.utils.Log;
 	}
 
 	/**
+		Creates a `Future` that computes its value by running `work` on a background thread where supported.
+	**/
+	public static function ofWork<T>(work:Void->T):Future<T>
+	{
+		return new Future<T>(work, true);
+	}
+
+	/**
 		Create a new `Future` instance based on complete and (optionally) error and/or progress `Event` instances
 	**/
 	public static function ofEvents<T>(onComplete:Event<T->Void>, onError:Event<Dynamic->Void> = null, onProgress:Event<Int->Int->Void> = null):Future<T>

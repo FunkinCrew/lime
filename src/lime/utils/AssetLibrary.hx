@@ -1,13 +1,10 @@
 package lime.utils;
 
-import haxe.io.Path;
-
 import lime.app.Event;
 import lime.app.Future;
 import lime.app.Promise;
 import lime.media.AudioBuffer;
 import lime.graphics.Image;
-import lime.net.HTTPRequest;
 import lime.text.Font;
 import lime.utils.AssetType;
 
@@ -573,15 +570,12 @@ class AssetLibrary
 		}
 		else
 		{
-			var request = new HTTPRequest<String>();
-			var future = request.load(getPath(id));
-			#if (html5 && js)
-			future.onComplete(function(text)
+			return Bytes.loadFromFile(getPath(id)).then(function(bytes)
 			{
+				var text = bytes.getString(0, bytes.length);
 				cachedText.set(id, text);
+				return Future.withValue(text);
 			});
-			#end
-			return future;
 		}
 	}
 
