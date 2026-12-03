@@ -1,6 +1,11 @@
 package lime.utils;
 
+import haxe.ds.List;
 import haxe.ds.ObjectMap;
+
+#if target.threaded
+import sys.thread.Mutex;
+#end
 
 /**
 	A generic object pool for reusing objects.
@@ -24,9 +29,14 @@ import haxe.ds.ObjectMap;
 
 	@:noCompletion private var __inactiveObject0:T;
 	@:noCompletion private var __inactiveObject1:T;
-	@:noCompletion private var __inactiveObjectList:List<T>;
-	@:noCompletion private var __pool:Map<T, Bool>;
+
+	@:noCompletion private var __inactiveObjectList:List<T> = new List<T>();
+	@:noCompletion private var __pool:ObjectMap<Dynamic, Bool> = new ObjectMap();
 	@:noCompletion private var __size:Null<Int>;
+
+	#if target.threaded
+	@:noCompletion private final __mutex:Mutex = new Mutex();
+	#end
 
 	/**
 		Creates a new ObjectPool instance.
@@ -37,14 +47,11 @@ import haxe.ds.ObjectMap;
 	**/
 	public function new(create:Void->T = null, clean:T->Void = null, size:Null<Int> = null)
 	{
-		__pool = cast new ObjectMap();
-
 		activeObjects = 0;
 		inactiveObjects = 0;
 
 		__inactiveObject0 = null;
 		__inactiveObject1 = null;
-		__inactiveObjectList = new List<T>();
 
 		if (create != null)
 		{
@@ -67,20 +74,36 @@ import haxe.ds.ObjectMap;
 	**/
 	public function add(object:T):Void
 	{
-		if (object != null && !__pool.exists(object))
+		#if target.threaded
+		__mutex.acquire();
+		#end
+		try
 		{
-			__pool.set(object, false);
-			clean(object);
-			__addInactive(object);
+			if (object != null && !__pool.exists(object))
+			{
+				__pool.set(object, false);
+				clean(object);
+				__addInactive(object);
+			}
+			#if target.threaded
+			__mutex.release();
+			#end
+		}
+		catch (e:Dynamic)
+		{
+			#if target.threaded
+			__mutex.release();
+			#end
+			throw e;
 		}
 	}
 
 	/**
 		Dynamic function.
 
-		   		Cleans up an object before returning it to the pool.
+		Cleans up an object before returning it to the pool.
 
-		   		@param object The object to clean up.
+		@param object The object to clean up.
 	**/
 	public dynamic function clean(object:T):Void {}
 
@@ -89,7 +112,11 @@ import haxe.ds.ObjectMap;
 	**/
 	public function clear():Void
 	{
-		__pool = cast new ObjectMap();
+		#if target.threaded
+		__mutex.acquire();
+		#end
+
+		__pool.clear();
 
 		activeObjects = 0;
 		inactiveObjects = 0;
@@ -97,12 +124,16 @@ import haxe.ds.ObjectMap;
 		__inactiveObject0 = null;
 		__inactiveObject1 = null;
 		__inactiveObjectList.clear();
+
+		#if target.threaded
+		__mutex.release();
+		#end
 	}
 
 	/**
 		Dynamic function.
 
-		   		Creates a new Object.
+		Creates a new Object.
 	**/
 	public dynamic function create():T
 	{
@@ -116,21 +147,37 @@ import haxe.ds.ObjectMap;
 	**/
 	public function get():T
 	{
-		var object = null;
+		var object:T = null;
 
-		if (inactiveObjects > 0)
+		#if target.threaded
+		__mutex.acquire();
+		#end
+		try
 		{
-			object = __getInactive();
-		}
-		else if (__size == null || activeObjects < __size)
-		{
-			object = create();
-
-			if (object != null)
+			if (inactiveObjects > 0)
 			{
-				__pool.set(object, true);
-				activeObjects++;
+				object = __getInactive();
 			}
+			else if (__size == null || activeObjects < __size)
+			{
+				object = create();
+
+				if (object != null)
+				{
+					__pool.set(object, true);
+					activeObjects++;
+				}
+			}
+			#if target.threaded
+			__mutex.release();
+			#end
+		}
+		catch (e:Dynamic)
+		{
+			#if target.threaded
+			__mutex.release();
+			#end
+			throw e;
 		}
 
 		return object;
@@ -143,22 +190,36 @@ import haxe.ds.ObjectMap;
 	**/
 	public function release(object:T):Void
 	{
-		if (object == null || !__pool.exists(object) || !__pool.get(object))
+		#if target.threaded
+		__mutex.acquire();
+		#end
+		try
 		{
-			return;
-		}
+			if (object != null && __pool.exists(object) && __pool.get(object))
+			{
+				activeObjects--;
 
-		activeObjects--;
-
-		if (__size == null || activeObjects + inactiveObjects < __size)
-		{
-			__pool.set(object, false);
-			clean(object);
-			__addInactive(object);
+				if (__size == null || activeObjects + inactiveObjects < __size)
+				{
+					__pool.set(object, false);
+					clean(object);
+					__addInactive(object);
+				}
+				else
+				{
+					__pool.remove(object);
+				}
+			}
+			#if target.threaded
+			__mutex.release();
+			#end
 		}
-		else
+		catch (e:Dynamic)
 		{
-			__pool.remove(object);
+			#if target.threaded
+			__mutex.release();
+			#end
+			throw e;
 		}
 	}
 
@@ -169,6 +230,10 @@ import haxe.ds.ObjectMap;
 	**/
 	public function remove(object:T):Void
 	{
+		#if target.threaded
+		__mutex.acquire();
+		#end
+
 		if (object != null && __pool.exists(object))
 		{
 			__pool.remove(object);
@@ -192,6 +257,10 @@ import haxe.ds.ObjectMap;
 				activeObjects--;
 			}
 		}
+
+		#if target.threaded
+		__mutex.release();
+		#end
 	}
 
 	@:noCompletion private inline function __addInactive(object:T):Void
@@ -292,36 +361,52 @@ import haxe.ds.ObjectMap;
 
 	@:noCompletion private function set_size(value:Null<Int>):Null<Int>
 	{
-		if (value == null)
+		#if target.threaded
+		__mutex.acquire();
+		#end
+		try
 		{
-			__size = null;
-		}
-		else
-		{
-			var current = inactiveObjects + activeObjects;
-			__size = value;
-
-			if (current > value)
+			if (value == null)
 			{
-				__removeInactive(current - value);
+				__size = null;
 			}
-			else if (value > current)
+			else
 			{
-				for (i in 0...(value - current))
-				{
-					var object = create();
+				var current = inactiveObjects + activeObjects;
+				__size = value;
 
-					if (object != null)
+				if (current > value)
+				{
+					__removeInactive(current - value);
+				}
+				else if (value > current)
+				{
+					for (i in 0...(value - current))
 					{
-						__pool.set(object, false);
-						__addInactive(object);
-					}
-					else
-					{
-						break;
+						var object = create();
+
+						if (object != null)
+						{
+							__pool.set(object, false);
+							__addInactive(object);
+						}
+						else
+						{
+							break;
+						}
 					}
 				}
 			}
+			#if target.threaded
+			__mutex.release();
+			#end
+		}
+		catch (e:Dynamic)
+		{
+			#if target.threaded
+			__mutex.release();
+			#end
+			throw e;
 		}
 
 		return value;
