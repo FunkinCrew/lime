@@ -13,4 +13,5 @@ enum abstract BGFXRendererType(Int) from Int to Int
 	var OPENGL = 8; // !< OpenGL 2.1+
 	var VULKAN = 9; // !< Vulkan
 	var WEBGPU = 10; // !< WebGPU
+	var COUNT = 11;
 }
