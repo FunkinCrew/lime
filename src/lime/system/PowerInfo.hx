@@ -1,7 +1,5 @@
 package lime.system;
 
-import lime.system.PoweState;
-
 class PowerInfo
 {
 	public var percent:Int;
