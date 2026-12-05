@@ -425,6 +425,8 @@ class IOSPlatform extends PlatformTarget
 
 		context.IOS_INFO_PLIST_CHILDREN = project.config.get("ios.info-plist-children");
 
+		context.CONFIGURATION = project.debug ? "Debug" : "Release";
+
 		return context;
 	}
 
