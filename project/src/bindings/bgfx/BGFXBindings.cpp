@@ -29,6 +29,10 @@
 #include <SDL3/SDL_metal.h>
 #endif
 
+#if defined(LIME_BGFX_PROFILER) && defined(HX_WINDOWS)
+#include <windows.h>
+#endif
+
 #if defined(ANDROID)
 #include <android/native_window.h>
 #endif
@@ -103,6 +107,63 @@ namespace lime
 		delete screenShotData;
 	}
 
+#if defined(LIME_BGFX_PROFILER) && defined(HX_WINDOWS)
+	// Forwards Tracy profiler calls to the executable's Tracy build.
+	namespace BGFXTracy
+	{
+		struct ZoneCtx
+		{
+			uint32_t id;
+			int32_t active;
+			uint64_t connectionId;
+		};
+
+		typedef uint64_t (*AllocSrcLocFn)(uint32_t, const char *, size_t, const char *, size_t, const char *, size_t, uint32_t);
+		typedef ZoneCtx (*ZoneBeginFn)(uint64_t, int32_t);
+		typedef void (*ZoneEndFn)(ZoneCtx);
+
+		static AllocSrcLocFn allocSrcLoc = nullptr;
+		static ZoneBeginFn zoneBegin = nullptr;
+		static ZoneEndFn zoneEnd = nullptr;
+		static bool resolved = false;
+
+		static const int MAX_DEPTH = 64;
+		static thread_local ZoneCtx stack[MAX_DEPTH];
+		static thread_local int depth = 0;
+
+		static void resolve()
+		{
+			HMODULE exe = GetModuleHandleA(NULL);
+			allocSrcLoc = (AllocSrcLocFn)GetProcAddress(exe, "___tracy_alloc_srcloc_name");
+			zoneBegin = (ZoneBeginFn)GetProcAddress(exe, "___tracy_emit_zone_begin_alloc");
+			zoneEnd = (ZoneEndFn)GetProcAddress(exe, "___tracy_emit_zone_end");
+			if (!allocSrcLoc || !zoneBegin || !zoneEnd) allocSrcLoc = nullptr;
+			resolved = true;
+		}
+
+		static void begin(const char *name, uint32_t abgr, const char *file, uint16_t line)
+		{
+			if (!resolved) resolve();
+			if (!allocSrcLoc) return;
+			if (depth >= MAX_DEPTH)
+			{
+				depth++;
+				return;
+			}
+			uint32_t color = ((abgr >> 24) & 0xff) | (((abgr >> 16) & 0xff) << 8) | (((abgr >> 8) & 0xff) << 16);
+			uint64_t srcloc = allocSrcLoc(line, file, strlen(file), "bgfx", 4, name, strlen(name), color);
+			stack[depth++] = zoneBegin(srcloc, 1);
+		}
+
+		static void end()
+		{
+			if (!allocSrcLoc || depth <= 0) return;
+			depth--;
+			if (depth < MAX_DEPTH) zoneEnd(stack[depth]);
+		}
+	}
+#endif
+
 	class BGFXCallback : public bgfx::CallbackI
 	{
 	  public:
@@ -121,9 +182,26 @@ namespace lime
 #endif
 		}
 
+#if defined(LIME_BGFX_PROFILER) && defined(HX_WINDOWS)
+		void profilerBegin(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override
+		{
+			BGFXTracy::begin(_name, _abgr, _filePath, _line);
+		}
+
+		void profilerBeginLiteral(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override
+		{
+			BGFXTracy::begin(_name, _abgr, _filePath, _line);
+		}
+
+		void profilerEnd() override
+		{
+			BGFXTracy::end();
+		}
+#else
 		void profilerBegin(const char *, uint32_t, const char *, uint16_t) override {}
 		void profilerBeginLiteral(const char *, uint32_t, const char *, uint16_t) override {}
 		void profilerEnd() override {}
+#endif
 		uint32_t cacheReadSize(uint64_t) override { return 0; }
 		bool cacheRead(uint64_t, void *, uint32_t) override { return false; }
 		void cacheWrite(uint64_t, const void *, uint32_t) override {}
@@ -863,16 +941,26 @@ namespace lime
 		bgfx::update(*dibh, (uint32_t)firstIndex, mem);
 	}
 
-	value lime_bgfx_alloc_transient_vertex_buffer(int num, value handle)
+	value lime_bgfx_alloc_transient_vertex_buffer(int num, value handle, value reuse)
 	{
 		bgfx::VertexLayout *layout = (bgfx::VertexLayout *)val_data(handle);
+		if (!val_is_null(reuse))
+		{
+			bgfx::allocTransientVertexBuffer((bgfx::TransientVertexBuffer *)val_data(reuse), (uint32_t)num, *layout);
+			return reuse;
+		}
 		bgfx::TransientVertexBuffer *tvb = new bgfx::TransientVertexBuffer();
 		bgfx::allocTransientVertexBuffer(tvb, (uint32_t)num, *layout);
 		return CFFIPointer(tvb, gc_bgfx_val);
 	}
 
-	value lime_bgfx_alloc_transient_index_buffer(int num, bool index32)
+	value lime_bgfx_alloc_transient_index_buffer(int num, bool index32, value reuse)
 	{
+		if (!val_is_null(reuse))
+		{
+			bgfx::allocTransientIndexBuffer((bgfx::TransientIndexBuffer *)val_data(reuse), (uint32_t)num, index32);
+			return reuse;
+		}
 		bgfx::TransientIndexBuffer *tib = new bgfx::TransientIndexBuffer();
 		bgfx::allocTransientIndexBuffer(tib, (uint32_t)num, index32);
 		return CFFIPointer(tib, gc_bgfx_val);
@@ -2107,8 +2195,8 @@ namespace lime
 	DEFINE_PRIME2(lime_bgfx_create_dynamic_index_buffer);
 	DEFINE_PRIME2(lime_bgfx_create_dynamic_index_buffer_mem);
 	DEFINE_PRIME3v(lime_bgfx_update_dynamic_index_buffer);
-	DEFINE_PRIME2(lime_bgfx_alloc_transient_vertex_buffer);
-	DEFINE_PRIME2(lime_bgfx_alloc_transient_index_buffer);
+	DEFINE_PRIME3(lime_bgfx_alloc_transient_vertex_buffer);
+	DEFINE_PRIME3(lime_bgfx_alloc_transient_index_buffer);
 	DEFINE_PRIME2(lime_bgfx_get_transient_vertex_buffer_data);
 	DEFINE_PRIME3v(lime_bgfx_set_transient_vertex_buffer_data);
 	DEFINE_PRIME2(lime_bgfx_get_transient_index_buffer_data);

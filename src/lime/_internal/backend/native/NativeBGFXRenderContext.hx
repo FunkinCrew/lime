@@ -513,19 +513,19 @@ class NativeBGFXRenderContext
 		#end
 	}
 
-	public function allocTransientVertexBuffer(num:Int, layout:BGFXVertexLayout):BGFXTransientVertexBuffer
+	public function allocTransientVertexBuffer(num:Int, layout:BGFXVertexLayout, ?reuse:BGFXTransientVertexBuffer):BGFXTransientVertexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_alloc_transient_vertex_buffer(num, layout);
+		return NativeCFFI.lime_bgfx_alloc_transient_vertex_buffer(num, layout, reuse);
 		#end
 
 		return null;
 	}
 
-	public function allocTransientIndexBuffer(num:Int, index32:Bool):BGFXTransientIndexBuffer
+	public function allocTransientIndexBuffer(num:Int, index32:Bool, ?reuse:BGFXTransientIndexBuffer):BGFXTransientIndexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_alloc_transient_index_buffer(num, index32);
+		return NativeCFFI.lime_bgfx_alloc_transient_index_buffer(num, index32, reuse);
 		#end
 
 		return null;

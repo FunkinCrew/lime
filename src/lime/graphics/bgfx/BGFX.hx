@@ -407,14 +407,14 @@ class BGFX
 		context.updateDynamicIndexBuffer(handle, firstIndex, mem);
 	}
 
-	public static inline function allocTransientVertexBuffer(num:Int, layout:BGFXVertexLayout):BGFXTransientVertexBuffer
+	public static inline function allocTransientVertexBuffer(num:Int, layout:BGFXVertexLayout, ?reuse:BGFXTransientVertexBuffer):BGFXTransientVertexBuffer
 	{
-		return context.allocTransientVertexBuffer(num, layout);
+		return context.allocTransientVertexBuffer(num, layout, reuse);
 	}
 
-	public static inline function allocTransientIndexBuffer(num:Int, index32:Bool):BGFXTransientIndexBuffer
+	public static inline function allocTransientIndexBuffer(num:Int, index32:Bool, ?reuse:BGFXTransientIndexBuffer):BGFXTransientIndexBuffer
 	{
-		return context.allocTransientIndexBuffer(num, index32);
+		return context.allocTransientIndexBuffer(num, index32, reuse);
 	}
 
 	public static inline function getAvailTransientVertexBuffer(num:Int, layout:BGFXVertexLayout):Int

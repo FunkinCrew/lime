@@ -1218,8 +1218,8 @@ class NativeCFFI
 	private static final lime_bgfx_create_dynamic_index_buffer = Prime.load("lime", "lime_bgfx_create_dynamic_index_buffer", "iio");
 	private static final lime_bgfx_create_dynamic_index_buffer_mem = Prime.load("lime", "lime_bgfx_create_dynamic_index_buffer_mem", "oio");
 	private static final lime_bgfx_update_dynamic_index_buffer = Prime.load("lime", "lime_bgfx_update_dynamic_index_buffer", "oiov");
-	private static final lime_bgfx_alloc_transient_vertex_buffer = Prime.load("lime", "lime_bgfx_alloc_transient_vertex_buffer", "ioo");
-	private static final lime_bgfx_alloc_transient_index_buffer = Prime.load("lime", "lime_bgfx_alloc_transient_index_buffer", "ibo");
+	private static final lime_bgfx_alloc_transient_vertex_buffer = Prime.load("lime", "lime_bgfx_alloc_transient_vertex_buffer", "iooo");
+	private static final lime_bgfx_alloc_transient_index_buffer = Prime.load("lime", "lime_bgfx_alloc_transient_index_buffer", "iboo");
 	private static final lime_bgfx_get_transient_vertex_buffer_data = Prime.load("lime", "lime_bgfx_get_transient_vertex_buffer_data", "oob");
 	private static final lime_bgfx_set_transient_vertex_buffer_data = Prime.load("lime", "lime_bgfx_set_transient_vertex_buffer_data", "odiv");
 	private static final lime_bgfx_get_transient_index_buffer_data = Prime.load("lime", "lime_bgfx_get_transient_index_buffer_data", "oob");
@@ -1382,8 +1382,8 @@ class NativeCFFI
 	private static final lime_bgfx_create_dynamic_index_buffer = CFFI.load("lime", "lime_bgfx_create_dynamic_index_buffer", 2);
 	private static final lime_bgfx_create_dynamic_index_buffer_mem = CFFI.load("lime", "lime_bgfx_create_dynamic_index_buffer_mem", 2);
 	private static final lime_bgfx_update_dynamic_index_buffer = CFFI.load("lime", "lime_bgfx_update_dynamic_index_buffer", 3);
-	private static final lime_bgfx_alloc_transient_vertex_buffer = CFFI.load("lime", "lime_bgfx_alloc_transient_vertex_buffer", 2);
-	private static final lime_bgfx_alloc_transient_index_buffer = CFFI.load("lime", "lime_bgfx_alloc_transient_index_buffer", 2);
+	private static final lime_bgfx_alloc_transient_vertex_buffer = CFFI.load("lime", "lime_bgfx_alloc_transient_vertex_buffer", 3);
+	private static final lime_bgfx_alloc_transient_index_buffer = CFFI.load("lime", "lime_bgfx_alloc_transient_index_buffer", 3);
 	private static final lime_bgfx_get_transient_vertex_buffer_data = CFFI.load("lime", "lime_bgfx_get_transient_vertex_buffer_data", 2);
 	private static final lime_bgfx_set_transient_vertex_buffer_data = CFFI.load("lime", "lime_bgfx_set_transient_vertex_buffer_data", 3);
 	private static final lime_bgfx_get_transient_index_buffer_data = CFFI.load("lime", "lime_bgfx_get_transient_index_buffer_data", 2);

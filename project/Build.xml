@@ -77,6 +77,7 @@
 			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/tools" />
 			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bx/include" />
 			<compilerflag value="-DLIME_BGFX" />
+			<compilerflag value="-DLIME_BGFX_PROFILER" if="LIME_BGFX_PROFILER" />
 
 			<file name="src/bindings/bgfx/BGFXBindings.cpp" cxx_standard="20" />
 

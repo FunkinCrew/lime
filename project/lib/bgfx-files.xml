@@ -86,6 +86,9 @@
 			<!-- disable uneeded asserts -->
 			<compilerflag value="-DBGFX_CONFIG_DEBUG_UNIFORM=0" />
 
+			<!-- forward bgfx profiler scopes to Tracy, see BGFXBindings.cpp -->
+			<compilerflag value="-DBGFX_CONFIG_PROFILER=1" if="LIME_BGFX_PROFILER" />
+
 			<compilerflag value="-DSHADERC_CONFIG_HAS_GLSLANG" />
 
 			<compilerflag value="-DBGFX_CONFIG_CACHED_DEVICE_MEMORY_ALLOCATIONS_SIZE=16777216" if="android" />
