@@ -137,14 +137,17 @@ namespace lime
 			allocSrcLoc = (AllocSrcLocFn)GetProcAddress(exe, "___tracy_alloc_srcloc_name");
 			zoneBegin = (ZoneBeginFn)GetProcAddress(exe, "___tracy_emit_zone_begin_alloc");
 			zoneEnd = (ZoneEndFn)GetProcAddress(exe, "___tracy_emit_zone_end");
-			if (!allocSrcLoc || !zoneBegin || !zoneEnd) allocSrcLoc = nullptr;
+			if (!allocSrcLoc || !zoneBegin || !zoneEnd)
+				allocSrcLoc = nullptr;
 			resolved = true;
 		}
 
 		static void begin(const char *name, uint32_t abgr, const char *file, uint16_t line)
 		{
-			if (!resolved) resolve();
-			if (!allocSrcLoc) return;
+			if (!resolved)
+				resolve();
+			if (!allocSrcLoc)
+				return;
 			if (depth >= MAX_DEPTH)
 			{
 				depth++;
@@ -157,11 +160,13 @@ namespace lime
 
 		static void end()
 		{
-			if (!allocSrcLoc || depth <= 0) return;
+			if (!allocSrcLoc || depth <= 0)
+				return;
 			depth--;
-			if (depth < MAX_DEPTH) zoneEnd(stack[depth]);
+			if (depth < MAX_DEPTH)
+				zoneEnd(stack[depth]);
 		}
-	}
+	} // namespace BGFXTracy
 #endif
 
 	class BGFXCallback : public bgfx::CallbackI
@@ -183,20 +188,11 @@ namespace lime
 		}
 
 #if defined(LIME_BGFX_PROFILER) && defined(HX_WINDOWS)
-		void profilerBegin(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override
-		{
-			BGFXTracy::begin(_name, _abgr, _filePath, _line);
-		}
+		void profilerBegin(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override { BGFXTracy::begin(_name, _abgr, _filePath, _line); }
 
-		void profilerBeginLiteral(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override
-		{
-			BGFXTracy::begin(_name, _abgr, _filePath, _line);
-		}
+		void profilerBeginLiteral(const char *_name, uint32_t _abgr, const char *_filePath, uint16_t _line) override { BGFXTracy::begin(_name, _abgr, _filePath, _line); }
 
-		void profilerEnd() override
-		{
-			BGFXTracy::end();
-		}
+		void profilerEnd() override { BGFXTracy::end(); }
 #else
 		void profilerBegin(const char *, uint32_t, const char *, uint16_t) override {}
 		void profilerBeginLiteral(const char *, uint32_t, const char *, uint16_t) override {}
