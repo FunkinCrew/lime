@@ -305,9 +305,9 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_render_frame();
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function setDebug(debug:Int, ?frameBuffer:BGFXFrameBuffer, scale:Int = 0):Void
@@ -356,18 +356,18 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_frame(flags);
-		#end
-
+		#else
 		return -1;
+		#end
 	}
 
 	public function getStats():BGFXStats
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_stats();
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function dbgTextClear(attr:Int, small:Bool):Void
@@ -395,90 +395,90 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_vertex_layout();
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function registerVertexLayout(layout:BGFXVertexLayout):BGFXVertexLayoutHandle
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_register_vertex_layout(layout);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function makeRef(data:ArrayBufferView, ?size:Int):BGFXMemoryRef
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_make_ref(DataPointer.fromArrayBufferView(data), size ?? data.byteLength);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createVertexBuffer(mem:BGFXMemoryRef, layout:BGFXVertexLayout, flags:Int = 0):BGFXVertexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_vertex_buffer(mem, layout, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createIndexBuffer(mem:BGFXMemoryRef, flags:Int = 0):BGFXIndexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_index_buffer(mem, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createShader(mem:BGFXMemoryRef):BGFXShader
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_shader(mem);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createProgram(vertex:BGFXShader, fragment:BGFXShader, destroyShaders:Bool = true):BGFXProgram
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_program(vertex, fragment, destroyShaders);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createComputeProgram(compute:BGFXShader, destroyShaders:Bool = true):BGFXProgram
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_compute_program(compute, destroyShaders);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createDynamicVertexBuffer(num:Int, layout:BGFXVertexLayout, flags:Int = 0):BGFXDynamicVertexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_dynamic_vertex_buffer(num, layout, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createDynamicVertexBufferMem(mem:BGFXMemoryRef, layout:BGFXVertexLayout, flags:Int = 0):BGFXDynamicVertexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_dynamic_vertex_buffer_mem(mem, layout, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function updateDynamicVertexBuffer(handle:BGFXDynamicVertexBuffer, startVertex:Int, mem:BGFXMemoryRef):Void
@@ -492,18 +492,18 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_dynamic_index_buffer(num, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createDynamicIndexBufferMem(mem:BGFXMemoryRef, flags:Int = 0):BGFXDynamicIndexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_dynamic_index_buffer_mem(mem, flags);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function updateDynamicIndexBuffer(handle:BGFXDynamicIndexBuffer, firstIndex:Int, mem:BGFXMemoryRef):Void
@@ -517,63 +517,63 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_alloc_transient_vertex_buffer(num, layout, reuse);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function allocTransientIndexBuffer(num:Int, index32:Bool, ?reuse:BGFXTransientIndexBuffer):BGFXTransientIndexBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_alloc_transient_index_buffer(num, index32, reuse);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getAvailTransientVertexBuffer(num:Int, layout:BGFXVertexLayout):Int
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_avail_transient_vertex_buffer(num, layout);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function getAvailTransientIndexBuffer(num:Int, index32:Bool):Int
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_avail_transient_index_buffer(num, index32);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function createOcclusionQuery():BGFXOcclusionQuery
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_occlusion_query();
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getOcclusionQueryResult(handle:BGFXOcclusionQuery):BGFXOcclusionQueryInfo
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_occlusion_query_result(handle);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createIndirectBuffer(num:Int):BGFXIndirectBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_indirect_buffer(num);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function setVertexBuffer(stream:Int, vertex:BGFXVertexBuffer):Void
@@ -702,9 +702,9 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_set_transform(DataPointer.fromArrayBufferView((mtx : Float32Array)), num);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function submit(id:Int, program:BGFXProgram, depth:Int, flags:Int):Void
@@ -745,9 +745,9 @@ class NativeBGFXRenderContext
 			return __caps;
 
 		return __caps = BGFXCaps.fromCFFI(NativeCFFI.lime_bgfx_get_caps());
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function destroyVertexBuffer(handle:BGFXVertexBuffer):Void
@@ -846,18 +846,18 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_uniform(name, type, num);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createUniformFreq(name:String, freq:BGFXUniformFreq, type:BGFXUniformType, num:Int = 1):BGFXUniform
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_uniform_freq(name, freq, type, num);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function setUniform(handle:BGFXUniform, value:ArrayBufferView, num:Int = 0xFFFF):Void
@@ -885,63 +885,63 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_uniform_info(handle);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getShaderUniforms(shader:BGFXShader):Array<BGFXUniform>
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_shader_uniforms(shader);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createTexture(mem:BGFXMemoryRef, flags:Int64, skip:Int = 0):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_texture(mem, flags.high, flags.low, skip);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createTexture2D(width:Int, height:Int, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_texture_2d(width, height, hasMips, numLayers, format, flags.high, flags.low, mem);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createTexture2DScaled(ratio:BGFXBackbufferRatio, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_texture_2d_scaled(ratio, hasMips, numLayers, format, flags.high, flags.low);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createTexture3D(width:Int, height:Int, depth:Int, hasMips:Bool, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_texture_3d(width, height, depth, hasMips, format, flags.high, flags.low, mem);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createTextureCube(size:Int, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_texture_cube(size, hasMips, numLayers, format, flags.high, flags.low, mem);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function updateTexture2D(handle:BGFXTexture, layer:Int, mip:Int, x:Int, y:Int, width:Int, height:Int, mem:BGFXMemoryRef, pitch:Int = 0xFFFF):Void
@@ -970,81 +970,81 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_read_texture(src, DataPointer.fromArrayBufferView(data));
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function isTextureValid(depth:Int, cubeMap:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64):Bool
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_is_texture_valid(depth, cubeMap, numLayers, format, flags.high, flags.low);
-		#end
-
+		#else
 		return false;
+		#end
 	}
 
 	public function calcTextureSize(width:Int, height:Int, depth:Int, cubeMap:Bool, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat):BGFXTextureInfo
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_calc_texture_size(width, height, depth, cubeMap, hasMips, numLayers, format);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createFrameBuffer(width:Int, height:Int, format:BGFXTextureFormat, textureFlags:Int64):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_frame_buffer(width, height, format, textureFlags.high, textureFlags.low);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createFrameBufferScaled(ratio:BGFXBackbufferRatio, format:BGFXTextureFormat, textureFlags:Int64):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_frame_buffer_scaled(ratio, format, textureFlags.high, textureFlags.low);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createFrameBufferFromTextures(textures:Array<BGFXTexture>, destroyTextures:Bool = false):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_frame_buffer_from_textures(textures, destroyTextures);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function createFrameBufferFromAttachments(attachments:Array<BGFXAttachment>, destroyTextures:Bool = false):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_create_frame_buffer_from_attachments(attachments, destroyTextures);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function isFrameBufferValid(attachments:Array<BGFXAttachment>):Bool
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_is_frame_buffer_valid(attachments);
-		#end
-
+		#else
 		return false;
+		#end
 	}
 
 	public function getTexture(handle:BGFXFrameBuffer, attachment:Int = 0):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_texture(handle, attachment);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function setViewFrameBuffer(id:Int, handle:BGFXFrameBuffer):Void
@@ -1079,9 +1079,9 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_set_scissor(x, y, width, height);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function setScissorCached(cache:Int = 0xFFFF):Void
@@ -1165,18 +1165,18 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_alloc_instance_data_buffer(num, stride);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getAvailInstanceDataBuffer(num:Int, stride:Int):Int
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_avail_instance_data_buffer(num, stride);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function getInstanceDataBufferData(idb:BGFXInstanceDataBuffer):ArrayBufferView
@@ -1275,9 +1275,9 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_alloc_transform(DataPointer.fromArrayBufferView(data), data != null ? data.byteLength : 0, num);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function setTransformCached(cache:Int, num:Int = 1):Void
@@ -1361,45 +1361,45 @@ class NativeBGFXRenderContext
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_renderer_type();
-		#end
-
+		#else
 		return NOOP;
+		#end
 	}
 
 	public function getRendererName(type:BGFXRendererType):String
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_renderer_name(type);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getSupportedRenderers():Array<BGFXRendererType>
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_supported_renderers();
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function alloc(size:Int):BGFXMemoryRef
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_alloc(size);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function copy(data:ArrayBufferView, ?size:Int):BGFXMemoryRef
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_copy(DataPointer.fromArrayBufferView(data), size ?? data.byteLength);
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function vertexPack(input:ArrayBufferView, inputNormalized:Bool, attrib:BGFXAttrib, layout:BGFXVertexLayout, data:ArrayBufferView,
@@ -1429,9 +1429,9 @@ class NativeBGFXRenderContext
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_topology_convert(conversion, DataPointer.fromArrayBufferView(dst), dstSize, DataPointer.fromArrayBufferView(indices),
 			numIndices, index32);
-		#end
-
+		#else
 		return 0;
+		#end
 	}
 
 	public function topologySortTriList(sort:BGFXTopologySort, dst:ArrayBufferView, dstSize:Int, dir:ArrayBufferView, pos:ArrayBufferView,
@@ -1484,9 +1484,9 @@ class NativeBGFXRenderContext
 
 		var data:Bytes = Bytes.alloc(0);
 		return NativeCFFI.lime_bgfx_compile_shader_string(type, sc.join('\n'), varyingDef, defines, profile, includeDirs, data) ? data : null;
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function compileShaderFile(type:BGFXShaderType, filePath:String, varyingPath:String, ?includeDirs:String = '', ?defines:String = '',
@@ -1495,18 +1495,18 @@ class NativeBGFXRenderContext
 		#if (lime_cffi && lime_bgfx && !macro)
 		var data:Bytes = Bytes.alloc(0);
 		return NativeCFFI.lime_bgfx_compile_shader_file(type, filePath, varyingPath, defines, profile, includeDirs, data) ? data : null;
-		#end
-
+		#else
 		return null;
+		#end
 	}
 
 	public function getLastShaderMessage():String
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
 		return NativeCFFI.lime_bgfx_get_last_shader_message();
+		#else
+		return null;
 		#end
-
-		return "";
 	}
 
 	// Bgfx builds it's blend funcs through a macro that kinda looks like this
