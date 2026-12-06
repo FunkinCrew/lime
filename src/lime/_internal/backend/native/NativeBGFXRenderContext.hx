@@ -686,7 +686,7 @@ class NativeBGFXRenderContext
 	public function setState(state:Int64, rgba:Int):Void
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		NativeCFFI.lime_bgfx_set_state(state.high, state.low, rgba);
+		NativeCFFI.lime_bgfx_set_state({high: state.high, low: state.low}, rgba);
 		#end
 	}
 
@@ -902,7 +902,7 @@ class NativeBGFXRenderContext
 	public function createTexture(mem:BGFXMemoryRef, flags:Int64, skip:Int = 0):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_texture(mem, flags.high, flags.low, skip);
+		return NativeCFFI.lime_bgfx_create_texture(mem, {high: flags.high, low: flags.low}, skip);
 		#else
 		return null;
 		#end
@@ -911,7 +911,7 @@ class NativeBGFXRenderContext
 	public function createTexture2D(width:Int, height:Int, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_texture_2d(width, height, hasMips, numLayers, format, flags.high, flags.low, mem);
+		return NativeCFFI.lime_bgfx_create_texture_2d(width, height, hasMips, numLayers, format, {high: flags.high, low: flags.low}, mem);
 		#else
 		return null;
 		#end
@@ -920,7 +920,7 @@ class NativeBGFXRenderContext
 	public function createTexture2DScaled(ratio:BGFXBackbufferRatio, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_texture_2d_scaled(ratio, hasMips, numLayers, format, flags.high, flags.low);
+		return NativeCFFI.lime_bgfx_create_texture_2d_scaled(ratio, hasMips, numLayers, format, {high: flags.high, low: flags.low});
 		#else
 		return null;
 		#end
@@ -929,7 +929,7 @@ class NativeBGFXRenderContext
 	public function createTexture3D(width:Int, height:Int, depth:Int, hasMips:Bool, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_texture_3d(width, height, depth, hasMips, format, flags.high, flags.low, mem);
+		return NativeCFFI.lime_bgfx_create_texture_3d(width, height, depth, hasMips, format, {high: flags.high, low: flags.low}, mem);
 		#else
 		return null;
 		#end
@@ -938,7 +938,7 @@ class NativeBGFXRenderContext
 	public function createTextureCube(size:Int, hasMips:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64, ?mem:BGFXMemoryRef):BGFXTexture
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_texture_cube(size, hasMips, numLayers, format, flags.high, flags.low, mem);
+		return NativeCFFI.lime_bgfx_create_texture_cube(size, hasMips, numLayers, format, {high: flags.high, low: flags.low}, mem);
 		#else
 		return null;
 		#end
@@ -978,7 +978,7 @@ class NativeBGFXRenderContext
 	public function isTextureValid(depth:Int, cubeMap:Bool, numLayers:Int, format:BGFXTextureFormat, flags:Int64):Bool
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_is_texture_valid(depth, cubeMap, numLayers, format, flags.high, flags.low);
+		return NativeCFFI.lime_bgfx_is_texture_valid(depth, cubeMap, numLayers, format, {high: flags.high, low: flags.low});
 		#else
 		return false;
 		#end
@@ -993,19 +993,19 @@ class NativeBGFXRenderContext
 		#end
 	}
 
-	public function createFrameBuffer(width:Int, height:Int, format:BGFXTextureFormat, textureFlags:Int64):BGFXFrameBuffer
+	public function createFrameBuffer(width:Int, height:Int, format:BGFXTextureFormat, flags:Int64):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_frame_buffer(width, height, format, textureFlags.high, textureFlags.low);
+		return NativeCFFI.lime_bgfx_create_frame_buffer(width, height, format, {high: flags.high, low: flags.low});
 		#else
 		return null;
 		#end
 	}
 
-	public function createFrameBufferScaled(ratio:BGFXBackbufferRatio, format:BGFXTextureFormat, textureFlags:Int64):BGFXFrameBuffer
+	public function createFrameBufferScaled(ratio:BGFXBackbufferRatio, format:BGFXTextureFormat, flags:Int64):BGFXFrameBuffer
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		return NativeCFFI.lime_bgfx_create_frame_buffer_scaled(ratio, format, textureFlags.high, textureFlags.low);
+		return NativeCFFI.lime_bgfx_create_frame_buffer_scaled(ratio, format, {high: flags.high, low: flags.low});
 		#else
 		return null;
 		#end

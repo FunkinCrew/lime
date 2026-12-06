@@ -799,15 +799,9 @@ namespace lime
 		bgfx::setIndexBuffer(tib, (uint32_t)firstIndex, (uint32_t)numIndices);
 	}
 
-	static uint64_t mergeUInt64(int high, int low)
+	void lime_bgfx_set_state(value state, int rgba)
 	{
-		return (uint64_t)(uint32_t)high << 32 | (uint32_t)low;
-	}
-
-	void lime_bgfx_set_state(int stateA, int stateB, int rgba)
-	{
-		uint64_t state = mergeUInt64(stateA, stateB);
-		bgfx::setState(state, (uint32_t)rgba);
+		bgfx::setState((uint64_t)val_int64(state), (uint32_t)rgba);
 	}
 
 	void lime_bgfx_set_view_transform(int id, double view, double proj)
@@ -1719,33 +1713,33 @@ namespace lime
 		return CFFIPointer(new bgfx::FrameBufferHandle(handle), gc_bgfx_frame_buffer);
 	}
 
-	value lime_bgfx_create_texture(value _mem, int flagsHi, int flagsLo, int skip)
+	value lime_bgfx_create_texture(value _mem, value flags, int skip)
 	{
 		const bgfx::Memory *mem = (const bgfx::Memory *)val_data(_mem);
-		return textureHandleToVal(bgfx::createTexture(mem, mergeUInt64(flagsHi, flagsLo), (uint8_t)skip));
+		return textureHandleToVal(bgfx::createTexture(mem, val_int64(flags), (uint8_t)skip));
 	}
 
-	value lime_bgfx_create_texture_2d(int width, int height, bool hasMips, int numLayers, int format, int flagsHi, int flagsLo, value _mem)
+	value lime_bgfx_create_texture_2d(int width, int height, bool hasMips, int numLayers, int format, value flags, value _mem)
 	{
 		const bgfx::Memory *mem = val_is_null(_mem) ? NULL : (const bgfx::Memory *)val_data(_mem);
-		return textureHandleToVal(bgfx::createTexture2D((uint16_t)width, (uint16_t)height, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo), mem));
+		return textureHandleToVal(bgfx::createTexture2D((uint16_t)width, (uint16_t)height, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, val_int64(flags), mem));
 	}
 
-	value lime_bgfx_create_texture_2d_scaled(int ratio, bool hasMips, int numLayers, int format, int flagsHi, int flagsLo)
+	value lime_bgfx_create_texture_2d_scaled(int ratio, bool hasMips, int numLayers, int format, value flags)
 	{
-		return textureHandleToVal(bgfx::createTexture2D((bgfx::BackbufferRatio::Enum)ratio, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo)));
+		return textureHandleToVal(bgfx::createTexture2D((bgfx::BackbufferRatio::Enum)ratio, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, val_int64(flags)));
 	}
 
-	value lime_bgfx_create_texture_3d(int width, int height, int depth, bool hasMips, int format, int flagsHi, int flagsLo, value _mem)
-	{
-		const bgfx::Memory *mem = val_is_null(_mem) ? NULL : (const bgfx::Memory *)val_data(_mem);
-		return textureHandleToVal(bgfx::createTexture3D((uint16_t)width, (uint16_t)height, (uint16_t)depth, hasMips, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo), mem));
-	}
-
-	value lime_bgfx_create_texture_cube(int size, bool hasMips, int numLayers, int format, int flagsHi, int flagsLo, value _mem)
+	value lime_bgfx_create_texture_3d(int width, int height, int depth, bool hasMips, int format, value flags, value _mem)
 	{
 		const bgfx::Memory *mem = val_is_null(_mem) ? NULL : (const bgfx::Memory *)val_data(_mem);
-		return textureHandleToVal(bgfx::createTextureCube((uint16_t)size, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo), mem));
+		return textureHandleToVal(bgfx::createTexture3D((uint16_t)width, (uint16_t)height, (uint16_t)depth, hasMips, (bgfx::TextureFormat::Enum)format, val_int64(flags), mem));
+	}
+
+	value lime_bgfx_create_texture_cube(int size, bool hasMips, int numLayers, int format, value flags, value _mem)
+	{
+		const bgfx::Memory *mem = val_is_null(_mem) ? NULL : (const bgfx::Memory *)val_data(_mem);
+		return textureHandleToVal(bgfx::createTextureCube((uint16_t)size, hasMips, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, val_int64(flags), mem));
 	}
 
 	void lime_bgfx_update_texture_2d(value handle, int layer, int mip, int x, int y, int width, int height, value _mem, int pitch)
@@ -1774,9 +1768,9 @@ namespace lime
 		return (int)bgfx::read(valToTextureRegion(src), (void *)(uintptr_t)data);
 	}
 
-	bool lime_bgfx_is_texture_valid(int depth, bool cubeMap, int numLayers, int format, int flagsHi, int flagsLo)
+	bool lime_bgfx_is_texture_valid(int depth, bool cubeMap, int numLayers, int format, value flags)
 	{
-		return bgfx::isTextureValid((uint16_t)depth, cubeMap, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo));
+		return bgfx::isTextureValid((uint16_t)depth, cubeMap, (uint16_t)numLayers, (bgfx::TextureFormat::Enum)format, val_int64(flags));
 	}
 
 	value lime_bgfx_calc_texture_size(int width, int height, int depth, bool cubeMap, bool hasMips, int numLayers, int format)
@@ -1800,14 +1794,14 @@ namespace lime
 		return obj;
 	}
 
-	value lime_bgfx_create_frame_buffer(int width, int height, int format, int flagsHi, int flagsLo)
+	value lime_bgfx_create_frame_buffer(int width, int height, int format, value flags)
 	{
-		return frameBufferHandleToVal(bgfx::createFrameBuffer((uint16_t)width, (uint16_t)height, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo)));
+		return frameBufferHandleToVal(bgfx::createFrameBuffer((uint16_t)width, (uint16_t)height, (bgfx::TextureFormat::Enum)format, val_int64(flags)));
 	}
 
-	value lime_bgfx_create_frame_buffer_scaled(int ratio, int format, int flagsHi, int flagsLo)
+	value lime_bgfx_create_frame_buffer_scaled(int ratio, int format, value flags)
 	{
-		return frameBufferHandleToVal(bgfx::createFrameBuffer((bgfx::BackbufferRatio::Enum)ratio, (bgfx::TextureFormat::Enum)format, mergeUInt64(flagsHi, flagsLo)));
+		return frameBufferHandleToVal(bgfx::createFrameBuffer((bgfx::BackbufferRatio::Enum)ratio, (bgfx::TextureFormat::Enum)format, val_int64(flags)));
 	}
 
 	value lime_bgfx_create_frame_buffer_from_textures(value handles, bool destroyTextures)
@@ -2316,7 +2310,7 @@ namespace lime
 	DEFINE_PRIME3v(lime_bgfx_set_dynamic_index_buffer_indices);
 	DEFINE_PRIME1v(lime_bgfx_set_transient_index_buffer);
 	DEFINE_PRIME3v(lime_bgfx_set_transient_index_buffer_indices);
-	DEFINE_PRIME3v(lime_bgfx_set_state);
+	DEFINE_PRIME2v(lime_bgfx_set_state);
 	DEFINE_PRIME3v(lime_bgfx_set_view_transform);
 	DEFINE_PRIME2(lime_bgfx_set_transform);
 	DEFINE_PRIME4v(lime_bgfx_submit);
@@ -2365,19 +2359,19 @@ namespace lime
 	DEFINE_PRIME3v(lime_bgfx_set_frame_uniform);
 	DEFINE_PRIME1(lime_bgfx_get_uniform_info);
 	DEFINE_PRIME1(lime_bgfx_get_shader_uniforms);
-	DEFINE_PRIME4(lime_bgfx_create_texture);
-	DEFINE_PRIME8(lime_bgfx_create_texture_2d);
-	DEFINE_PRIME6(lime_bgfx_create_texture_2d_scaled);
-	DEFINE_PRIME8(lime_bgfx_create_texture_3d);
-	DEFINE_PRIME7(lime_bgfx_create_texture_cube);
+	DEFINE_PRIME3(lime_bgfx_create_texture);
+	DEFINE_PRIME7(lime_bgfx_create_texture_2d);
+	DEFINE_PRIME5(lime_bgfx_create_texture_2d_scaled);
+	DEFINE_PRIME7(lime_bgfx_create_texture_3d);
+	DEFINE_PRIME6(lime_bgfx_create_texture_cube);
 	DEFINE_PRIME9v(lime_bgfx_update_texture_2d);
 	DEFINE_PRIME9v(lime_bgfx_update_texture_3d);
 	DEFINE_PRIME10v(lime_bgfx_update_texture_cube);
 	DEFINE_PRIME2(lime_bgfx_read_texture);
-	DEFINE_PRIME6(lime_bgfx_is_texture_valid);
+	DEFINE_PRIME5(lime_bgfx_is_texture_valid);
 	DEFINE_PRIME7(lime_bgfx_calc_texture_size);
-	DEFINE_PRIME5(lime_bgfx_create_frame_buffer);
-	DEFINE_PRIME4(lime_bgfx_create_frame_buffer_scaled);
+	DEFINE_PRIME4(lime_bgfx_create_frame_buffer);
+	DEFINE_PRIME3(lime_bgfx_create_frame_buffer_scaled);
 	DEFINE_PRIME2(lime_bgfx_create_frame_buffer_from_textures);
 	DEFINE_PRIME2(lime_bgfx_create_frame_buffer_from_attachments);
 	DEFINE_PRIME1(lime_bgfx_is_frame_buffer_valid);
