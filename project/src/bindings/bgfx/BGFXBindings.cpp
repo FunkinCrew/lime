@@ -244,26 +244,6 @@ namespace lime
 
 	static BGFXCallback s_bgfxCallback;
 
-	std::map<void *, void *> bgfxObjectPtrs;
-	std::vector<void *> gc_bgfx_ptr;
-	Mutex gc_bgfx_mutex;
-
-	void gc_bgfx_object(value object)
-	{
-		gc_bgfx_mutex.Lock();
-
-		void *ptr = bgfxObjectPtrs[object];
-
-		if (ptr)
-		{
-			gc_bgfx_ptr.push_back(ptr);
-
-			bgfxObjectPtrs.erase(object);
-		}
-
-		gc_bgfx_mutex.Unlock();
-	}
-
 	void gc_bgfx_vertex_buffer(value handle)
 	{
 		bgfx::VertexBufferHandle *vbuff = (bgfx::VertexBufferHandle *)val_data(handle);
@@ -592,13 +572,6 @@ namespace lime
 	void lime_bgfx_dbg_text_image(int x, int y, int width, int height, double data, int pitch)
 	{
 		bgfx::dbgTextImage((uint16_t)x, (uint16_t)y, (uint16_t)width, (uint16_t)height, (const void *)(uintptr_t)data, (uint16_t)pitch);
-	}
-
-	value lime_bgfx_register_object(value object)
-	{
-		value handle = CFFIPointer(object, gc_bgfx_object);
-		bgfxObjectPtrs[object] = handle;
-		return handle;
 	}
 
 	value lime_bgfx_create_vertex_layout()
@@ -2147,7 +2120,6 @@ namespace lime
 	DEFINE_PRIME4v(lime_bgfx_dbg_text_printf);
 	DEFINE_PRIME6v(lime_bgfx_dbg_text_image);
 	DEFINE_PRIME0(lime_bgfx_create_vertex_layout);
-	DEFINE_PRIME1(lime_bgfx_register_object);
 	DEFINE_PRIME2v(lime_bgfx_vertex_layout_begin);
 	DEFINE_PRIME6v(lime_bgfx_vertex_layout_add);
 	DEFINE_PRIME2(lime_bgfx_vertex_layout_decode);

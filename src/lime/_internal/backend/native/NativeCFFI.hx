@@ -24,7 +24,7 @@ class NativeCFFI
 	private static final lime_bytes_get_data_pointer_offset = Prime.load("lime", "lime_bytes_get_data_pointer_offset", "oid");
 	private static final lime_bytes_read_file = Prime.load("lime", "lime_bytes_read_file", "soi");
 	private static final lime_bytes_write_file = Prime.load("lime", "lime_bytes_write_file", "sov");
-	private static final lime_haxe_resource_init = Prime.load("lime","lime_haxe_resource_init", "oov");
+	private static final lime_haxe_resource_init = Prime.load("lime", "lime_haxe_resource_init", "oov");
 	private static final lime_cffi_get_native_pointer = Prime.load("lime", "lime_cffi_get_native_pointer", "od");
 	private static final lime_clipboard_event_manager_register = Prime.load("lime", "lime_clipboard_event_manager_register", "oov");
 	private static final lime_clipboard_get_text = Prime.load("lime", "lime_clipboard_get_text", "o");
@@ -1157,7 +1157,6 @@ class NativeCFFI
 	private static final lime_bgfx_dbg_text_clear = Prime.load("lime", "lime_bgfx_dbg_text_clear", "ibv");
 	private static final lime_bgfx_dbg_text_printf = Prime.load("lime", "lime_bgfx_dbg_text_printf", "iiisv");
 	private static final lime_bgfx_dbg_text_image = Prime.load("lime", "lime_bgfx_dbg_text_image", "iiiidiv");
-	private static final lime_bgfx_register_object = Prime.load("lime", "lime_bgfx_register_object", "oo");
 	private static final lime_bgfx_create_vertex_layout = Prime.load("lime", "lime_bgfx_create_vertex_layout", "o");
 	private static final lime_bgfx_vertex_layout_begin = Prime.load("lime", "lime_bgfx_vertex_layout_begin", "oiv");
 	private static final lime_bgfx_vertex_layout_add = Prime.load("lime", "lime_bgfx_vertex_layout_add", "oiiibbv");
@@ -1277,7 +1276,8 @@ class NativeCFFI
 	private static final lime_bgfx_set_instance_data_buffer_data = Prime.load("lime", "lime_bgfx_set_instance_data_buffer_data", "odiv");
 	private static final lime_bgfx_set_instance_data_buffer = Prime.load("lime", "lime_bgfx_set_instance_data_buffer", "oiiv");
 	private static final lime_bgfx_set_instance_data_from_vertex_buffer = Prime.load("lime", "lime_bgfx_set_instance_data_from_vertex_buffer", "oiiv");
-	private static final lime_bgfx_set_instance_data_from_dynamic_vertex_buffer = Prime.load("lime", "lime_bgfx_set_instance_data_from_dynamic_vertex_buffer", "oiiv");
+	private static final lime_bgfx_set_instance_data_from_dynamic_vertex_buffer = Prime.load("lime", "lime_bgfx_set_instance_data_from_dynamic_vertex_buffer",
+		"oiiv");
 	private static final lime_bgfx_set_instance_count = Prime.load("lime", "lime_bgfx_set_instance_count", "iv");
 	private static final lime_bgfx_reset_view = Prime.load("lime", "lime_bgfx_reset_view", "iv");
 	private static final lime_bgfx_set_view_clear_mrt = Prime.load("lime", "lime_bgfx_set_view_clear_mrt", "iidiiiiiiiiiv");
@@ -1321,7 +1321,6 @@ class NativeCFFI
 	private static final lime_bgfx_dbg_text_clear = CFFI.load("lime", "lime_bgfx_dbg_text_clear", 2);
 	private static final lime_bgfx_dbg_text_printf = CFFI.load("lime", "lime_bgfx_dbg_text_printf", 4);
 	private static final lime_bgfx_dbg_text_image = CFFI.load("lime", "lime_bgfx_dbg_text_image", -1);
-	private static final lime_bgfx_register_object = CFFI.load("lime", "lime_bgfx_register_object", 1);
 	private static final lime_bgfx_create_vertex_layout = CFFI.load("lime", "lime_bgfx_create_vertex_layout", 0);
 	private static final lime_bgfx_vertex_layout_begin = CFFI.load("lime", "lime_bgfx_vertex_layout_begin", 2);
 	private static final lime_bgfx_vertex_layout_add = CFFI.load("lime", "lime_bgfx_vertex_layout_add", -1);
@@ -1441,7 +1440,8 @@ class NativeCFFI
 	private static final lime_bgfx_set_instance_data_buffer_data = CFFI.load("lime", "lime_bgfx_set_instance_data_buffer_data", 3);
 	private static final lime_bgfx_set_instance_data_buffer = CFFI.load("lime", "lime_bgfx_set_instance_data_buffer", 3);
 	private static final lime_bgfx_set_instance_data_from_vertex_buffer = CFFI.load("lime", "lime_bgfx_set_instance_data_from_vertex_buffer", 3);
-	private static final lime_bgfx_set_instance_data_from_dynamic_vertex_buffer = CFFI.load("lime", "lime_bgfx_set_instance_data_from_dynamic_vertex_buffer", 3);
+	private static final lime_bgfx_set_instance_data_from_dynamic_vertex_buffer = CFFI.load("lime", "lime_bgfx_set_instance_data_from_dynamic_vertex_buffer",
+		3);
 	private static final lime_bgfx_set_instance_count = CFFI.load("lime", "lime_bgfx_set_instance_count", 1);
 	private static final lime_bgfx_reset_view = CFFI.load("lime", "lime_bgfx_reset_view", 1);
 	private static final lime_bgfx_set_view_clear_mrt = CFFI.load("lime", "lime_bgfx_set_view_clear_mrt", -1);
