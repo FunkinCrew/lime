@@ -320,8 +320,6 @@ class HTML5HTTPRequest
 		binary = false;
 		load(uri, progress, readyStateChange);
 	}
-
-
 }
 
 @:dox(hide) typedef QueueItem =

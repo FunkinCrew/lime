@@ -450,15 +450,17 @@ class NativeWindow
 				#if (!macro && lime_cffi && lime_bgfx)
 				parent.context.bgfx.requestScreenShot(null, 'lime-read-pixels-${nextReadPixelsID++}', function(screenShot:BGFXScreenShot):Void
 				{
-					function processScreenshot():Image {
+					function processScreenshot():Image
+					{
 						final format:Null<PixelFormat> = switch (screenShot.format)
-							{
-								case RGBA8: RGBA32;
-								case BGRA8: BGRA32;
-								default: null;
-							}
+						{
+							case RGBA8: RGBA32;
+							case BGRA8: BGRA32;
+							default: null;
+						}
 
-						if (format == null) return null;
+						if (format == null)
+							return null;
 
 						final width = screenShot.width;
 						final height = screenShot.height;
@@ -478,7 +480,8 @@ class NativeWindow
 						}
 
 						var image = new Image(new ImageBuffer(data, width, height, 32, format));
-						if (format != RGBA32) image.format = RGBA32;
+						if (format != RGBA32)
+							image.format = RGBA32;
 
 						if (rect != null)
 						{

@@ -32,6 +32,7 @@ import lime.utils.ArrayBuffer;
 import lime.utils.BytePointer;
 import lime.utils.Log;
 import lime.utils.UInt8Array;
+
 #if (js && html5)
 import js.html.Blob;
 import js.html.CanvasElement;
@@ -771,7 +772,6 @@ class Image
 		return __enqueueImage({uri: null, blob: blob, promise: null});
 	}
 
-
 	private static function __enqueueImage(item:ImageLoadItem):Future<Image>
 	{
 		var promise = new Promise<Image>();
@@ -953,7 +953,6 @@ class Image
 			return image;
 		}).then(complete, fail);
 	}
-
 	#end
 
 	/**
