@@ -66,6 +66,16 @@ class Gamepad
 	{
 		#if (lime_cffi && !macro)
 		NativeCFFI.lime_gamepad_rumble(this.id, lowFrequencyRumble, highFrequencyRumble, duration);
+		#elseif (js && html5)
+		var vibrationActuator = (untyped __jsGamepad.vibrationActuator);
+		if (vibrationActuator != null)
+		{
+			vibrationActuator.playEffect('dual-rumble', {
+				duration: duration,
+				strongMagnitude: lowFrequencyRumble,
+				weakMagnitude: highFrequencyRumble
+			});
+		}
 		#end
 	}
 

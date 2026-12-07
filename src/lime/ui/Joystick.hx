@@ -50,6 +50,17 @@ class Joystick
 	{
 		#if (lime_cffi && !macro)
 		NativeCFFI.lime_joystick_rumble(this.id, lowFrequencyRumble, highFrequencyRumble, duration);
+		#elseif (js && html5)
+		var devices = __getDeviceData();
+		var vibrationActuator = (untyped devices[this.id].vibrationActuator);
+		if (vibrationActuator != null)
+		{
+			vibrationActuator.playEffect('dual-rumble', {
+				duration: duration,
+				strongMagnitude: lowFrequencyRumble,
+				weakMagnitude: highFrequencyRumble
+			});
+		}
 		#end
 	}
 
