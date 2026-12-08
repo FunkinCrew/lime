@@ -111,6 +111,19 @@ namespace lime
 		SDL_RumbleJoystick(joystick, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
+	void Joystick::RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return;
+
+		lowFrequencyRumble = (lowFrequencyRumble < 0.0) ? 0.0 : (lowFrequencyRumble > 1.0) ? 1.0 : lowFrequencyRumble;
+		highFrequencyRumble = (highFrequencyRumble < 0.0) ? 0.0 : (highFrequencyRumble > 1.0) ? 1.0 : highFrequencyRumble;
+
+		SDL_RumbleJoystickTriggers(joystick, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
+	}
+
 	void Joystick::SetLED(int id, int red, int green, int blue)
 	{
 		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);

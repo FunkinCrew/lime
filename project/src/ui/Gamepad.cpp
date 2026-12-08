@@ -88,6 +88,19 @@ namespace lime
 		SDL_RumbleGamepad(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
+	void Gamepad::RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return;
+
+		lowFrequencyRumble = (lowFrequencyRumble < 0.0) ? 0.0 : (lowFrequencyRumble > 1.0) ? 1.0 : lowFrequencyRumble;
+		highFrequencyRumble = (highFrequencyRumble < 0.0) ? 0.0 : (highFrequencyRumble > 1.0) ? 1.0 : highFrequencyRumble;
+
+		SDL_RumbleGamepadTriggers(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
+	}
+
 	void Gamepad::SetLED(int id, int red, int green, int blue)
 	{
 		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);

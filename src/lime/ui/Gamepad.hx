@@ -69,6 +69,13 @@ class Gamepad
 		#end
 	}
 
+	public function rumbleTriggers(lowFrequencyRumble:Float, highFrequencyRumble:Float, duration:Int):Void
+	{
+		#if (lime_cffi && !macro)
+		NativeCFFI.lime_gamepad_rumble_triggers(this.id, lowFrequencyRumble, highFrequencyRumble, duration);
+		#end
+	}
+
 	public function setLED(red:Int, green:Int, blue:Int):Void
 	{
 		#if (lime_cffi && !macro)

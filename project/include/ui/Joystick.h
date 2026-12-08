@@ -17,6 +17,7 @@ namespace lime
 		static int GetNumButtons(int id);
 		static int GetNumHats(int id);
 		static void Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
+		static void RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
 		static void SetLED(int id, int red, int green, int blue);
 	};
 
