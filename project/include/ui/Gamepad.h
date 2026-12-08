@@ -14,8 +14,11 @@ namespace lime
 		static char *GetDeviceGUID(int id);
 		static const char *GetDeviceName(int id);
 		static value GetPowerInfo(int id);
+		static bool HasRumble(int id);
 		static bool Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
+		static bool HasRumbleTriggers(int id);
 		static bool RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
+		static bool HasLED(int id);
 		static bool SetLED(int id, int red, int green, int blue);
 	};
 
