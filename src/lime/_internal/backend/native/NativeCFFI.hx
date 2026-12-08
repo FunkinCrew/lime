@@ -61,9 +61,9 @@ class NativeCFFI
 	private static final lime_gamepad_get_device_guid = Prime.load("lime", "lime_gamepad_get_device_guid", "io");
 	private static final lime_gamepad_get_device_name = Prime.load("lime", "lime_gamepad_get_device_name", "io");
 	private static final lime_gamepad_get_power_info = Prime.load("lime", "lime_gamepad_get_power_info", "io");
-	private static final lime_gamepad_rumble = Prime.load("lime", "lime_gamepad_rumble", "iddiv");
-	private static final lime_gamepad_rumble_triggers = Prime.load("lime", "lime_gamepad_rumble_triggers", "iddiv");
-	private static final lime_gamepad_set_led = Prime.load("lime", "lime_gamepad_set_led", "iiiiv");
+	private static final lime_gamepad_rumble = Prime.load("lime", "lime_gamepad_rumble", "iddib");
+	private static final lime_gamepad_rumble_triggers = Prime.load("lime", "lime_gamepad_rumble_triggers", "iddib");
+	private static final lime_gamepad_set_led = Prime.load("lime", "lime_gamepad_set_led", "iiiib");
 	private static final lime_gamepad_event_manager_register = Prime.load("lime", "lime_gamepad_event_manager_register", "oov");
 	private static final lime_gzip_compress = Prime.load("lime", "lime_gzip_compress", "oob");
 	private static final lime_gzip_decompress = Prime.load("lime", "lime_gzip_decompress", "oob");
@@ -76,9 +76,9 @@ class NativeCFFI
 	private static final lime_joystick_get_num_axes = Prime.load("lime", "lime_joystick_get_num_axes", "ii");
 	private static final lime_joystick_get_num_buttons = Prime.load("lime", "lime_joystick_get_num_buttons", "ii");
 	private static final lime_joystick_get_num_hats = Prime.load("lime", "lime_joystick_get_num_hats", "ii");
-	private static final lime_joystick_rumble = Prime.load("lime", "lime_joystick_rumble", "iddiv");
-	private static final lime_joystick_rumble_triggers = Prime.load("lime", "lime_joystick_rumble_triggers", "iddiv");
-	private static final lime_joystick_set_led = Prime.load("lime", "lime_joystick_set_led", "iiiiv");
+	private static final lime_joystick_rumble = Prime.load("lime", "lime_joystick_rumble", "iddib");
+	private static final lime_joystick_rumble_triggers = Prime.load("lime", "lime_joystick_rumble_triggers", "iddib");
+	private static final lime_joystick_set_led = Prime.load("lime", "lime_joystick_set_led", "iiiib");
 	private static final lime_joystick_event_manager_register = Prime.load("lime", "lime_joystick_event_manager_register", "oov");
 	private static final lime_key_code_from_scan_code = Prime.load("lime", "lime_key_code_from_scan_code", "ii");
 	private static final lime_key_code_to_scan_code = Prime.load("lime", "lime_key_code_to_scan_code", "ii");

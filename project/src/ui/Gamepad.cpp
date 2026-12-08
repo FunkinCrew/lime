@@ -75,44 +75,44 @@ namespace lime
 		return powerInfo;
 	}
 
-	void Gamepad::Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
+	bool Gamepad::Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
 	{
 		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
 
 		if (!gameController)
-			return;
+			return false;
 
 		lowFrequencyRumble = (lowFrequencyRumble < 0.0) ? 0.0 : (lowFrequencyRumble > 1.0) ? 1.0 : lowFrequencyRumble;
 		highFrequencyRumble = (highFrequencyRumble < 0.0) ? 0.0 : (highFrequencyRumble > 1.0) ? 1.0 : highFrequencyRumble;
 
-		SDL_RumbleGamepad(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
+		return SDL_RumbleGamepad(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
-	void Gamepad::RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
+	bool Gamepad::RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration)
 	{
 		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
 
 		if (!gameController)
-			return;
+			return false;
 
 		lowFrequencyRumble = (lowFrequencyRumble < 0.0) ? 0.0 : (lowFrequencyRumble > 1.0) ? 1.0 : lowFrequencyRumble;
 		highFrequencyRumble = (highFrequencyRumble < 0.0) ? 0.0 : (highFrequencyRumble > 1.0) ? 1.0 : highFrequencyRumble;
 
-		SDL_RumbleGamepadTriggers(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
+		return SDL_RumbleGamepadTriggers(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
-	void Gamepad::SetLED(int id, int red, int green, int blue)
+	bool Gamepad::SetLED(int id, int red, int green, int blue)
 	{
 		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
 
 		if (!gameController)
-			return;
+			return false;
 
 		red = (red < 0) ? 0 : (red > 255) ? 255 : red;
 		green = (green < 0) ? 0 : (green > 255) ? 255 : green;
 		blue = (blue < 0) ? 0 : (blue > 255) ? 255 : blue;
 
-		SDL_SetGamepadLED(gameController, red, green, blue);
+		return SDL_SetGamepadLED(gameController, red, green, blue);
 	}
 
 } // namespace lime
