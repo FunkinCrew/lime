@@ -470,7 +470,7 @@
 #define SDL_POWER_MACOSX 1			  /**< macOS power management */
 #define SDL_SENSOR_DUMMY 1			  /**< Dummy sensor driver (no native support) */
 #define SDL_VIDEO_DRIVER_COCOA 1	  /**< Cocoa video driver */
-#define SDL_VIDEO_METAL 1          /**< Metal support */
+#define SDL_VIDEO_METAL 1			  /**< Metal support */
 #define SDL_VIDEO_OPENGL 1			  /**< OpenGL support */
 #define SDL_VIDEO_OPENGL_CGL 1		  /**< Core Graphics Layer (CGL) OpenGL support */
 /** @} */
@@ -552,34 +552,34 @@
 #define SDL_LIBDECOR_VERSION_MAJOR 0
 #define SDL_LIBDECOR_VERSION_MINOR 2
 #define SDL_LIBDECOR_VERSION_PATCH 5
-#define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_XKBCOMMON "libxkbcommon.so.0"	 /**< Wayland keymap library */
+#define SDL_VIDEO_DRIVER_WAYLAND_DYNAMIC_XKBCOMMON "libxkbcommon.so.0" /**< Wayland keymap library */
 
 /**
  * @name X11 Video Driver
  * @brief X Window System video driver with extensions.
  * @{
  */
-#define SDL_VIDEO_DRIVER_X11 1											 /**< X11 video driver */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC "libX11.so.6"						 /**< Dynamic libX11 loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XCURSOR "libXcursor.so.1"			 /**< Dynamic Xcursor loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XEXT "libXext.so.6"				 /**< Dynamic Xext loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XFIXES "libXfixes.so.3"			 /**< Dynamic Xfixes loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XINPUT2 "libXi.so.6"				 /**< Dynamic XInput2 loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XRANDR "libXrandr.so.2"			 /**< Dynamic XRandR loading */
-#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XSS "libXss.so.1"					 /**< Dynamic Xss loading */
-#define SDL_VIDEO_DRIVER_X11_HAS_XKBLIB 1								 /**< XKB library support */
-#define SDL_VIDEO_DRIVER_X11_SUPPORTS_GENERIC_EVENTS 1					 /**< Generic event support */
-#define SDL_VIDEO_DRIVER_X11_XCURSOR 1									 /**< Xcursor extension support */
-#define SDL_VIDEO_DRIVER_X11_XDBE 1										 /**< Double buffer extension support */
-#define SDL_VIDEO_DRIVER_X11_XFIXES 1									 /**< Xfixes extension support */
-#define SDL_VIDEO_DRIVER_X11_XINPUT2 1									 /**< XInput2 extension support */
-#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_GESTURE 1					 /**< XInput2 gesture support */
-#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_MULTITOUCH 1				 /**< XInput2 multitouch support */
-#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_SCROLLINFO 1				 /**< XInput2 scroll info support */
-#define SDL_VIDEO_DRIVER_X11_XRANDR 1									 /**< XRandR extension support */
-#define SDL_VIDEO_DRIVER_X11_XSCRNSAVER 1								 /**< Screen saver extension support */
-#define SDL_VIDEO_DRIVER_X11_XSHAPE 1									 /**< Shape extension support */
-#define SDL_VIDEO_DRIVER_X11_XSYNC 1									 /**< Sync extension support */
+#define SDL_VIDEO_DRIVER_X11 1										   /**< X11 video driver */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC "libX11.so.6"					   /**< Dynamic libX11 loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XCURSOR "libXcursor.so.1"		   /**< Dynamic Xcursor loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XEXT "libXext.so.6"			   /**< Dynamic Xext loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XFIXES "libXfixes.so.3"		   /**< Dynamic Xfixes loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XINPUT2 "libXi.so.6"			   /**< Dynamic XInput2 loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XRANDR "libXrandr.so.2"		   /**< Dynamic XRandR loading */
+#define SDL_VIDEO_DRIVER_X11_DYNAMIC_XSS "libXss.so.1"				   /**< Dynamic Xss loading */
+#define SDL_VIDEO_DRIVER_X11_HAS_XKBLIB 1							   /**< XKB library support */
+#define SDL_VIDEO_DRIVER_X11_SUPPORTS_GENERIC_EVENTS 1				   /**< Generic event support */
+#define SDL_VIDEO_DRIVER_X11_XCURSOR 1								   /**< Xcursor extension support */
+#define SDL_VIDEO_DRIVER_X11_XDBE 1									   /**< Double buffer extension support */
+#define SDL_VIDEO_DRIVER_X11_XFIXES 1								   /**< Xfixes extension support */
+#define SDL_VIDEO_DRIVER_X11_XINPUT2 1								   /**< XInput2 extension support */
+#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_GESTURE 1				   /**< XInput2 gesture support */
+#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_MULTITOUCH 1			   /**< XInput2 multitouch support */
+#define SDL_VIDEO_DRIVER_X11_XINPUT2_SUPPORTS_SCROLLINFO 1			   /**< XInput2 scroll info support */
+#define SDL_VIDEO_DRIVER_X11_XRANDR 1								   /**< XRandR extension support */
+#define SDL_VIDEO_DRIVER_X11_XSCRNSAVER 1							   /**< Screen saver extension support */
+#define SDL_VIDEO_DRIVER_X11_XSHAPE 1								   /**< Shape extension support */
+#define SDL_VIDEO_DRIVER_X11_XSYNC 1								   /**< Sync extension support */
 /** @} */
 
 /**
@@ -587,10 +587,10 @@
  * @brief OpenGL rendering contexts on Linux.
  * @{
  */
-#define SDL_VIDEO_OPENGL 1												 /**< OpenGL support */
-#define SDL_VIDEO_OPENGL_EGL 1											 /**< EGL support */
-#define SDL_VIDEO_OPENGL_ES2 1											 /**< OpenGL ES 2.0 support */
-#define SDL_VIDEO_OPENGL_GLX 1											 /**< GLX (OpenGL Extension to X) support */
+#define SDL_VIDEO_OPENGL 1											   /**< OpenGL support */
+#define SDL_VIDEO_OPENGL_EGL 1										   /**< EGL support */
+#define SDL_VIDEO_OPENGL_ES2 1										   /**< OpenGL ES 2.0 support */
+#define SDL_VIDEO_OPENGL_GLX 1										   /**< GLX (OpenGL Extension to X) support */
 /** @} */
 
 #endif
