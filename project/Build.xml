@@ -22,6 +22,7 @@
 	<set name="LIME_OGG" value="1" />
 	<set name="LIME_OPUS" value="1" />
 	<set name="LIME_MINIAUDIO" value="1" />
+	<!-- <set name="LIME_MINIAUDIO_WITH_SDL3" value="1" /> -->
 	<!-- <set name="LIME_OPENGL" value="1" /> -->
 	<set name="LIME_GLAD" value="1" if="LIME_OPENGL" unless="iphone" />
 	<set name="LIME_PIXMAN" value="1" />
@@ -150,6 +151,7 @@
 			</section>
 
 			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/miniaudio" />
+			<compilerflag value="-DLIME_MINIAUDIO_WITH_SDL3" if="LIME_MINIAUDIO_WITH_SDL3" />
 			<compilerflag value="-DLIME_MINIAUDIO" />
 
 			<file name="src/bindings/miniaudio/MiniAudioBindings.cpp">

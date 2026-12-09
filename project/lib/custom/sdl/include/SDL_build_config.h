@@ -410,7 +410,9 @@
  * @brief SDL subsystems that are disabled in this build configuration.
  * @{
  */
-#define SDL_AUDIO_DISABLED 1  /**< Audio subsystem is disabled */
+#ifndef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DISABLED 1 /**< Audio subsystem is disabled */
+#endif
 #define SDL_CAMERA_DISABLED 1 /**< Camera subsystem is disabled */
 #define SDL_GPU_DISABLED 1	  /**< GPU/Graphics subsystem is disabled */
 #define SDL_RENDER_DISABLED 1 /**< Render subsystem is disabled */
@@ -440,6 +442,10 @@
  * @brief Drivers and subsystems enabled for Windows platforms.
  * @{
  */
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DRIVER_WASAPI 1 /**< WASAPI (modern low-latency) audio driver */
+#define SDL_AUDIO_DRIVER_DSOUND 1 /**< DirectSound legacy audio driver */
+#endif
 #define SDL_CAMERA_DRIVER_MEDIAFOUNDATION 1 /**< Media Foundation camera driver */
 #define SDL_FILESYSTEM_WINDOWS 1			/**< Windows filesystem operations */
 #define SDL_HAPTIC_DINPUT 1					/**< DirectInput haptic (force feedback) support */
@@ -462,6 +468,9 @@
  * @brief Drivers and subsystems enabled for macOS platforms.
  * @{
  */
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DRIVER_COREAUDIO 1 /**< Core Audio sound system driver */
+#endif
 #define SDL_CAMERA_DRIVER_COREMEDIA 1 /**< Core Media camera driver */
 #define SDL_FILESYSTEM_COCOA 1		  /**< Cocoa filesystem operations */
 #define SDL_HAPTIC_IOKIT 1			  /**< IOKit haptic (force feedback) support */
@@ -482,6 +491,10 @@
  * @brief Drivers and subsystems enabled for iOS, tvOS, and visionOS platforms.
  * @{
  */
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DRIVER_COREAUDIO 1 /**< Core Audio sound system driver */
+#endif
+
 #if !defined(SDL_PLATFORM_TVOS) && !defined(SDL_PLATFORM_VISIONOS)
 #define SDL_CAMERA_DRIVER_COREMEDIA 1 /**< Core Media camera driver (not on tvOS/visionOS) */
 #endif
@@ -511,6 +524,10 @@
  * @brief Drivers and subsystems enabled for Android platforms.
  * @{
  */
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DRIVER_OPENSLES 1 /**< OpenSL ES audio driver */
+#define SDL_AUDIO_DRIVER_AAUDIO 1	/**< AAudio low-latency audio driver (Android 8.0+) */
+#endif
 #define SDL_CAMERA_DRIVER_ANDROID 1 /**< Android camera driver */
 #define SDL_FILESYSTEM_ANDROID 1	/**< Android filesystem operations */
 #define SDL_HAPTIC_ANDROID 1		/**< Android haptic (vibration) support */
@@ -530,6 +547,14 @@
  * @brief Drivers and subsystems enabled for Linux platforms.
  * @{
  */
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define SDL_AUDIO_DRIVER_ALSA 1									 /**< ALSA (Advanced Linux Sound Architecture) audio driver */
+#define SDL_AUDIO_DRIVER_ALSA_DYNAMIC "libasound.so.2"			 /**< Dynamically loaded ALSA shared library */
+#define SDL_AUDIO_DRIVER_PIPEWIRE 1								 /**< PipeWire (modern multimedia server for audio/video on Linux) */
+#define SDL_AUDIO_DRIVER_PIPEWIRE_DYNAMIC "libpipewire-0.3.so.0" /**< Dynamically loaded PipeWire client library */
+#define SDL_AUDIO_DRIVER_PULSEAUDIO 1							 /**< PulseAudio sound server audio driver */
+#define SDL_AUDIO_DRIVER_PULSEAUDIO_DYNAMIC "libpulse.so.0"		 /**< Dynamically loaded PulseAudio shared library */
+#endif
 #define SDL_CAMERA_DRIVER_V4L2 1										 /**< Video4Linux2 camera driver */
 #define SDL_FILESYSTEM_UNIX 1											 /**< Unix filesystem operations */
 #define SDL_HAPTIC_LINUX 1												 /**< Linux haptic (force feedback) support */

@@ -4,6 +4,10 @@
 #include <utils/File.h>
 
 // MiniAudio Implementation
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#define MA_ENABLE_ONLY_SPECIFIC_BACKENDS
+#define MA_ENABLE_SDL3
+#endif
 #define MA_NO_ENCODING
 #define MA_NO_RESOURCE_MANAGER
 #define MA_NO_GENERATION
@@ -23,6 +27,11 @@
 // Bridge and Reverb nodes
 #include <extras/nodes/bridge/miniaudio_bridge_node.c>
 #include <extras/nodes/reverb/miniaudio_reverb_node.c>
+
+// Additional backends
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+#include <extras/backends/sdl3/miniaudio_sdl3.c>
+#endif
 
 namespace lime
 {
@@ -1577,20 +1586,33 @@ namespace lime
 		// Periods Count Device Config
 		config.deviceConfig.periods = val_int(val_field(pConfig, val_id("periods")));
 
+#ifdef MA_HAS_WASAPI
 		// WASAPI Device Config
 		config.deviceConfig.wasapi.usage = ma_wasapi_usage_games;
+#endif
 
+#ifdef MA_HAS_AAUDIO
 		// AAudio Device Config
 		config.deviceConfig.aaudio.usage = ma_aaudio_usage_game;
 		config.deviceConfig.aaudio.contentType = ma_aaudio_content_type_sonification;
 		config.deviceConfig.aaudio.performanceMode = ma_aaudio_performance_mode_low_latency;
+#endif
+
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+		// Use the SDL3 Backend
+		ma_device_backend_config sdl3Backend = ma_device_backend_config_init(ma_device_backend_sdl3, NULL);
+		config.deviceConfig.contextConfig.pBackends = &sdl3Backend;
+		config.deviceConfig.contextConfig.backendCount = 1;
+#endif
 
 		// Thread Priority Device Context Config
 		config.deviceConfig.contextConfig.threadPriority = ma_thread_priority_realtime;
 
+#ifdef MA_HAS_COREAUDIO
 		// CoreAudio Device Context Config
 		config.deviceConfig.contextConfig.coreaudio.sessionCategory = ma_ios_session_category_playback;
 		config.deviceConfig.contextConfig.coreaudio.sessionCategoryOptions = ma_ios_session_category_option_mix_with_others;
+#endif
 
 		config.pLog = (ma_log *)val_data(val_field(pConfig, val_id("pLog")));
 		config.listenerCount = val_int(val_field(pConfig, val_id("listenerCount")));
@@ -1613,7 +1635,7 @@ namespace lime
 			return alloc_null();
 		}
 
-#if defined(IPHONE)
+#if defined(IPHONE) && defined(MA_HAS_COREAUDIO)
 		AVAudioSession *pAudioSession = [AVAudioSession sharedInstance];
 
 		NSError *pError = nil;

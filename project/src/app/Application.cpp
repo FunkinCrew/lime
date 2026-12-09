@@ -58,6 +58,20 @@ namespace lime
 
 	Application::Application()
 	{
+#ifdef LIME_MINIAUDIO_WITH_SDL3
+		SDL_SetHint(SDL_HINT_AUDIO_FREQUENCY, "48000");
+		SDL_SetHint(SDL_HINT_AUDIO_CHANNELS, "2");
+		SDL_SetHint(SDL_HINT_AUDIO_FORMAT, "F32");
+		SDL_SetHint(SDL_HINT_AUDIO_DEVICE_STREAM_ROLE, "Game");
+
+#ifdef ANDROID
+		if (SDL_GetAndroidSDKVersion() < 31)
+		{
+			SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "openslES");
+		}
+#endif
+#endif
+
 		SDL_SetHint(SDL_HINT_JOYSTICK_HIDAPI, "1");
 
 #ifdef IPHONE
