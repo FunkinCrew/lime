@@ -144,16 +144,24 @@ namespace lime
 		return SDL_RumbleJoystickTriggers(joystick, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
-	bool Joystick::HasLED(int id)
+	bool Joystick::HasRGBLED(int id)
 	{
 		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
 
 		if (!joystick)
 			return false;
 
-		SDL_PropertiesID props = SDL_GetJoystickProperties(joystick);
+		return SDL_GetBooleanProperty(SDL_GetJoystickProperties(joystick), SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN, false);
+	}
 
-		return SDL_GetBooleanProperty(props, SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN, false) || SDL_GetBooleanProperty(props, SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN, false);
+	bool Joystick::HasMonoLED(int id)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return false;
+
+		return SDL_GetBooleanProperty(SDL_GetJoystickProperties(joystick), SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN, false);
 	}
 
 	bool Joystick::SetLED(int id, int red, int green, int blue)

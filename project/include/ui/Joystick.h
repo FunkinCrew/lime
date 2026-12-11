@@ -20,7 +20,8 @@ namespace lime
 		static bool Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
 		static bool HasRumbleTriggers(int id);
 		static bool RumbleTriggers(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);
-		static bool HasLED(int id);
+		static bool HasRGBLED(int id);
+		static bool HasMonoLED(int id);
 		static bool SetLED(int id, int red, int green, int blue);
 	};
 

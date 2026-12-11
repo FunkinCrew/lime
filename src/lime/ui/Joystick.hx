@@ -82,10 +82,19 @@ class Joystick
 		#end
 	}
 
-	public function hasLED():Bool
+	public function hasRGBLED():Bool
 	{
 		#if (lime_cffi && !macro)
-		return NativeCFFI.lime_joystick_has_led(this.id);
+		return NativeCFFI.lime_joystick_has_rgb_led(this.id);
+		#else
+		return false;
+		#end
+	}
+
+	public function hasMonoLED():Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_joystick_has_mono_led(this.id);
 		#else
 		return false;
 		#end

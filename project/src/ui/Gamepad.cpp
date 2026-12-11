@@ -121,16 +121,24 @@ namespace lime
 		return SDL_RumbleGamepadTriggers(gameController, static_cast<Uint16>(lowFrequencyRumble * 0xFFFF), static_cast<Uint16>(highFrequencyRumble * 0xFFFF), duration);
 	}
 
-	bool Gamepad::HasLED(int id)
+	bool Gamepad::HasRGBLED(int id)
 	{
 		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
 
 		if (!gameController)
 			return false;
 
-		SDL_PropertiesID props = SDL_GetGamepadProperties(gameController);
+		return SDL_GetBooleanProperty(SDL_GetGamepadProperties(gameController), SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN, false);
+	}
 
-		return SDL_GetBooleanProperty(props, SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN, false) || SDL_GetBooleanProperty(props, SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN, false);
+	bool Gamepad::HasMonoLED(int id)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return false;
+
+		return SDL_GetBooleanProperty(SDL_GetGamepadProperties(gameController), SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN, false);
 	}
 
 	bool Gamepad::SetLED(int id, int red, int green, int blue)
