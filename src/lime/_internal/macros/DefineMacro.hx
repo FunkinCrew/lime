@@ -20,7 +20,7 @@ class DefineMacro
 				Compiler.define("lime-howlerjs");
 				Compiler.define("lime-webgl");
 			}
-			else
+			else if (!Context.defined("eval"))
 			{
 				Compiler.define("native");
 

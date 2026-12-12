@@ -461,9 +461,7 @@ class HXProject extends Script
 
 		try
 		{
-			var nekoOutput = Path.combine(tempDirectory, name + ".n");
-			System.runCommand("", "haxe", args.concat(["--main", "lime.tools.HXProject", "-neko", nekoOutput]));
-			System.runCommand("", "neko", [nekoOutput, inputFile, outputFile]);
+			System.runCommand("", "haxe", args.concat(["--run", "lime.tools.HXProject", inputFile, outputFile]));
 		}
 		catch (e:Dynamic)
 		{
