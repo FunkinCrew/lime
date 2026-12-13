@@ -71,6 +71,7 @@ android {
 	buildTypes {
 		release {
 			minifyEnabled false
+			::if (SET_ANDROID_DEBUGGABLE || DEBUG)::debuggable true::end::
 			signingConfig signingConfigs.release
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
 		}
