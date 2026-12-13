@@ -1611,7 +1611,7 @@ namespace lime
 			// If we are in direct-to-display then the main loop is forced on that present cap.
 			// On composited presentation mode, the main loop can run free but metal would still be presenting only by that cap, marking the rest of your frames as missed.
 			// With it disabled, we are allowed to push upto 1050 FPS on the main loop and to the MacOS WindowServer.
-			metalLayer.framebufferOnly = NO;
+			metalLayer.framebufferOnly = vsync;
 		}
 	}
 
