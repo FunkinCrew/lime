@@ -9,7 +9,9 @@
 #endif
 
 #include <bgfx/bgfx.h>
+#include <bx/file.h>
 #include <bindings/bgfx/BGFXBindings.h>
+#include <cinttypes>
 #include <cstring>
 #include <map>
 #include <set>
@@ -108,6 +110,16 @@ namespace lime
 		delete screenShotData;
 	}
 
+	static bool getCacheFilePath(uint64_t id, char *filePath, size_t size)
+	{
+		const char *cachePath = SDL_GetHint("SDL_LIME_BGFX_CACHE_PATH");
+		if (cachePath == NULL || *cachePath == '\0')
+			return false;
+
+		bx::snprintf(filePath, (int32_t)size, "%s/%016" PRIx64, cachePath, id);
+		return true;
+	}
+
 #if defined(LIME_BGFX_PROFILER) && defined(HX_WINDOWS)
 	// Forwards Tracy profiler calls to the executable's Tracy build.
 	namespace BGFXTracy
@@ -200,9 +212,56 @@ namespace lime
 		void profilerBeginLiteral(const char *, uint32_t, const char *, uint16_t) override {}
 		void profilerEnd() override {}
 #endif
-		uint32_t cacheReadSize(uint64_t) override { return 0; }
-		bool cacheRead(uint64_t, void *, uint32_t) override { return false; }
-		void cacheWrite(uint64_t, const void *, uint32_t) override {}
+		uint32_t cacheReadSize(uint64_t _id) override
+		{
+			char filePath[1024];
+			if (!getCacheFilePath(_id, filePath, sizeof(filePath)))
+				return 0;
+
+			bx::FileReader reader;
+			bx::Error err;
+			if (bx::open(&reader, filePath, &err))
+			{
+				uint32_t size = (uint32_t)bx::getSize(&reader);
+				bx::close(&reader);
+				return size;
+			}
+
+			return 0;
+		}
+
+		bool cacheRead(uint64_t _id, void *_data, uint32_t _size) override
+		{
+			char filePath[1024];
+			if (!getCacheFilePath(_id, filePath, sizeof(filePath)))
+				return false;
+
+			bx::FileReader reader;
+			bx::Error err;
+			if (bx::open(&reader, filePath, &err))
+			{
+				uint32_t result = bx::read(&reader, _data, _size, &err);
+				bx::close(&reader);
+				return result == _size;
+			}
+
+			return false;
+		}
+
+		void cacheWrite(uint64_t _id, const void *_data, uint32_t _size) override
+		{
+			char filePath[1024];
+			if (!getCacheFilePath(_id, filePath, sizeof(filePath)))
+				return;
+
+			bx::FileWriter writer;
+			bx::Error err;
+			if (bx::open(&writer, filePath, false, &err))
+			{
+				bx::write(&writer, _data, _size, &err);
+				bx::close(&writer);
+			}
+		}
 
 		void screenShot(const char *_filePath, uint32_t _width, uint32_t _height, uint32_t _pitch, bgfx::TextureFormat::Enum _format, const void *_data, uint32_t _size, bool _yflip) override
 		{

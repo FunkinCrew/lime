@@ -113,6 +113,21 @@ class ApplicationMain
 		app.createWindow(attributes);
 		::end::
 
+		#if lime_bgfx
+    final rendererType = lime.graphics.bgfx.BGFX.getRendererType();
+    if (rendererType != OPENGL && rendererType != OPENGLES)
+    {
+      final rendererName = lime.graphics.bgfx.BGFX.getRendererName(rendererType);
+      final path = haxe.io.Path.join([
+        lime.system.System.applicationStorageDirectory,
+        'bgfx-cache',
+        rendererName
+      ]);
+      sys.FileSystem.createDirectory(path);
+      lime.system.System.setHint('LIME_BGFX_CACHE_PATH', path);
+    }
+		#end
+
 		#if !disable_preloader_assets
 		ManifestResources.init(config);
 
