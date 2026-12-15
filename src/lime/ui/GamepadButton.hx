@@ -3,10 +3,10 @@ package lime.ui;
 enum abstract GamepadButton(Int) from Int to Int from UInt to UInt
 {
 	var INVALID = -1;
-	var A = 0;
-	var B = 1;
-	var X = 2;
-	var Y = 3;
+	var SOUTH = 0;
+	var EAST = 1;
+	var WEST = 2;
+	var NORTH = 3;
 	var BACK = 4;
 	var GUIDE = 5;
 	var START = 6;
@@ -35,10 +35,10 @@ enum abstract GamepadButton(Int) from Int to Int from UInt to UInt
 		return switch (this)
 		{
 			case INVALID: "INVALID";
-			case A: "A";
-			case B: "B";
-			case X: "X";
-			case Y: "Y";
+			case SOUTH: "SOUTH";
+			case EAST: "EAST";
+			case WEST: "WEST";
+			case NORTH: "NORTH";
 			case BACK: "BACK";
 			case GUIDE: "GUIDE";
 			case START: "START";

@@ -765,10 +765,10 @@ class HTML5Application
 							{
 								button = switch (i)
 								{
-									case 0: GamepadButton.A;
-									case 1: GamepadButton.B;
-									case 2: GamepadButton.X;
-									case 3: GamepadButton.Y;
+									case 0: GamepadButton.SOUTH;
+									case 1: GamepadButton.EAST;
+									case 2: GamepadButton.WEST;
+									case 3: GamepadButton.NORTH;
 									case 4: GamepadButton.LEFT_SHOULDER;
 									case 5: GamepadButton.RIGHT_SHOULDER;
 									case 8: GamepadButton.BACK;
