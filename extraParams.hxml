@@ -1,2 +1,3 @@
 --macro lime._internal.macros.DefineMacro.run()
+--macro lime._internal.macros.BGFXShaderMacro.embed()
 --macro haxe.macro.Compiler.addMetadata("@:autoBuild(lime._internal.macros.AssetsMacro.embedBytes())", "haxe.io.Bytes")
