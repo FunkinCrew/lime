@@ -183,7 +183,9 @@ class AssetLibrary
 		else if (cachedText.exists(id))
 		{
 			var bytes = Bytes.ofString(cachedText.get(id));
+			#if (html5 && js)
 			cachedBytes.set(id, bytes);
+			#end
 			return bytes;
 		}
 		else if (classTypes.exists(id))
@@ -250,14 +252,12 @@ class AssetLibrary
 		{
 			var bytes = getBytes(id);
 
-			if (bytes == null)
+			if (bytes != null)
 			{
-				return null;
+				return bytes.toString();
 			}
-			else
-			{
-				return bytes.getString(0, bytes.length);
-			}
+
+			return null;
 		}
 	}
 
@@ -559,21 +559,30 @@ class AssetLibrary
 		{
 			return Future.withValue(cachedText.get(id));
 		}
-		else if (cachedBytes.exists(id) || classTypes.exists(id))
+		else if (cachedBytes.exists(id))
 		{
-			return Bytes.loadFromFile(getPath(id)).then(function(bytes)
-			{
-				var text = bytes.getString(0, bytes.length);
-				cachedText.set(id, text);
-				return Future.withValue(text);
-			});
+			var text = cachedBytes.get(id).toString();
+			#if (html5 && js)
+			cachedText.set(id, text);
+			#end
+			return Future.withValue(text);
+		}
+		else if (classTypes.exists(id))
+		{
+			var text = cast(Type.createInstance(classTypes.get(id), []), Bytes).toString();
+			#if (html5 && js)
+			cachedText.set(id, text);
+			#end
+			return Future.withValue(text);
 		}
 		else
 		{
 			return Bytes.loadFromFile(getPath(id)).then(function(bytes)
 			{
-				var text = bytes.getString(0, bytes.length);
+				var text = bytes.toString();
+				#if (html5 && js)
 				cachedText.set(id, text);
+				#end
 				return Future.withValue(text);
 			});
 		}
