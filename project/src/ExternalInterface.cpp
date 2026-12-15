@@ -637,6 +637,11 @@ namespace lime
 		return name ? alloc_string(name) : alloc_null();
 	}
 
+	int lime_gamepad_get_device_type(int id)
+	{
+		return Gamepad::GetDeviceType(id);
+	}
+
 	value lime_gamepad_get_power_info(int id)
 	{
 		return Gamepad::GetPowerInfo(id);
@@ -791,6 +796,11 @@ namespace lime
 	{
 		const char *name = Joystick::GetDeviceName(id);
 		return name ? alloc_string(name) : alloc_null();
+	}
+
+	int lime_joystick_get_device_type(int id)
+	{
+		return Joystick::GetDeviceType(id);
 	}
 
 	value lime_joystick_get_power_info(int id)
@@ -1855,6 +1865,7 @@ namespace lime
 	DEFINE_PRIME2v(lime_gamepad_event_manager_register);
 	DEFINE_PRIME1(lime_gamepad_get_device_guid);
 	DEFINE_PRIME1(lime_gamepad_get_device_name);
+	DEFINE_PRIME1(lime_gamepad_get_device_type);
 	DEFINE_PRIME1(lime_gamepad_get_power_info);
 	DEFINE_PRIME1(lime_gamepad_has_rumble);
 	DEFINE_PRIME4(lime_gamepad_rumble);
@@ -1872,6 +1883,7 @@ namespace lime
 	DEFINE_PRIME2v(lime_joystick_event_manager_register);
 	DEFINE_PRIME1(lime_joystick_get_device_guid);
 	DEFINE_PRIME1(lime_joystick_get_device_name);
+	DEFINE_PRIME1(lime_joystick_get_device_type);
 	DEFINE_PRIME1(lime_joystick_get_power_info);
 	DEFINE_PRIME1(lime_joystick_get_num_axes);
 	DEFINE_PRIME1(lime_joystick_get_num_buttons);

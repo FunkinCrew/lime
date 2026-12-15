@@ -48,6 +48,16 @@ namespace lime
 		return SDL_GetJoystickName(joystick);
 	}
 
+	int Joystick::GetDeviceType(int id)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return SDL_JOYSTICK_TYPE_UNKNOWN;
+
+		return (int)SDL_GetJoystickType(joystick);
+	}
+
 	value Joystick::GetPowerInfo(int id)
 	{
 		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);

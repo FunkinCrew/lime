@@ -13,6 +13,7 @@ namespace lime
 		static void AddMapping(const char *content);
 		static char *GetDeviceGUID(int id);
 		static const char *GetDeviceName(int id);
+		static int GetDeviceType(int id);
 		static value GetPowerInfo(int id);
 		static bool HasRumble(int id);
 		static bool Rumble(int id, double lowFrequencyRumble, double highFrequencyRumble, int duration);

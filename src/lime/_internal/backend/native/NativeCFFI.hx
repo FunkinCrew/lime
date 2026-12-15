@@ -60,6 +60,7 @@ class NativeCFFI
 	private static final lime_gamepad_add_mappings = Prime.load("lime", "lime_gamepad_add_mappings", "ov");
 	private static final lime_gamepad_get_device_guid = Prime.load("lime", "lime_gamepad_get_device_guid", "io");
 	private static final lime_gamepad_get_device_name = Prime.load("lime", "lime_gamepad_get_device_name", "io");
+	private static final lime_gamepad_get_device_type = Prime.load("lime", "lime_gamepad_get_device_type", "ii");
 	private static final lime_gamepad_get_power_info = Prime.load("lime", "lime_gamepad_get_power_info", "io");
 	private static final lime_gamepad_has_rumble = Prime.load("lime", "lime_gamepad_has_rumble", "ib");
 	private static final lime_gamepad_rumble = Prime.load("lime", "lime_gamepad_rumble", "iddib");
@@ -76,6 +77,7 @@ class NativeCFFI
 	private static final lime_image_load_file = Prime.load("lime", "lime_image_load_file", "oob");
 	private static final lime_joystick_get_device_guid = Prime.load("lime", "lime_joystick_get_device_guid", "io");
 	private static final lime_joystick_get_device_name = Prime.load("lime", "lime_joystick_get_device_name", "io");
+	private static final lime_joystick_get_device_type = Prime.load("lime", "lime_joystick_get_device_type", "ii");
 	private static final lime_joystick_get_power_info = Prime.load("lime", "lime_joystick_get_power_info", "io");
 	private static final lime_joystick_get_num_axes = Prime.load("lime", "lime_joystick_get_num_axes", "ii");
 	private static final lime_joystick_get_num_buttons = Prime.load("lime", "lime_joystick_get_num_buttons", "ii");
@@ -236,6 +238,7 @@ class NativeCFFI
 	private static final lime_gamepad_add_mappings = CFFI.load("lime", "lime_gamepad_add_mappings", 1);
 	private static final lime_gamepad_get_device_guid = CFFI.load("lime", "lime_gamepad_get_device_guid", 1);
 	private static final lime_gamepad_get_device_name = CFFI.load("lime", "lime_gamepad_get_device_name", 1);
+	private static final lime_gamepad_get_device_type = CFFI.load("lime", "lime_gamepad_get_device_type", 1);
 	private static final lime_gamepad_get_power_info = CFFI.load("lime", "lime_gamepad_get_power_info", 1);
 	private static final lime_gamepad_has_rumble = CFFI.load("lime", "lime_gamepad_has_rumble", 1);
 	private static final lime_gamepad_rumble = CFFI.load("lime", "lime_gamepad_rumble", 4);
@@ -252,6 +255,7 @@ class NativeCFFI
 	private static final lime_image_load_file = CFFI.load("lime", "lime_image_load_file", 2);
 	private static final lime_joystick_get_device_guid = CFFI.load("lime", "lime_joystick_get_device_guid", 1);
 	private static final lime_joystick_get_device_name = CFFI.load("lime", "lime_joystick_get_device_name", 1);
+	private static final lime_joystick_get_device_type = CFFI.load("lime", "lime_joystick_get_device_type", 1);
 	private static final lime_joystick_get_power_info = CFFI.load("lime", "lime_joystick_get_power_info", 1);
 	private static final lime_joystick_get_num_axes = CFFI.load("lime", "lime_joystick_get_num_axes", 1);
 	private static final lime_joystick_get_num_buttons = CFFI.load("lime", "lime_joystick_get_num_buttons", 1);

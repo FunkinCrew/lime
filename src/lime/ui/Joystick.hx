@@ -14,6 +14,7 @@ class Joystick
 	public var guid(get, never):String;
 	public var id(default, null):Int;
 	public var name(get, never):String;
+	public var type(get, never):JoystickType;
 	public var numAxes(get, never):Int;
 	public var numButtons(get, never):Int;
 	public var numHats(get, never):Int;
@@ -170,6 +171,15 @@ class Joystick
 		return devices[this.id].id;
 		#else
 		return null;
+		#end
+	}
+
+	@:noCompletion private inline function get_type():JoystickType
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_joystick_get_device_type(this.id);
+		#else
+		return UNKNOWN;
 		#end
 	}
 

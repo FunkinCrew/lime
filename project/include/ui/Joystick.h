@@ -12,6 +12,7 @@ namespace lime
 		static bool Disconnect(int id);
 		static char *GetDeviceGUID(int id);
 		static const char *GetDeviceName(int id);
+		static int GetDeviceType(int id);
 		static value GetPowerInfo(int id);
 		static int GetNumAxes(int id);
 		static int GetNumButtons(int id);
