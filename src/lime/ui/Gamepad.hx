@@ -46,6 +46,15 @@ class Gamepad
 		#end
 	}
 
+	public function getButtonLabel(button:GamepadButton):GamepadButtonLabel
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_get_button_label(this.id, button);
+		#else
+		return UNKNOWN;
+		#end
+	}
+
 	public function getPowerInfo():PowerInfo
 	{
 		#if (lime_cffi && !macro)
