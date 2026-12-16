@@ -800,7 +800,7 @@ class NativeApplication
 
 		#if target.threaded
 		#if haxe5
-		sys.thread.Thread.current().events.loopOnce();
+		haxe.EventLoop.getThreadLoop(sys.thread.Thread.current()).loopOnce();
 		#else
 		sys.thread.Thread.current().events.progress();
 		#end
