@@ -96,6 +96,7 @@
 			<dependency name="QuartzCore.framework" />
 			<dependency name="Security.framework" />
 			<dependency name="UIKit.framework" />
+			<dependency name="VideoToolbox.framework" />
 
 			<config:ios class="Main.mm" />
 
