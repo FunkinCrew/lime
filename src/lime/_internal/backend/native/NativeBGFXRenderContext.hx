@@ -1455,7 +1455,11 @@ class NativeBGFXRenderContext
 
 		NativeCFFI.lime_bgfx_request_screen_shot(handle, filePath, Bytes.alloc(0), function(screenShot:BGFXScreenShot):Void
 		{
+			#if haxe5
+			haxe.EventLoop.main.run(callback.bind(screenShot));
+			#else
 			haxe.MainLoop.runInMainThread(callback.bind(screenShot));
+			#end
 		});
 		#end
 	}
