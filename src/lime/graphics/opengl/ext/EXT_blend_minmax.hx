@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class EXT_blend_minmax
 {
 	public var MIN_EXT = 0x8007;

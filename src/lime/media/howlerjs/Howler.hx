@@ -1,7 +1,7 @@
 package lime.media.howlerjs;
 
 #if (!lime_doc_gen || lime_howlerjs)
-#if (!lime_howlerjs || display)
+#if (!lime_howlerjs)
 class Howler
 {
 	public static var autoSuspend:Bool;

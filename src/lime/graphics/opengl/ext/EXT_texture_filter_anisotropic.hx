@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class EXT_texture_filter_anisotropic
 {
 	public var TEXTURE_MAX_ANISOTROPY_EXT = 0x84FE;

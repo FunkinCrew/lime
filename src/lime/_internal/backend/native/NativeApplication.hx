@@ -468,7 +468,7 @@ class NativeApplication
 						switch (window.context.type)
 						{
 							case OPENGL, OPENGLES, WEBGL:
-								#if (lime_cffi && (lime_opengl || lime_opengles) && !display)
+								#if (lime_cffi && (lime_opengl || lime_opengles))
 								var gl = window.context.gl;
 								(gl : NativeOpenGLRenderContext).__contextLost();
 								if (GL.context == gl)

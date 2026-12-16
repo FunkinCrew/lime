@@ -1,6 +1,6 @@
 package lime.graphics.opengl.ext;
 
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class EXT_color_buffer_float
 {
 	@:noCompletion private function new() {}

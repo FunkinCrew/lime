@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class OES_element_index_uint
 {
 	public var UNSIGNED_INT = 0x1405;

@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class OES_standard_derivatives
 {
 	public var FRAGMENT_SHADER_DERIVATIVE_HINT_OES = 0x8B8B;

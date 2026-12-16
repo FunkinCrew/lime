@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class EXT_shader_texture_lod
 {
 	@:noCompletion private function new() {}

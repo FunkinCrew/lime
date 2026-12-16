@@ -23,7 +23,7 @@ import lime.utils.Log;
 import haxe.io.Path;
 #end
 
-#if (!display && !macro)
+#if !macro
 @:autoBuild(lime._internal.macros.AssetsMacro.embedFont())
 #end
 @:access(lime._internal.backend.native.NativeCFFI)

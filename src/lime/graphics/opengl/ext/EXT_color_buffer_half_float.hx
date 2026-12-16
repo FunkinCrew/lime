@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class EXT_color_buffer_half_float
 {
 	public var RGBA16F_EXT = 0x881A;

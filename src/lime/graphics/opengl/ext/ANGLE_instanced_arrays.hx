@@ -1,7 +1,7 @@
 package lime.graphics.opengl.ext;
 
 @:keep
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class ANGLE_instanced_arrays
 {
 	public var VERTEX_ATTRIB_ARRAY_DIVISOR_ANGLE = 0x88FE;

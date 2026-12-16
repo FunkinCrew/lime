@@ -76,30 +76,30 @@ import lime.utils.Float32Array;
 @:transitive
 abstract WebGLRenderContext(WebGL2RenderContext)
 {
-	public function bufferData(target:Int, srcData:#if (!js || !html5 || display) ArrayBufferView #else Dynamic #end, usage:Int):Void
+	public function bufferData(target:Int, srcData:#if (!js || !html5) ArrayBufferView #else Dynamic #end, usage:Int):Void
 	{
 		this.bufferData(target, srcData, usage);
 	}
 
-	public inline function bufferSubData(target:Int, offset:Int, srcData:#if (!js || !html5 || display) ArrayBufferView #else Dynamic #end):Void
+	public inline function bufferSubData(target:Int, offset:Int, srcData:#if (!js || !html5) ArrayBufferView #else Dynamic #end):Void
 	{
 		this.bufferSubData(target, offset, srcData);
 	}
 
 	public function compressedTexImage2D(target:Int, level:Int, internalformat:Int, width:Int, height:Int, border:Int,
-			srcData:#if (!js || !html5 || display) ArrayBufferView #else Dynamic #end):Void
+			srcData:#if (!js || !html5) ArrayBufferView #else Dynamic #end):Void
 	{
 		this.compressedTexImage2D(target, level, internalformat, width, height, border, srcData);
 	}
 
 	public inline function compressedTexSubImage2D(target:Int, level:Int, xoffset:Int, yoffset:Int, width:Int, height:Int, format:Int,
-			srcData:#if (!js || !html5 || display) ArrayBufferView #else Dynamic #end):Void
+			srcData:#if (!js || !html5) ArrayBufferView #else Dynamic #end):Void
 	{
 		this.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, srcData);
 	}
 
 	public inline function readPixels(x:Int, y:Int, width:Int, height:Int, format:Int, type:Int,
-			pixels:#if (!js || !html5 || display) ArrayBufferView #else Dynamic #end):Void
+			pixels:#if (!js || !html5) ArrayBufferView #else Dynamic #end):Void
 	{
 		this.readPixels(x, y, width, height, format, type, pixels);
 	}

@@ -966,7 +966,7 @@ class Image
 		if (base64 == null || type == null)
 			return Future.withValue(null);
 
-		#if (js && html5 && !display)
+		#if (js && html5)
 		return __loadImageFromURI("data:" + type + ";base64," + base64);
 		#else
 		return Future.ofWork(function():Image return fromBytes(Base64.decode(base64)));
@@ -983,7 +983,7 @@ class Image
 		if (bytes == null)
 			return Future.withValue(null);
 
-		#if (js && html5 && !display)
+		#if (js && html5)
 		var type = "";
 
 		if (__isPNG(bytes))
@@ -1024,7 +1024,7 @@ class Image
 		if (path == null)
 			return Future.withValue(null);
 
-		#if (js && html5 && !display)
+		#if (js && html5)
 		return __loadImageFromURI(path);
 		#else
 		return Future.ofWork(fromFile.bind(path));
@@ -1409,9 +1409,7 @@ class Image
 		#if (js && html5)
 		var image:JSImage = untyped js.Syntax.code('new window.Image ()');
 
-		#if !display
 		image.crossOrigin = "Anonymous";
-		#end
 
 		image.onload = function(_)
 		{

@@ -8,14 +8,14 @@ import haxe.macro.Expr;
 import haxe.macro.Type;
 #end
 
-#if (macro && !display)
+#if macro
 import sys.io.File;
 import sys.FileSystem;
 #end
 
 class AssetsMacro
 {
-	#if (!macro || display)
+	#if !macro
 	macro public static function cacheVersion()
 	{
 		return macro 0;

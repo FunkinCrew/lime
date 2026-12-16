@@ -43,7 +43,7 @@ class Assets
 
 	public static function exists(id:String, type:AssetType = null):Bool
 	{
-		#if (tools && !display)
+		#if tools
 		if (type == null)
 		{
 			type = BINARY;
@@ -68,7 +68,7 @@ class Assets
 	 */
 	public static function getAsset(id:String, type:AssetType, useCache:Bool):Dynamic
 	{
-		#if (tools && !display)
+		#if tools
 		if (useCache && cache.enabled)
 		{
 			switch (type)
@@ -236,7 +236,7 @@ class Assets
 	 */
 	public static function getPath(id:String):String
 	{
-		#if (tools && !display)
+		#if tools
 		var symbol = new LibrarySymbol(id);
 
 		if (symbol.library != null)
@@ -282,7 +282,7 @@ class Assets
 
 	public static function isLocal(id:String, type:AssetType = null, useCache:Bool = true):Bool
 	{
-		#if (tools && !display)
+		#if tools
 		if (useCache && cache.enabled)
 		{
 			if (cache.exists(id, type))
@@ -327,7 +327,7 @@ class Assets
 
 	public static function loadAsset(id:String, type:AssetType, useCache:Bool):Future<Dynamic>
 	{
-		#if (tools && !display)
+		#if tools
 		if (useCache && cache.enabled)
 		{
 			switch (type)
@@ -421,7 +421,7 @@ class Assets
 	{
 		var promise = new Promise<AssetLibrary>();
 
-		#if (tools && !display && !macro)
+		#if (tools && !macro)
 		var library = getLibrary(id);
 
 		if (library != null)
@@ -549,7 +549,7 @@ class Assets
 
 	public static function removeLibrary(name:String, unload:Bool = true):Void
 	{
-		#if (tools && !display)
+		#if tools
 		if (name == null || name == "")
 		{
 			name = "default";

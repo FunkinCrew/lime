@@ -96,7 +96,7 @@ class AudioManager
 			}
 			else
 			{
-				#if (!lime_doc_gen && !display)
+				#if !lime_doc_gen
 				Howler._setupAudioContext();
 				#end
 

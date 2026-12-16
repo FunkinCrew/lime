@@ -1,6 +1,6 @@
 package lime.graphics.opengl.ext;
 
-#if (!js || !html5 || display)
+#if (!js || !html5)
 @:noCompletion class OES_texture_half_float_linear
 {
 	@:noCompletion private function new() {}
