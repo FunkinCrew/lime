@@ -98,9 +98,8 @@ class NativeApplication
 		AudioManager.init();
 
 		#if (!macro && lime_cffi && (ios || android))
-		Sensor.registerSensor(SensorType.ACCELEROMETER, NativeCFFI.lime_system_get_first_accelerometer_sensor_id());
-
-		Sensor.registerSensor(SensorType.GYROSCOPE, NativeCFFI.lime_system_get_first_gyroscope_sensor_id());
+		Sensor.registerSensor(SensorType.ACCEL, NativeCFFI.lime_system_get_first_accelerometer_sensor_id());
+		Sensor.registerSensor(SensorType.GYRO, NativeCFFI.lime_system_get_first_gyroscope_sensor_id());
 		#end
 	}
 
@@ -1038,9 +1037,9 @@ private enum abstract RenderEventType(Int)
 	public var x:Float;
 	public var y:Float;
 	public var z:Float;
-	public var type:SensorEventType;
+	public var type:SensorType;
 
-	public function new(type:SensorEventType = null, id:Int = 0, x:Float = 0, y:Float = 0, z:Float = 0)
+	public function new(type:SensorType = null, id:Int = 0, x:Float = 0, y:Float = 0, z:Float = 0)
 	{
 		this.type = type;
 		this.id = id;
@@ -1053,12 +1052,6 @@ private enum abstract RenderEventType(Int)
 	{
 		return new SensorEventInfo(type, id, x, y, z);
 	}
-}
-
-private enum abstract SensorEventType(Int)
-{
-	var ACCELEROMETER = 0;
-	var GYROSCOPE = 1;
 }
 
 @:keep private class TextEventInfo

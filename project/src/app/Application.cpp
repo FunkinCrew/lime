@@ -675,26 +675,13 @@ namespace lime
 	{
 		if (SensorEvent::callback)
 		{
-			if (event->sensor.which == accelerometerSensorID)
-			{
-				SensorEvent sensorEvent;
-				sensorEvent.type = SENSOR_ACCELEROMETER;
-				sensorEvent.id = event->sensor.which;
-				sensorEvent.x = event->sensor.data[0];
-				sensorEvent.y = event->sensor.data[1];
-				sensorEvent.z = event->sensor.data[2];
-				SensorEvent::Dispatch(&sensorEvent);
-			}
-			else if (event->sensor.which == gyroscopeSensorID)
-			{
-				SensorEvent sensorEvent;
-				sensorEvent.type = SENSOR_GYROSCOPE;
-				sensorEvent.id = event->sensor.which;
-				sensorEvent.x = event->sensor.data[0];
-				sensorEvent.y = event->sensor.data[1];
-				sensorEvent.z = event->sensor.data[2];
-				SensorEvent::Dispatch(&sensorEvent);
-			}
+			SensorEvent sensorEvent;
+			sensorEvent.type = SDL_GetSensorTypeForID(event->sensor.which);
+			sensorEvent.id = event->sensor.which;
+			sensorEvent.x = event->sensor.data[0];
+			sensorEvent.y = event->sensor.data[1];
+			sensorEvent.z = event->sensor.data[2];
+			SensorEvent::Dispatch(&sensorEvent);
 		}
 	}
 

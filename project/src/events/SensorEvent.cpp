@@ -9,7 +9,7 @@ namespace lime
 
 	SensorEvent::SensorEvent()
 	{
-		type = SENSOR_ACCELEROMETER;
+		type = 0;
 		id = 0;
 		x = 0;
 		y = 0;
