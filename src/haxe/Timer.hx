@@ -23,9 +23,12 @@ package haxe;
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
  * DEALINGS IN THE SOFTWARE.
  */
-#if (target.threaded && !cppia)
-import sys.thread.Thread;
+#if haxe5
+import haxe.EventLoop;
+import haxe.Int64;
+#elseif (target.threaded && !cppia)
 import sys.thread.EventLoop;
+import sys.thread.Thread;
 #end
 
 /**
@@ -51,6 +54,8 @@ class Timer
 {
 	#if js
 	private var id:Null<Int>;
+	#elseif haxe5
+	private var event:Event;
 	#elseif (target.threaded && !cppia)
 	var thread:Thread;
 	var eventHandler:EventHandler;
@@ -74,6 +79,8 @@ class Timer
 		#if js
 		var me = this;
 		id = untyped setInterval(function() me.run(), time_ms);
+		#elseif haxe5
+		event = EventLoop.current.addTimer(() -> this.run(), time_ms / 1000.);
 		#elseif (target.threaded && !cppia)
 		thread = Thread.current();
 		eventHandler = thread.events.repeat(() -> this.run(), time_ms);
@@ -103,6 +110,12 @@ class Timer
 			return;
 		untyped clearInterval(id);
 		id = null;
+		#elseif haxe5
+		if (event != null)
+		{
+			event.stop();
+			event = null;
+		}
 		#elseif (target.threaded && !cppia)
 		thread.events.cancel(eventHandler);
 		#else
@@ -188,16 +201,57 @@ class Timer
 		return untyped __global__.__time_stamp();
 		#elseif python
 		return Sys.cpuTime();
+		#elseif (haxe5 && lua)
+		return lua.Os.clock();
 		#elseif sys
 		return Sys.time();
 		#else
 		return 0;
 		#end
 	}
+
+	#if haxe5
+	/**
+	 * Returns a monotonically increasing timestamp with millisecond resolution.
+	 *
+	 * The precision and epoch of the timer is platform defined.
+	 */
+	public static #if !cppia inline #end function milliseconds():Int64
+	{
+		#if js
+		#if nodejs
+		var hrtime = js.Syntax.code('process.hrtime()'); // [seconds, remaining nanoseconds]
+		return hrtime[0] * 1000 + (hrtime[1] / 1000000i64);
+		#else
+		return Std.int(@:privateAccess HxOverrides.now());
+		#end
+		#elseif cpp
+		return untyped __global__.__time_stamp_ms();
+		#elseif python
+		#if (python_version >= 3.7)
+		return python.lib.Time.perf_counter_ns() / 1000000i64;
+		#else
+		return Int64.fromFloat(stamp() * 1000);
+		#end
+		#elseif (hl && hl_ver >= version("1.16.0") && !hl_legacy32)
+		return hl.Api.timestampMs();
+		#elseif jvm
+		return java.lang.System.nanoTime() / 1000000i64;
+		#elseif eval
+		return @:privateAccess Sys.timestamp_ms();
+		#else
+		return Int64.fromFloat(stamp() * 1000);
+		#end
+	}
+	#end
 }
 #else
 // This override mainly exists so targets like iOS won't be freezing because of the way the mainloop works on the target
 import lime.system.System;
+
+#if haxe5
+import haxe.Int64;
+#end
 
 class Timer
 {
@@ -247,5 +301,12 @@ class Timer
 	{
 		return System.getTimer() / 1000;
 	}
+
+	#if haxe5
+	public static #if !cppia inline #end function milliseconds():Int64
+	{
+		return Int64.fromFloat(System.getTimer());
+	}
+	#end
 }
 #end
