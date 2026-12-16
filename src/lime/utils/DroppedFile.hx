@@ -1,8 +1,7 @@
 package lime.utils;
 
-import haxe.io.Bytes;
-
 import lime.app.Future;
+import lime.utils.Bytes;
 
 #if (js && html5)
 import js.html.File;
@@ -34,7 +33,7 @@ class DroppedFile
 		#end
 	}
 
-	public function readFile():lime.app.Future<Bytes>
+	public function readFile():Future<Bytes>
 	{
 		#if (js && html5)
 		final promise:Promise<Bytes> = new Promise<Bytes>();
