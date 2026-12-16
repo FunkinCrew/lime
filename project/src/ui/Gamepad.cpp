@@ -175,4 +175,66 @@ namespace lime
 		return SDL_SetGamepadLED(gameController, red, green, blue);
 	}
 
+	bool Gamepad::HasSensor(int id, int type)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return false;
+
+		return SDL_GamepadHasSensor(gameController, (SDL_SensorType)type);
+	}
+
+	bool Gamepad::SetSensorEnabled(int id, int type, bool enabled)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return false;
+
+		return SDL_SetGamepadSensorEnabled(gameController, (SDL_SensorType)type, enabled);
+	}
+
+	bool Gamepad::IsSensorEnabled(int id, int type)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return false;
+
+		return SDL_GamepadSensorEnabled(gameController, (SDL_SensorType)type);
+	}
+
+	float Gamepad::GetSensorDataRate(int id, int type)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return 0.0f;
+
+		return SDL_GetGamepadSensorDataRate(gameController, (SDL_SensorType)type);
+	}
+
+	value Gamepad::GetSensorData(int id, int type)
+	{
+		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+
+		if (!gameController)
+			return alloc_null();
+
+		float data[3] = {0.0f, 0.0f, 0.0f};
+
+		if (!SDL_GetGamepadSensorData(gameController, (SDL_SensorType)type, data, 3))
+			return alloc_null();
+
+		value result = alloc_array(3);
+
+		for (int i = 0; i < 3; i++)
+		{
+			val_array_set_i(result, i, alloc_float(data[i]));
+		}
+
+		return result;
+	}
+
 } // namespace lime

@@ -188,4 +188,66 @@ namespace lime
 		return SDL_SetJoystickLED(joystick, red, green, blue);
 	}
 
+	bool Joystick::HasSensor(int id, int type)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return false;
+
+		return SDL_JoystickHasSensor(joystick, (SDL_SensorType)type);
+	}
+
+	bool Joystick::SetSensorEnabled(int id, int type, bool enabled)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return false;
+
+		return SDL_SetJoystickSensorEnabled(joystick, (SDL_SensorType)type, enabled);
+	}
+
+	bool Joystick::IsSensorEnabled(int id, int type)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return false;
+
+		return SDL_JoystickSensorEnabled(joystick, (SDL_SensorType)type);
+	}
+
+	float Joystick::GetSensorDataRate(int id, int type)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return 0.0f;
+
+		return SDL_GetJoystickSensorDataRate(joystick, (SDL_SensorType)type);
+	}
+
+	value Joystick::GetSensorData(int id, int type)
+	{
+		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+
+		if (!joystick)
+			return alloc_null();
+
+		float data[3] = {0.0f, 0.0f, 0.0f};
+
+		if (!SDL_GetJoystickSensorData(joystick, (SDL_SensorType)type, data, 3))
+			return alloc_null();
+
+		value result = alloc_array(3);
+
+		for (int i = 0; i < 3; i++)
+		{
+			val_array_set_i(result, i, alloc_float(data[i]));
+		}
+
+		return result;
+	}
+
 } // namespace lime

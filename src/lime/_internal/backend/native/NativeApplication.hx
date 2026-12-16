@@ -274,6 +274,14 @@ class NativeApplication
 
 			case DISCONNECT:
 				Gamepad.__disconnect(gamepadEventInfo.id);
+
+			case SENSOR_UPDATE:
+				var gamepad = Gamepad.devices.get(gamepadEventInfo.id);
+				if (gamepad != null)
+				{
+					gamepad.onSensorUpdate.dispatch(gamepadEventInfo.sensor, gamepadEventInfo.sensorX, gamepadEventInfo.sensorY, gamepadEventInfo.sensorZ,
+						Int64.fromFloat(gamepadEventInfo.sensorTimestamp));
+				}
 		}
 	}
 
@@ -306,6 +314,14 @@ class NativeApplication
 
 			case DISCONNECT:
 				Joystick.__disconnect(joystickEventInfo.id);
+
+			case SENSOR_UPDATE:
+				var joystick = Joystick.devices.get(joystickEventInfo.id);
+				if (joystick != null)
+				{
+					joystick.onSensorUpdate.dispatch(joystickEventInfo.sensor, joystickEventInfo.sensorX, joystickEventInfo.sensorY,
+						joystickEventInfo.sensorZ, Int64.fromFloat(joystickEventInfo.sensorTimestamp));
+				}
 		}
 	}
 
@@ -881,8 +897,14 @@ private enum abstract DropEventType(Int)
 	public var type:GamepadEventType;
 	public var axisValue:Float;
 	public var timestamp:Float;
+	public var sensor:Int;
+	public var sensorX:Float;
+	public var sensorY:Float;
+	public var sensorZ:Float;
+	public var sensorTimestamp:Float;
 
-	public function new(type:GamepadEventType = null, id:Int = 0, button:Int = 0, axis:Int = 0, value:Float = 0, timestamp:Float = 0)
+	public function new(type:GamepadEventType = null, id:Int = 0, button:Int = 0, axis:Int = 0, value:Float = 0, timestamp:Float = 0, sensor:Int = 0,
+			sensorX:Float = 0, sensorY:Float = 0, sensorZ:Float = 0, sensorTimestamp:Float = 0)
 	{
 		this.type = type;
 		this.id = id;
@@ -890,11 +912,16 @@ private enum abstract DropEventType(Int)
 		this.axis = axis;
 		this.axisValue = value;
 		this.timestamp = timestamp;
+		this.sensor = sensor;
+		this.sensorX = sensorX;
+		this.sensorY = sensorY;
+		this.sensorZ = sensorZ;
+		this.sensorTimestamp = sensorTimestamp;
 	}
 
 	public function clone():GamepadEventInfo
 	{
-		return new GamepadEventInfo(type, id, button, axis, axisValue, timestamp);
+		return new GamepadEventInfo(type, id, button, axis, axisValue, timestamp, sensor, sensorX, sensorY, sensorZ, sensorTimestamp);
 	}
 }
 
@@ -905,6 +932,7 @@ private enum abstract GamepadEventType(Int)
 	var BUTTON_UP = 2;
 	var CONNECT = 3;
 	var DISCONNECT = 4;
+	var SENSOR_UPDATE = 5;
 }
 
 @:keep private class JoystickEventInfo
@@ -915,8 +943,15 @@ private enum abstract GamepadEventType(Int)
 	public var eventValue:Int;
 	public var x:Float;
 	public var y:Float;
+	public var timestamp:Float;
+	public var sensor:Int;
+	public var sensorX:Float;
+	public var sensorY:Float;
+	public var sensorZ:Float;
+	public var sensorTimestamp:Float;
 
-	public function new(type:JoystickEventType = null, id:Int = 0, index:Int = 0, value:Int = 0, x:Float = 0, y:Float = 0)
+	public function new(type:JoystickEventType = null, id:Int = 0, index:Int = 0, value:Int = 0, x:Float = 0, y:Float = 0, timestamp:Float = 0,
+			sensor:Int = 0, sensorX:Float = 0, sensorY:Float = 0, sensorZ:Float = 0, sensorTimestamp:Float = 0)
 	{
 		this.type = type;
 		this.id = id;
@@ -924,11 +959,17 @@ private enum abstract GamepadEventType(Int)
 		this.eventValue = value;
 		this.x = x;
 		this.y = y;
+		this.timestamp = timestamp;
+		this.sensor = sensor;
+		this.sensorX = sensorX;
+		this.sensorY = sensorY;
+		this.sensorZ = sensorZ;
+		this.sensorTimestamp = sensorTimestamp;
 	}
 
 	public function clone():JoystickEventInfo
 	{
-		return new JoystickEventInfo(type, id, index, eventValue, x, y);
+		return new JoystickEventInfo(type, id, index, eventValue, x, y, timestamp, sensor, sensorX, sensorY, sensorZ, sensorTimestamp);
 	}
 }
 
@@ -936,10 +977,11 @@ private enum abstract JoystickEventType(Int)
 {
 	var AXIS_MOVE = 0;
 	var HAT_MOVE = 1;
-	var BUTTON_DOWN = 3;
-	var BUTTON_UP = 4;
-	var CONNECT = 5;
-	var DISCONNECT = 6;
+	var BUTTON_DOWN = 2;
+	var BUTTON_UP = 3;
+	var CONNECT = 4;
+	var DISCONNECT = 5;
+	var SENSOR_UPDATE = 6;
 }
 
 @:keep private class KeyEventInfo

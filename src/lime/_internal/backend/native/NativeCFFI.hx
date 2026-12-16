@@ -70,6 +70,11 @@ class NativeCFFI
 	private static final lime_gamepad_has_rgb_led = Prime.load("lime", "lime_gamepad_has_rgb_led", "ib");
 	private static final lime_gamepad_has_mono_led = Prime.load("lime", "lime_gamepad_has_mono_led", "ib");
 	private static final lime_gamepad_set_led = Prime.load("lime", "lime_gamepad_set_led", "iiiib");
+	private static final lime_gamepad_has_sensor = Prime.load("lime", "lime_gamepad_has_sensor", "iib");
+	private static final lime_gamepad_set_sensor_enabled = Prime.load("lime", "lime_gamepad_set_sensor_enabled", "iibb");
+	private static final lime_gamepad_is_sensor_enabled = Prime.load("lime", "lime_gamepad_is_sensor_enabled", "iib");
+	private static final lime_gamepad_get_sensor_data_rate = Prime.load("lime", "lime_gamepad_get_sensor_data_rate", "iid");
+	private static final lime_gamepad_get_sensor_data = Prime.load("lime", "lime_gamepad_get_sensor_data", "iio");
 	private static final lime_gamepad_event_manager_register = Prime.load("lime", "lime_gamepad_event_manager_register", "oov");
 	private static final lime_gzip_compress = Prime.load("lime", "lime_gzip_compress", "oob");
 	private static final lime_gzip_decompress = Prime.load("lime", "lime_gzip_decompress", "oob");
@@ -90,6 +95,11 @@ class NativeCFFI
 	private static final lime_joystick_has_rgb_led = Prime.load("lime", "lime_joystick_has_rgb_led", "ib");
 	private static final lime_joystick_has_mono_led = Prime.load("lime", "lime_joystick_has_mono_led", "ib");
 	private static final lime_joystick_set_led = Prime.load("lime", "lime_joystick_set_led", "iiiib");
+	private static final lime_joystick_has_sensor = Prime.load("lime", "lime_joystick_has_sensor", "iib");
+	private static final lime_joystick_set_sensor_enabled = Prime.load("lime", "lime_joystick_set_sensor_enabled", "iibb");
+	private static final lime_joystick_is_sensor_enabled = Prime.load("lime", "lime_joystick_is_sensor_enabled", "iib");
+	private static final lime_joystick_get_sensor_data_rate = Prime.load("lime", "lime_joystick_get_sensor_data_rate", "iid");
+	private static final lime_joystick_get_sensor_data = Prime.load("lime", "lime_joystick_get_sensor_data", "iio");
 	private static final lime_joystick_event_manager_register = Prime.load("lime", "lime_joystick_event_manager_register", "oov");
 	private static final lime_key_code_from_scan_code = Prime.load("lime", "lime_key_code_from_scan_code", "ii");
 	private static final lime_key_code_to_scan_code = Prime.load("lime", "lime_key_code_to_scan_code", "ii");
@@ -249,6 +259,11 @@ class NativeCFFI
 	private static final lime_gamepad_has_rgb_led = CFFI.load("lime", "lime_gamepad_has_rgb_led", 1);
 	private static final lime_gamepad_has_mono_led = CFFI.load("lime", "lime_gamepad_has_mono_led", 1);
 	private static final lime_gamepad_set_led = CFFI.load("lime", "lime_gamepad_set_led", 4);
+	private static final lime_gamepad_has_sensor = CFFI.load("lime", "lime_gamepad_has_sensor", 2);
+	private static final lime_gamepad_set_sensor_enabled = CFFI.load("lime", "lime_gamepad_set_sensor_enabled", 3);
+	private static final lime_gamepad_is_sensor_enabled = CFFI.load("lime", "lime_gamepad_is_sensor_enabled", 2);
+	private static final lime_gamepad_get_sensor_data_rate = CFFI.load("lime", "lime_gamepad_get_sensor_data_rate", 2);
+	private static final lime_gamepad_get_sensor_data = CFFI.load("lime", "lime_gamepad_get_sensor_data", 2);
 	private static final lime_gamepad_event_manager_register = CFFI.load("lime", "lime_gamepad_event_manager_register", 2);
 	private static final lime_gzip_compress = CFFI.load("lime", "lime_gzip_compress", 2);
 	private static final lime_gzip_decompress = CFFI.load("lime", "lime_gzip_decompress", 2);
@@ -269,6 +284,11 @@ class NativeCFFI
 	private static final lime_joystick_has_rgb_led = CFFI.load("lime", "lime_joystick_has_rgb_led", 1);
 	private static final lime_joystick_has_mono_led = CFFI.load("lime", "lime_joystick_has_mono_led", 1);
 	private static final lime_joystick_set_led = CFFI.load("lime", "lime_joystick_set_led", 4);
+	private static final lime_joystick_has_sensor = CFFI.load("lime", "lime_joystick_has_sensor", 2);
+	private static final lime_joystick_set_sensor_enabled = CFFI.load("lime", "lime_joystick_set_sensor_enabled", 3);
+	private static final lime_joystick_is_sensor_enabled = CFFI.load("lime", "lime_joystick_is_sensor_enabled", 2);
+	private static final lime_joystick_get_sensor_data_rate = CFFI.load("lime", "lime_joystick_get_sensor_data_rate", 2);
+	private static final lime_joystick_get_sensor_data = CFFI.load("lime", "lime_joystick_get_sensor_data", 2);
 	private static final lime_joystick_event_manager_register = CFFI.load("lime", "lime_joystick_event_manager_register", 2);
 	private static final lime_key_code_from_scan_code = CFFI.load("lime", "lime_key_code_from_scan_code", 1);
 	private static final lime_key_code_to_scan_code = CFFI.load("lime", "lime_key_code_to_scan_code", 1);

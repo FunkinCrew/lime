@@ -17,6 +17,7 @@ import lime.ui.MouseWheelMode;
 import lime.ui.Touch;
 import lime.ui.Window;
 import lime.ui.WindowAttributes;
+import lime.system.SensorType;
 import lime.utils.Preloader;
 
 /**
@@ -230,12 +231,31 @@ class Application extends Module
 	public function onGamepadDisconnect(gamepad:Gamepad):Void {}
 
 	/**
+		Called when a gamepad sensor update event is fired
+		@param	gamepad	The gamepad that reported the update
+		@param	sensor	The type of sensor that was updated
+		@param	x	The first value reported by the sensor
+		@param	y	The second value reported by the sensor
+		@param	z	The third value reported by the sensor
+		@param	timestamp	The timestamp of the sensor reading
+	**/
+	public function onGamepadSensorUpdate(gamepad:Gamepad, sensor:SensorType, x:Float, y:Float, z:Float, timestamp:Int64):Void {}
+
+	/**
 		Called when a joystick axis move event is fired
 		@param	joystick	The current joystick
 		@param	axis	The axis that was moved
 		@param	value	The axis value (between 0 and 1)
 	**/
 	public function onJoystickAxisMove(joystick:Joystick, axis:Int, value:Float):Void {}
+
+	/**
+		Called when a joystick hat move event is fired
+		@param	joystick	The current joystick
+		@param	hat	The hat that was moved
+		@param	position	The current hat position
+	**/
+	public function onJoystickHatMove(joystick:Joystick, hat:Int, position:JoystickHatPosition):Void {}
 
 	/**
 		Called when a joystick button down event is fired
@@ -264,12 +284,15 @@ class Application extends Module
 	public function onJoystickDisconnect(joystick:Joystick):Void {}
 
 	/**
-		Called when a joystick hat move event is fired
-		@param	joystick	The current joystick
-		@param	hat	The hat that was moved
-		@param	position	The current hat position
+		Called when a joystick sensor update event is fired
+		@param	joystick	The joystick that reported the update
+		@param	sensor	The type of sensor that was updated
+		@param	x	The first value reported by the sensor
+		@param	y	The second value reported by the sensor
+		@param	z	The third value reported by the sensor
+		@param	timestamp	The timestamp of the sensor reading
 	**/
-	public function onJoystickHatMove(joystick:Joystick, hat:Int, position:JoystickHatPosition):Void {}
+	public function onJoystickSensorUpdate(joystick:Joystick, sensor:SensorType, x:Float, y:Float, z:Float, timestamp:Int64):Void {}
 
 	/**
 		Called when a key down event is fired on the primary window
@@ -666,6 +689,7 @@ class Application extends Module
 		gamepad.onButtonDownPrecise.add(onGamepadButtonDownPrecise.bind(gamepad));
 		gamepad.onButtonUpPrecise.add(onGamepadButtonUpPrecise.bind(gamepad));
 		gamepad.onDisconnect.add(onGamepadDisconnect.bind(gamepad));
+		gamepad.onSensorUpdate.add(onGamepadSensorUpdate.bind(gamepad));
 	}
 
 	@:noCompletion private function __onJoystickConnect(joystick:Joystick):Void
@@ -673,10 +697,11 @@ class Application extends Module
 		onJoystickConnect(joystick);
 
 		joystick.onAxisMove.add(onJoystickAxisMove.bind(joystick));
+		joystick.onHatMove.add(onJoystickHatMove.bind(joystick));
 		joystick.onButtonDown.add(onJoystickButtonDown.bind(joystick));
 		joystick.onButtonUp.add(onJoystickButtonUp.bind(joystick));
 		joystick.onDisconnect.add(onJoystickDisconnect.bind(joystick));
-		joystick.onHatMove.add(onJoystickHatMove.bind(joystick));
+		joystick.onSensorUpdate.add(onJoystickSensorUpdate.bind(joystick));
 	}
 
 	@:noCompletion private function __onModuleExit(code:Int):Void

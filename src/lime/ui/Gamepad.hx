@@ -1,8 +1,11 @@
 package lime.ui;
 
+import haxe.Int64;
+
 import lime._internal.backend.native.NativeCFFI;
 import lime.app.Event;
 import lime.system.PowerInfo;
+import lime.system.SensorType;
 
 @:access(lime._internal.backend.native.NativeCFFI)
 @:access(lime.ui.Joystick)
@@ -12,8 +15,8 @@ class Gamepad
 	public static var onConnect = new Event<Gamepad->Void>();
 
 	public var connected(default, null):Bool;
-	public var guid(get, never):String;
 	public var id(default, null):Int;
+	public var guid(get, never):String;
 	public var name(get, never):String;
 	public var type(get, never):GamepadType;
 	public var onAxisMove = new Event<GamepadAxis->Float->Void>();
@@ -23,6 +26,7 @@ class Gamepad
 	public var onButtonDownPrecise = new Event<GamepadButton->haxe.Int64->Void>();
 	public var onButtonUpPrecise = new Event<GamepadButton->haxe.Int64->Void>();
 	public var onDisconnect = new Event<Void->Void>();
+	public var onSensorUpdate = new Event<SensorType->Float->Float->Float->Int64->Void>();
 
 	#if (js && html5)
 	private var __jsGamepad:js.html.Gamepad;
@@ -132,6 +136,51 @@ class Gamepad
 		return NativeCFFI.lime_gamepad_set_led(this.id, red, green, blue);
 		#else
 		return false;
+		#end
+	}
+
+	public function hasSensor(type:SensorType):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_has_sensor(this.id, type);
+		#else
+		return false;
+		#end
+	}
+
+	public function setSensorEnabled(type:SensorType, enabled:Bool):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_set_sensor_enabled(this.id, type, enabled);
+		#else
+		return false;
+		#end
+	}
+
+	public function isSensorEnabled(type:SensorType):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_is_sensor_enabled(this.id, type);
+		#else
+		return false;
+		#end
+	}
+
+	public function getSensorDataRate(type:SensorType):Float
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_get_sensor_data_rate(this.id, type);
+		#else
+		return 0;
+		#end
+	}
+
+	public function getSensorData(type:SensorType):Array<Float>
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_gamepad_get_sensor_data(this.id, type);
+		#else
+		return null;
 		#end
 	}
 

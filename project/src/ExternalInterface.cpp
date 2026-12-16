@@ -687,6 +687,31 @@ namespace lime
 		return Gamepad::SetLED(id, red, green, blue);
 	}
 
+	bool lime_gamepad_has_sensor(int id, int type)
+	{
+		return Gamepad::HasSensor(id, type);
+	}
+
+	bool lime_gamepad_set_sensor_enabled(int id, int type, bool enabled)
+	{
+		return Gamepad::SetSensorEnabled(id, type, enabled);
+	}
+
+	bool lime_gamepad_is_sensor_enabled(int id, int type)
+	{
+		return Gamepad::IsSensorEnabled(id, type);
+	}
+
+	double lime_gamepad_get_sensor_data_rate(int id, int type)
+	{
+		return Gamepad::GetSensorDataRate(id, type);
+	}
+
+	value lime_gamepad_get_sensor_data(int id, int type)
+	{
+		return Gamepad::GetSensorData(id, type);
+	}
+
 	bool lime_gzip_compress(value buffer, value bytes)
 	{
 		Bytes data(buffer);
@@ -861,6 +886,31 @@ namespace lime
 	bool lime_joystick_set_led(int id, int red, int green, int blue)
 	{
 		return Joystick::SetLED(id, red, green, blue);
+	}
+
+	bool lime_joystick_has_sensor(int id, int type)
+	{
+		return Joystick::HasSensor(id, type);
+	}
+
+	bool lime_joystick_set_sensor_enabled(int id, int type, bool enabled)
+	{
+		return Joystick::SetSensorEnabled(id, type, enabled);
+	}
+
+	bool lime_joystick_is_sensor_enabled(int id, int type)
+	{
+		return Joystick::IsSensorEnabled(id, type);
+	}
+
+	double lime_joystick_get_sensor_data_rate(int id, int type)
+	{
+		return Joystick::GetSensorDataRate(id, type);
+	}
+
+	value lime_joystick_get_sensor_data(int id, int type)
+	{
+		return Joystick::GetSensorData(id, type);
 	}
 
 	int lime_key_code_from_scan_code(int scanCode)
@@ -1880,6 +1930,11 @@ namespace lime
 	DEFINE_PRIME1(lime_gamepad_has_rgb_led);
 	DEFINE_PRIME1(lime_gamepad_has_mono_led);
 	DEFINE_PRIME4(lime_gamepad_set_led);
+	DEFINE_PRIME2(lime_gamepad_has_sensor);
+	DEFINE_PRIME3(lime_gamepad_set_sensor_enabled);
+	DEFINE_PRIME2(lime_gamepad_is_sensor_enabled);
+	DEFINE_PRIME2(lime_gamepad_get_sensor_data_rate);
+	DEFINE_PRIME2(lime_gamepad_get_sensor_data);
 	DEFINE_PRIME2(lime_gzip_compress);
 	DEFINE_PRIME2(lime_gzip_decompress);
 	DEFINE_PRIME4(lime_image_encode);
@@ -1901,6 +1956,11 @@ namespace lime
 	DEFINE_PRIME1(lime_joystick_has_rgb_led);
 	DEFINE_PRIME1(lime_joystick_has_mono_led);
 	DEFINE_PRIME4(lime_joystick_set_led);
+	DEFINE_PRIME2(lime_joystick_has_sensor);
+	DEFINE_PRIME3(lime_joystick_set_sensor_enabled);
+	DEFINE_PRIME2(lime_joystick_is_sensor_enabled);
+	DEFINE_PRIME2(lime_joystick_get_sensor_data_rate);
+	DEFINE_PRIME2(lime_joystick_get_sensor_data);
 	DEFINE_PRIME1(lime_key_code_from_scan_code);
 	DEFINE_PRIME1(lime_key_code_to_scan_code);
 	DEFINE_PRIME2v(lime_key_event_manager_register);
