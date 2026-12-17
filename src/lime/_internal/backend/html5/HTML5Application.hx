@@ -63,12 +63,12 @@ class HTML5Application
 
 		if (Reflect.hasField(Browser.window, "DeviceMotionEvent"))
 		{
-			accelerometer = Sensor.registerSensor(SensorType.ACCELEROMETER, 1);
+			accelerometer = Sensor.registerSensor(SensorType.ACCEL, 1);
 		}
 
 		if (Reflect.hasField(Browser.window, "DeviceOrientationEvent"))
 		{
-			gyroscope = Sensor.registerSensor(SensorType.GYROSCOPE, 2);
+			gyroscope = Sensor.registerSensor(SensorType.GYRO, 2);
 		}
 	}
 
