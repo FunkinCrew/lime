@@ -18,13 +18,6 @@ class RenderContext
 	public var attributes(default, null):RenderContextAttributes;
 
 	/**
-		Access to the current Cairo render context, if available
-	**/
-	#if (!lime_doc_gen || native)
-	public var cairo(default, null):CairoRenderContext;
-	#end
-
-	/**
 		Access to the current HTML5 canvas render context, if available
 	**/
 	#if (!lime_doc_gen || (js && html5))

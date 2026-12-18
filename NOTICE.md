@@ -4,9 +4,6 @@
 
 Copyright (c) 2013-2025 Joshua Granick and other Lime contributors
 
-This product bundles cairo 1.15.2, which is available under an
-"MPL 1.1" license. For details, see [project/lib/cairo/](project/lib).
-
 This product bundles freetype 2.9.1, which is available under an
 "FTL" (BSD-style) license. For details, see [project/lib/freetype/](project/lib).
 
@@ -21,9 +18,6 @@ This product bundles libogg 1.3.6, which is available under a
 
 This product bundles LZMA SDK 4.65, which is available under
 public domain. For details, see [project/lib/lzma/](project/lzma).
-
-This product bundles pixman 0.32.8, which is available under an
-"MIT" license. For details, see [project/lib/pixman/](project/lib).
 
 This product bundles libpng 1.6.12, which is available under a
 "zlib" (BSD-style) license. For details, see [project/lib/png/](project/lib).
