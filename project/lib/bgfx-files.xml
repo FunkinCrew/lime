@@ -134,6 +134,7 @@
 
 			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/src/video_d3d11.cpp" />
 			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/src/video_d3d12.cpp" />
+			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/src/video_mediacodec.cpp" />
 			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/src/video_vk.cpp" />
 			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/src/video_mtl.cpp" />
 
@@ -167,6 +168,7 @@
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty" />
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/glslang" />
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/glslang/glslang/Public" />
+					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/glslang/glslang/Include" />
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/khronos" />
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/spirv-cross" />
 					<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/3rdparty/spirv-tools" />

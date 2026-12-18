@@ -36,13 +36,9 @@ typedef BGFXStats =
 	var numUniforms:Int;
 	var numVertexBuffers:Int;
 	var numVertexLayouts:Int;
-	var textureMemoryUsed:Float;
-	var rtMemoryUsed:Float;
 	var transientVbUsed:Int;
 	var transientIbUsed:Int;
 	var numPrims:Array<Int>;
-	var gpuMemoryMax:Float;
-	var gpuMemoryUsed:Float;
 	var width:Int;
 	var height:Int;
 	var textWidth:Int;
@@ -51,4 +47,10 @@ typedef BGFXStats =
 	var viewStats:Array<BGFXViewStats>;
 	var numEncoders:Int;
 	var encoderStats:Array<BGFXEncoderStats>;
+	var transientTextureMemoryUsed:Float;
+	var transientTextureMemoryAliased:Float;
+	var gpuMemoryMax:Float;
+	var gpuMemoryUsed:Float;
+	var gpuMemoryUsedByType:Array<Float>;
+	var gpuMemoryReusable:Float;
 }

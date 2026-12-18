@@ -558,8 +558,6 @@ namespace lime
 			alloc_field(stats, val_id("numUniforms"), alloc_int((int)bgfxStats->numUniforms));
 			alloc_field(stats, val_id("numVertexBuffers"), alloc_int((int)bgfxStats->numVertexBuffers));
 			alloc_field(stats, val_id("numVertexLayouts"), alloc_int((int)bgfxStats->numVertexLayouts));
-			alloc_field(stats, val_id("textureMemoryUsed"), alloc_float((double)bgfxStats->textureMemoryUsed));
-			alloc_field(stats, val_id("rtMemoryUsed"), alloc_float((double)bgfxStats->rtMemoryUsed));
 			alloc_field(stats, val_id("transientVbUsed"), alloc_int((int)bgfxStats->transientVbUsed));
 			alloc_field(stats, val_id("transientIbUsed"), alloc_int((int)bgfxStats->transientIbUsed));
 
@@ -572,8 +570,20 @@ namespace lime
 
 			alloc_field(stats, val_id("numPrims"), numPrims);
 
+			alloc_field(stats, val_id("transientTextureMemoryUsed"), alloc_float((double)bgfxStats->transientTextureMemoryUsed));
+			alloc_field(stats, val_id("transientTextureMemoryAliased"), alloc_float((double)bgfxStats->transientTextureMemoryAliased));
 			alloc_field(stats, val_id("gpuMemoryMax"), alloc_float((double)bgfxStats->gpuMemoryMax));
 			alloc_field(stats, val_id("gpuMemoryUsed"), alloc_float((double)bgfxStats->gpuMemoryUsed));
+
+			value gpuMemoryUsedByType = alloc_array(bgfx::MemoryType::Count);
+
+			for (int i = 0; i < bgfx::MemoryType::Count; i++)
+			{
+				val_array_set_i(gpuMemoryUsedByType, i, alloc_float((double)bgfxStats->gpuMemoryUsedByType[i]));
+			}
+
+			alloc_field(stats, val_id("gpuMemoryUsedByType"), gpuMemoryUsedByType);
+			alloc_field(stats, val_id("gpuMemoryReusable"), alloc_float((double)bgfxStats->gpuMemoryReusable));
 			alloc_field(stats, val_id("width"), alloc_int((int)bgfxStats->width));
 			alloc_field(stats, val_id("height"), alloc_int((int)bgfxStats->height));
 			alloc_field(stats, val_id("textWidth"), alloc_int((int)bgfxStats->textWidth));
@@ -594,6 +604,7 @@ namespace lime
 				alloc_field(viewStat, val_id("gpuTimeBegin"), alloc_float((double)bgfxStats->viewStats[i].gpuTimeBegin));
 				alloc_field(viewStat, val_id("gpuTimeEnd"), alloc_float((double)bgfxStats->viewStats[i].gpuTimeEnd));
 				alloc_field(viewStat, val_id("gpuFrameNum"), alloc_int((int)bgfxStats->viewStats[i].gpuFrameNum));
+				alloc_field(viewStat, val_id("numCalls"), alloc_int((int)bgfxStats->viewStats[i].numCalls));
 				val_array_set_i(viewStats, i, viewStat);
 			}
 

@@ -10,4 +10,5 @@ typedef BGFXViewStats =
 	var gpuTimeBegin:Float;
 	var gpuTimeEnd:Float;
 	var gpuFrameNum:Int;
+	var numCalls:Int;
 }
