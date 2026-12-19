@@ -10,7 +10,7 @@ class BGFXShaderMacro
 {
 	public static function embed():Void
 	{
-		if (Context.defined('lime_bgfx'))
+		if (Context.defined('native'))
 		{
 			final name:String = 'bgfx_shader.sh';
 
