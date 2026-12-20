@@ -1,6 +1,5 @@
 package lime.graphics;
 
-import lime.app.Event;
 import lime.ui.Window;
 
 /**
@@ -72,6 +71,11 @@ class RenderContext
 	#if (!lime_doc_gen || native)
 	public var bgfx(default, null):BGFXRenderContext;
 	#end
+
+	/**
+		Access to the current NanoVG render API, if available
+	**/
+	public var nanovg(default, null):NanoVGRenderContext;
 
 	public var window(default, null):Window;
 

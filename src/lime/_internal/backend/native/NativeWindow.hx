@@ -23,6 +23,10 @@ import lime.ui.MouseCursor;
 import lime.ui.Window;
 import lime.utils.UInt8Array;
 
+#if lime_nanovg
+using lime.graphics.nanovg.NVG;
+#end
+
 @:access(lime._internal.backend.native.NativeCFFI)
 @:access(lime._internal.backend.native.NativeOpenGLRenderContext)
 @:access(lime._internal.backend.native.NativeBGFXRenderContext)
@@ -176,6 +180,10 @@ class NativeWindow
 		{
 			BGFX.context = bgfx;
 		}
+		#end
+
+		#if lime_nanovg
+		context.nanovg = NVG.create(1, 0);
 		#end
 
 		contextAttributes.type = context.type;

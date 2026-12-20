@@ -31,6 +31,11 @@ enum abstract RenderContextType(String) from String to String
 	var BGFX = "bgfx";
 
 	/**
+		Describes a NanoVG render context
+	**/
+	var NANOVG = "nanovg";
+
+	/**
 		Describes a custom render context
 	**/
 	var CUSTOM = "custom";

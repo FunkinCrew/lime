@@ -28,6 +28,7 @@
 	<set name="LIME_SDL_IMAGE" value="1" if="LIME_SDL" />
 	<set name="LIME_ZLIB" value="1" />
 	<set name="LIME_BGFX" value="1" unless="LIME_OPENGL" />
+	<set name="LIME_NANOVG" value="1" if="LIME_BGFX" />
 
 	<set name="OUTPUT_DIR" value="../ndll" unless="OUTPUT_DIR" />
 	<set name="DEBUGEXTRA" value="-debug" if="fulldebug" />
@@ -79,6 +80,16 @@
 			<compilerflag value="-DLIME_BGFX_PROFILER" if="LIME_BGFX_PROFILER" />
 
 			<file name="src/bindings/bgfx/BGFXBindings.cpp" cxx_standard="20" />
+
+		</section>
+
+		<section if="LIME_NANOVG">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/examples/common/nanovg" />
+
+			<compilerflag value="-DLIME_NANOVG" />
+
+			<file name="src/bindings/nanovg/NanoVGBindings.cpp" />
 
 		</section>
 
@@ -259,6 +270,7 @@
 	<include name="lib/bgfx-files.xml" />
 	<include name="lib/bimg-files.xml" />
 	<include name="lib/bx-files.xml" />
+	<include name="lib/nanovg-files.xml" />
 	<include name="lib/freetype-files.xml" />
 	<include name="lib/harfbuzz-files.xml" />
 	<include name="lib/glad-files.xml" />
@@ -302,6 +314,7 @@
 
 		</section>
 
+		<files id="native-toolkit-nanovg" if="LIME_NANOVG" />
 		<files id="native-toolkit-freetype" if="LIME_FREETYPE" />
 		<files id="native-toolkit-harfbuzz" if="LIME_HARFBUZZ" />
 		<files id="native-toolkit-lzma" if="LIME_LZMA" />
