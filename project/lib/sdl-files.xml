@@ -161,6 +161,7 @@
             <section if="macos">
 
                 <file name="${NATIVE_TOOLKIT_PATH}/sdl/src/core/macos/SDL_ioreg.c" />
+                <file name="${NATIVE_TOOLKIT_PATH}/sdl/src/core/macos/SDL_macos.m" />
 
             </section>
 
