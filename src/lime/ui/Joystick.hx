@@ -55,6 +55,10 @@ class Joystick
 	{
 		#if (lime_cffi && !macro)
 		return NativeCFFI.lime_joystick_has_rumble(this.id);
+		#elseif (js && html5)
+		var devices = __getDeviceData();
+		var hapticActuator = Joystick.__getHapticActuator(devices[this.id]);
+		return hapticActuator?.effects?.has('dual-rumble') ?? false;
 		#else
 		return false;
 		#end
@@ -64,6 +68,18 @@ class Joystick
 	{
 		#if (lime_cffi && !macro)
 		return NativeCFFI.lime_joystick_rumble(this.id, lowFrequencyRumble, highFrequencyRumble, duration);
+		#elseif (js && html5)
+		var devices = __getDeviceData();
+		var hapticActuator = Joystick.__getHapticActuator(devices[this.id]);
+		if (hapticActuator != null)
+		{
+			hapticActuator.playEffect('dual-rumble', {
+				duration: duration,
+				strongMagnitude: lowFrequencyRumble / 0xFFFF,
+				weakMagnitude: highFrequencyRumble / 0xFFFF
+			});
+		}
+		return hapticActuator != null;
 		#else
 		return false;
 		#end
@@ -73,6 +89,10 @@ class Joystick
 	{
 		#if (lime_cffi && !macro)
 		return NativeCFFI.lime_joystick_has_rumble_triggers(this.id);
+		#elseif (js && html5)
+		var devices = __getDeviceData();
+		var hapticActuator = Joystick.__getHapticActuator(devices[this.id]);
+		return hapticActuator?.effects?.has('trigger-rumble') ?? false;
 		#else
 		return false;
 		#end
@@ -82,6 +102,18 @@ class Joystick
 	{
 		#if (lime_cffi && !macro)
 		return NativeCFFI.lime_joystick_rumble_triggers(this.id, lowFrequencyRumble, highFrequencyRumble, duration);
+		#elseif (js && html5)
+		var devices = __getDeviceData();
+		var hapticActuator = Joystick.__getHapticActuator(devices[this.id]);
+		if (hapticActuator != null)
+		{
+			hapticActuator.playEffect('trigger-rumble', {
+				duration: duration,
+				strongMagnitude: lowFrequencyRumble / 0xFFFF,
+				weakMagnitude: highFrequencyRumble / 0xFFFF
+			});
+		}
+		return hapticActuator != null;
 		#else
 		return false;
 		#end
@@ -195,6 +227,19 @@ class Joystick
 		}
 
 		return res;
+	}
+
+	@:noCompletion private static function __getHapticActuator(gamepad:js.html.Gamepad):Null<Dynamic>
+	{
+		var hapticActuators = untyped gamepad.hapticActuators;
+		var vibrationActuator = untyped gamepad.vibrationActuator;
+
+		if (hapticActuators != null)
+		{
+			return hapticActuators[0];
+		}
+
+		return vibrationActuator;
 	}
 	#end
 
