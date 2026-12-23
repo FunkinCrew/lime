@@ -126,11 +126,11 @@ class NativeCFFI
 	private static final lime_render_event_manager_register = Prime.load("lime", "lime_render_event_manager_register", "oov");
 	private static final lime_system_get_allow_screen_timeout = Prime.load("lime", "lime_system_get_allow_screen_timeout", "b");
 	private static final lime_system_set_allow_screen_timeout = Prime.load("lime", "lime_system_set_allow_screen_timeout", "bb");
-	private static final lime_system_get_hint = Prime.load("lime", "lime_system_get_hint", "so");
-	private static final lime_system_set_hint = Prime.load("lime", "lime_system_set_hint", "ssv");
+	private static final lime_system_get_hint = Prime.load("lime", "lime_system_get_hint", "oo");
+	private static final lime_system_set_hint = Prime.load("lime", "lime_system_set_hint", "oov");
 	private static final lime_system_get_device_model = Prime.load("lime", "lime_system_get_device_model", "o");
 	private static final lime_system_get_device_vendor = Prime.load("lime", "lime_system_get_device_vendor", "o");
-	private static final lime_system_get_directory = Prime.load("lime", "lime_system_get_directory", "isso");
+	private static final lime_system_get_directory = Prime.load("lime", "lime_system_get_directory", "iooo");
 	private static final lime_system_get_display = Prime.load("lime", "lime_system_get_display", "io");
 	private static final lime_system_get_num_displays = Prime.load("lime", "lime_system_get_num_displays", "i");
 	private static final lime_system_get_platform_label = Prime.load("lime", "lime_system_get_platform_label", "o");
@@ -146,8 +146,8 @@ class NativeCFFI
 	private static final lime_system_get_timer = Prime.load("lime", "lime_system_get_timer", "d");
 	private static final lime_system_get_theme = Prime.load("lime", "lime_system_get_theme", "i");
 	private static final lime_system_get_power_info = Prime.load("lime", "lime_system_get_power_info", "o");
-	private static final lime_system_open_file = Prime.load("lime", "lime_system_open_file", "sv");
-	private static final lime_system_open_url = Prime.load("lime", "lime_system_open_url", "ssv");
+	private static final lime_system_open_file = Prime.load("lime", "lime_system_open_file", "ov");
+	private static final lime_system_open_url = Prime.load("lime", "lime_system_open_url", "oov");
 	private static final lime_text_event_manager_register = Prime.load("lime", "lime_text_event_manager_register", "oov");
 	private static final lime_touch_event_manager_register = Prime.load("lime", "lime_touch_event_manager_register", "oov");
 	private static final lime_gesture_event_manager_register = Prime.load("lime", "lime_gesture_event_manager_register", "oov");

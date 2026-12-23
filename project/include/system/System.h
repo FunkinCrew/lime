@@ -19,32 +19,24 @@ namespace lime
 	class System
 	{
 	  public:
-		static char *GetDeviceModel();
-		static char *GetDeviceVendor();
-		static char *GetPlatformLabel();
-		static char *GetPlatformName();
-		static char *GetPlatformVersion();
-
-		static char *GetDirectory(SystemDirectory type, const char *company, const char *title);
-
-		static int GetNumDisplays();
-		static void *GetDisplay(int id);
-
+		static value GetDeviceModel();
+		static value GetDeviceVendor();
+		static value GetPlatformLabel();
+		static value GetPlatformName();
+		static value GetPlatformVersion();
 		static double GetTimer();
-
 		static int GetTheme();
-
 		static value GetPowerInfo();
-
-		static void OpenFile(const char *path);
-		static void OpenURL(const char *url, const char *target);
-
-		static const char *GetHint(const char *key);
-		static void SetHint(const char *key, const char *value);
-
 		static bool GetAllowScreenTimeout();
 		static bool SetAllowScreenTimeout(bool allow);
-
+		static void OpenFile(const char *path);
+		static void OpenURL(const char *url, const char *target = nullptr);
+		static value GetHint(const char *key);
+		static void SetHint(const char *key, const char *hintValue);
+		static value GetPreferredLocales();
+		static value GetDirectory(SystemDirectory type, const char *company, const char *title);
+		static int GetNumDisplays();
+		static value GetDisplay(int id);
 #ifdef HX_WINDOWS
 		static int GetWindowsConsoleMode(int handleType);
 		static bool SetWindowsConsoleMode(int handleType, int mode);

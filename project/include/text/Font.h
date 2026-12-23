@@ -53,11 +53,11 @@ namespace lime
 
 		int GetAscender();
 		int GetDescender();
-		wchar_t *GetFamilyName();
+		value GetFamilyName();
 		int GetGlyphIndex(const char *character);
-		void *GetGlyphIndices(const char *characters);
-		void *GetGlyphMetrics(int index);
-		void *GetKerning(int leftIndex, int rightIndex);
+		value GetGlyphIndices(const char *characters);
+		value GetGlyphMetrics(int index);
+		value GetKerning(int leftIndex, int rightIndex);
 		int GetHeight();
 		int GetNumGlyphs();
 		int GetUnderlinePosition();

@@ -147,7 +147,7 @@ namespace lime
 		return face->descender;
 	}
 
-	wchar_t *Font::GetFamilyName()
+	value Font::GetFamilyName()
 	{
 		wchar_t *family_name = NULL;
 		FT_SfntName sfnt_name;
@@ -169,7 +169,9 @@ namespace lime
 						family_name = new wchar_t[len + 1];
 						mbstowcs(family_name, (const char *)sfnt_name.string, len);
 						family_name[len] = L'\0';
-						return family_name;
+						value result = alloc_wstring(family_name);
+						delete[] family_name;
+						return result;
 					}
 					else if ((sfnt_name.platform_id == TT_PLATFORM_MICROSOFT) && (sfnt_name.encoding_id == TT_MS_ID_UNICODE_CS))
 					{
@@ -182,13 +184,15 @@ namespace lime
 						}
 
 						family_name[len] = L'\0';
-						return family_name;
+						value result = alloc_wstring(family_name);
+						free(family_name);
+						return result;
 					}
 				}
 			}
 		}
 
-		return NULL;
+		return alloc_null();
 	}
 
 	int Font::GetGlyphIndex(const char *character)
@@ -203,7 +207,7 @@ namespace lime
 		return FT_Get_Char_Index(face, charCode);
 	}
 
-	void *Font::GetGlyphIndices(const char *characters)
+	value Font::GetGlyphIndices(const char *characters)
 	{
 		value indices = alloc_array(0);
 
@@ -220,7 +224,7 @@ namespace lime
 		return indices;
 	}
 
-	void *Font::GetGlyphMetrics(int index)
+	value Font::GetGlyphMetrics(int index)
 	{
 		if (FT_Load_Glyph(face, index, FT_LOAD_NO_BITMAP | FT_LOAD_FORCE_AUTOHINT | FT_LOAD_DEFAULT) == 0)
 		{
@@ -240,7 +244,7 @@ namespace lime
 		return alloc_null();
 	}
 
-	void *Font::GetKerning(int leftIndex, int rightIndex)
+	value Font::GetKerning(int leftIndex, int rightIndex)
 	{
 		FT_Vector kerning;
 

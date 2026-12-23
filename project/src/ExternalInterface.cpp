@@ -418,10 +418,7 @@ namespace lime
 	value lime_font_get_family_name(value fontHandle)
 	{
 		Font *font = (Font *)val_data(fontHandle);
-		wchar_t *name = font->GetFamilyName();
-		value result = alloc_wstring(name);
-		delete name;
-		return result;
+		return font->GetFamilyName();
 	}
 
 	int lime_font_get_glyph_index(value fontHandle, HxString character)
@@ -1201,62 +1198,24 @@ namespace lime
 		RenderEvent::eventObject = new AutoGCRoot(eventObject);
 	}
 
-	bool lime_system_get_allow_screen_timeout()
-	{
-		return System::GetAllowScreenTimeout();
-	}
-
 	value lime_system_get_device_model()
 	{
-#if defined(HX_WINDOWS) || defined(IPHONE)
-		char *model = System::GetDeviceModel();
-
-		if (model)
-		{
-			value result = alloc_string(model);
-			free(model);
-			return result;
-		}
-#endif
-
-		return alloc_null();
+		return System::GetDeviceModel();
 	}
 
 	value lime_system_get_device_vendor()
 	{
-#if defined(HX_WINDOWS) || defined(IPHONE)
-		char *vendor = System::GetDeviceVendor();
-
-		if (vendor)
-		{
-			value result = alloc_string(vendor);
-			free(vendor);
-			return result;
-		}
-#endif
-
-		return alloc_null();
+		return System::GetDeviceVendor();
 	}
 
-	value lime_system_get_directory(int type, HxString company, HxString title)
+	value lime_system_get_directory(int type, value company, value title)
 	{
-		char *path = System::GetDirectory((SystemDirectory)type, hxs_utf8(company, nullptr), hxs_utf8(title, nullptr));
-
-		if (path)
-		{
-			value result = alloc_string(path);
-			free(path);
-			return result;
-		}
-		else
-		{
-			return alloc_null();
-		}
+		return System::GetDirectory((SystemDirectory)type, val_string(company), val_string(title));
 	}
 
 	value lime_system_get_display(int id)
 	{
-		return (value)System::GetDisplay(id);
+		return System::GetDisplay(id);
 	}
 
 	int lime_system_get_num_displays()
@@ -1266,50 +1225,17 @@ namespace lime
 
 	value lime_system_get_platform_label()
 	{
-#if defined(HX_WINDOWS) || defined(IPHONE)
-		char *label = System::GetPlatformLabel();
-
-		if (label)
-		{
-			value result = alloc_string(label);
-			free(label);
-			return result;
-		}
-#endif
-
-		return alloc_null();
+		return System::GetPlatformLabel();
 	}
 
 	value lime_system_get_platform_name()
 	{
-#if defined(HX_WINDOWS) || defined(IPHONE)
-		char *name = System::GetPlatformName();
-
-		if (name)
-		{
-			value result = alloc_string(name);
-			free(name);
-			return result;
-		}
-#endif
-
-		return alloc_null();
+		return System::GetPlatformName();
 	}
 
 	value lime_system_get_platform_version()
 	{
-#if defined(HX_WINDOWS) || defined(IPHONE)
-		char *version = System::GetPlatformVersion();
-
-		if (version)
-		{
-			value result = alloc_string(version);
-			free(version);
-			return result;
-		}
-#endif
-
-		return alloc_null();
+		return System::GetPlatformVersion();
 	}
 
 	double lime_system_get_timer()
@@ -1327,6 +1253,16 @@ namespace lime
 		return System::GetPowerInfo();
 	}
 
+	bool lime_system_get_allow_screen_timeout()
+	{
+		return System::GetAllowScreenTimeout();
+	}
+
+	bool lime_system_set_allow_screen_timeout(bool allow)
+	{
+		return System::SetAllowScreenTimeout(allow);
+	}
+
 	int lime_system_get_windows_console_mode(int handleType)
 	{
 #if defined(HX_WINDOWS)
@@ -1336,38 +1272,24 @@ namespace lime
 #endif
 	}
 
-	void lime_system_open_file(HxString path)
+	void lime_system_open_file(value path)
 	{
-		System::OpenFile(path.c_str());
+		System::OpenFile(val_string(path));
 	}
 
-	void lime_system_open_url(HxString url, HxString target)
+	void lime_system_open_url(value url, value target)
 	{
-		System::OpenURL(url.c_str(), target.c_str());
+		System::OpenURL(val_string(url), val_string(target));
 	}
 
-	bool lime_system_set_allow_screen_timeout(bool allow)
+	value lime_system_get_hint(value key)
 	{
-		return System::SetAllowScreenTimeout(allow);
+		return System::GetHint(val_string(key));
 	}
 
-	value lime_system_get_hint(HxString hintKey)
+	void lime_system_set_hint(value key, value hintValue)
 	{
-		const char *hint = System::GetHint(hxs_utf8(hintKey, nullptr));
-
-		if (hint)
-		{
-			return alloc_string(hint);
-		}
-		else
-		{
-			return alloc_null();
-		}
-	}
-
-	void lime_system_set_hint(HxString hintKey, HxString hintValue)
-	{
-		System::SetHint(hxs_utf8(hintKey, nullptr), hxs_utf8(hintValue, nullptr));
+		System::SetHint(val_string(key), val_string(hintValue));
 	}
 
 	bool lime_system_set_windows_console_mode(int handleType, int mode)
@@ -1381,31 +1303,7 @@ namespace lime
 
 	value lime_system_get_preferred_locales()
 	{
-		int count = 0;
-
-		SDL_Locale **preferredLocales = SDL_GetPreferredLocales(&count);
-
-		if (preferredLocales)
-		{
-			value values = alloc_array(count);
-
-			for (int i = 0; i < count; i++)
-			{
-				if (!preferredLocales[i])
-					continue;
-
-				value value = alloc_empty_object();
-				alloc_field(value, val_id("language"), alloc_string(preferredLocales[i]->language));
-				alloc_field(value, val_id("country"), preferredLocales[i]->country ? alloc_string(preferredLocales[i]->country) : alloc_null());
-				val_array_set_i(values, i, value);
-			}
-
-			SDL_free(preferredLocales);
-
-			return values;
-		}
-
-		return alloc_null();
+		return System::GetPreferredLocales();
 	}
 
 	void lime_sensor_event_manager_register(value callback, value eventObject)
