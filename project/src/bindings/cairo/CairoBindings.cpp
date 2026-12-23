@@ -825,9 +825,9 @@ namespace lime
 		cairo_show_page((cairo_t *)val_data(handle));
 	}
 
-	void lime_cairo_show_text(value handle, HxString text)
+	void lime_cairo_show_text(value handle, value text)
 	{
-		cairo_show_text((cairo_t *)val_data(handle), (char *)text.__s);
+		cairo_show_text((cairo_t *)val_data(handle), val_string(text));
 	}
 
 	int lime_cairo_status(value handle)
@@ -855,9 +855,9 @@ namespace lime
 		cairo_surface_flush((cairo_surface_t *)val_data(handle));
 	}
 
-	void lime_cairo_text_path(value handle, HxString text)
+	void lime_cairo_text_path(value handle, value text)
 	{
-		cairo_text_path((cairo_t *)val_data(handle), (char *)text.__s);
+		cairo_text_path((cairo_t *)val_data(handle), val_string(text));
 	}
 
 	void lime_cairo_transform(value handle, value matrix)
@@ -880,10 +880,16 @@ namespace lime
 		return cairo_version();
 	}
 
-	HxString lime_cairo_version_string()
+	value lime_cairo_version_string()
 	{
 		const char *version = cairo_version_string();
-		return version ? HxString(version) : HxString(0, 0);
+
+		if (version)
+		{
+			return alloc_string(version);
+		}
+
+		return alloc_null();
 	}
 
 	DEFINE_PRIME6v(lime_cairo_arc);

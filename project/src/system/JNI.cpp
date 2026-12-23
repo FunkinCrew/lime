@@ -1023,7 +1023,7 @@ namespace lime
 
 	struct JNIField : public Object
 	{
-		JNIField(HxString inClass, HxString inField, HxString inSignature, bool inStatic)
+		JNIField(value inClass, value inField, value inSignature, bool inStatic)
 		{
 			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
 			JNIInit(env);
@@ -1032,23 +1032,27 @@ namespace lime
 			mField = 0;
 			mFieldType = JNIType(jniVoid, 0);
 
-			mClass = FindClass(inClass.__s);
+			const char *classStr = val_string(inClass);
+			const char *fieldStr = val_string(inField);
+			const char *sigStr = val_string(inSignature);
+
+			mClass = FindClass(classStr);
 
 			if (mClass)
 			{
 				if (inStatic)
 				{
-					mField = env->GetStaticFieldID(mClass, inField.__s, inSignature.__s);
+					mField = env->GetStaticFieldID(mClass, fieldStr, sigStr);
 				}
 				else
 				{
-					mField = env->GetFieldID(mClass, inField.__s, inSignature.__s);
+					mField = env->GetFieldID(mClass, fieldStr, sigStr);
 				}
 			}
 
 			if (Ok())
 			{
-				if (!ParseSignature(inSignature.__s))
+				if (!ParseSignature(sigStr))
 				{
 					mField = 0;
 				}
@@ -1264,7 +1268,7 @@ namespace lime
 		JNIType mFieldType;
 	};
 
-	value lime_jni_create_field(HxString inClass, HxString inField, HxString inSig, bool inStatic)
+	value lime_jni_create_field(value inClass, value inField, value inSig, bool inStatic)
 	{
 		JNIField *field = new JNIField(inClass, inField, inSig, inStatic);
 
@@ -1345,7 +1349,7 @@ namespace lime
 			MAX = 20
 		};
 
-		JNIMethod(HxString inClass, HxString inMethod, HxString inSignature, bool inStatic, bool inQuiet)
+		JNIMethod(value inClass, value inMethod, value inSignature, bool inStatic, bool inQuiet)
 		{
 			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
 			JNIInit(env);
@@ -1354,19 +1358,24 @@ namespace lime
 			mMethod = 0;
 			mReturn = JNIType(jniVoid, 0);
 			mArgCount = 0;
-			mIsConstructor = !strncmp(inMethod.__s, "<init>", 6);
 
-			mClass = FindClass(inClass.__s, inQuiet);
+			const char *classStr = val_string(inClass);
+			const char *methodStr = val_string(inMethod);
+			const char *sigStr = val_string(inSignature);
+
+			mIsConstructor = !strncmp(methodStr, "<init>", 6);
+
+			mClass = FindClass(classStr, inQuiet);
 
 			if (mClass)
 			{
 				if (inStatic && !mIsConstructor)
 				{
-					mMethod = env->GetStaticMethodID(mClass, inMethod.__s, inSignature.__s);
+					mMethod = env->GetStaticMethodID(mClass, methodStr, sigStr);
 				}
 				else
 				{
-					mMethod = env->GetMethodID(mClass, inMethod.__s, inSignature.__s);
+					mMethod = env->GetMethodID(mClass, methodStr, sigStr);
 				}
 
 				if (inQuiet)
@@ -1382,7 +1391,7 @@ namespace lime
 					CheckException(env);
 				}
 
-				if (Ok() && !ParseSignature(inSignature.__s))
+				if (Ok() && !ParseSignature(sigStr))
 				{
 					mMethod = 0;
 				}
@@ -1576,7 +1585,7 @@ namespace lime
 		bool mIsConstructor;
 	};
 
-	value lime_jni_create_method(HxString inClass, HxString inMethod, HxString inSig, bool inStatic, bool quiet)
+	value lime_jni_create_method(value inClass, value inMethod, value inSig, bool inStatic, bool quiet)
 	{
 		JNIMethod *method = new JNIMethod(inClass, inMethod, inSig, inStatic, quiet);
 

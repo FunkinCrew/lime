@@ -229,9 +229,9 @@ namespace lime
 		glBeginTransformFeedback(primitiveNode);
 	}
 
-	void lime_gl_bind_attrib_location(int program, int index, HxString name)
+	void lime_gl_bind_attrib_location(int program, int index, value name)
 	{
-		glBindAttribLocation(program, index, name.__s);
+		glBindAttribLocation(program, index, val_string(name));
 	}
 
 	void lime_gl_bind_buffer(int target, int buffer)
@@ -1050,9 +1050,9 @@ namespace lime
 		return data;
 	}
 
-	int lime_gl_get_attrib_location(int program, HxString name)
+	int lime_gl_get_attrib_location(int program, value name)
 	{
-		return glGetAttribLocation(program, name.__s);
+		return glGetAttribLocation(program, val_string(name));
 	}
 
 	bool lime_gl_get_boolean(int pname)
@@ -1115,7 +1115,7 @@ namespace lime
 		return glGetError();
 	}
 
-	value lime_gl_get_extension(HxString name)
+	value lime_gl_get_extension(value name)
 	{
 		return alloc_null();
 	}
@@ -1132,9 +1132,9 @@ namespace lime
 		glGetFloatv(pname, (GLfloat *)(uintptr_t)params);
 	}
 
-	int lime_gl_get_frag_data_location(int program, HxString name)
+	int lime_gl_get_frag_data_location(int program, value name)
 	{
-		return glGetFragDataLocation(program, name.__s);
+		return glGetFragDataLocation(program, val_string(name));
 	}
 
 	int lime_gl_get_framebuffer_attachment_parameteri(int target, int attachment, int pname)
@@ -1540,14 +1540,14 @@ namespace lime
 		glGetUniformuiv(program, location, (GLuint *)(uintptr_t)params);
 	}
 
-	int lime_gl_get_uniform_block_index(int program, HxString uniformBlockName)
+	int lime_gl_get_uniform_block_index(int program, value uniformBlockName)
 	{
-		return glGetUniformBlockIndex(program, uniformBlockName.__s);
+		return glGetUniformBlockIndex(program, val_string(uniformBlockName));
 	}
 
-	int lime_gl_get_uniform_location(int program, HxString name)
+	int lime_gl_get_uniform_location(int program, value name)
 	{
-		return glGetUniformLocation(program, name.__s);
+		return glGetUniformLocation(program, val_string(name));
 	}
 
 	float lime_gl_get_vertex_attribf(int index, int pname)
@@ -1908,9 +1908,11 @@ namespace lime
 		glShaderBinary(size, _shaders, binaryformat, (void *)(uintptr_t)binary, length);
 	}
 
-	void lime_gl_shader_source(int handle, HxString source)
+	void lime_gl_shader_source(int handle, value source)
 	{
-		glShaderSource(handle, 1, &source.__s, 0);
+		const char *src = val_string(source);
+
+		glShaderSource(handle, 1, &src, 0);
 	}
 
 	void lime_gl_stencil_func(int func, int ref, int mask)

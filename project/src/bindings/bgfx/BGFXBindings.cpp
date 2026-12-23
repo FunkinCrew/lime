@@ -9,8 +9,8 @@
 #endif
 
 #include <bgfx/bgfx.h>
-#include <bx/file.h>
 #include <bindings/bgfx/BGFXBindings.h>
+#include <bx/file.h>
 #include <cinttypes>
 #include <cstring>
 #include <map>
@@ -633,9 +633,9 @@ namespace lime
 		bgfx::dbgTextClear((uint8_t)attr, _small);
 	}
 
-	void lime_bgfx_dbg_text_printf(int x, int y, int attr, HxString text)
+	void lime_bgfx_dbg_text_printf(int x, int y, int attr, value text)
 	{
-		bgfx::dbgTextPrintf((uint16_t)x, (uint16_t)y, (uint8_t)attr, "%s", hxs_utf8(text, nullptr));
+		bgfx::dbgTextPrintf((uint16_t)x, (uint16_t)y, (uint8_t)attr, "%s", val_string(text));
 	}
 
 	void lime_bgfx_dbg_text_image(int x, int y, int width, int height, double data, int pitch)
@@ -1497,14 +1497,14 @@ namespace lime
 		return true;
 	}
 
-	bool lime_bgfx_compile_shader_string(int type, HxString shaderSource, HxString varyingDef, HxString defines, HxString profile, HxString includeDirs, value data)
+	bool lime_bgfx_compile_shader_string(int type, value shaderSource, value varyingDef, value defines, value profile, value includeDirs, value data)
 	{
-		return compileShader(type, hxs_utf8(shaderSource, nullptr), hxs_utf8(varyingDef, nullptr), hxs_utf8(defines, nullptr), hxs_utf8(profile, nullptr), hxs_utf8(includeDirs, nullptr), "<string>", data);
+		return compileShader(type, val_string(shaderSource), val_string(varyingDef), val_string(defines), val_string(profile), val_string(includeDirs), "<string>", data);
 	}
 
-	HxString lime_bgfx_get_last_shader_message()
+	value lime_bgfx_get_last_shader_message()
 	{
-		return __lastShaderMessage.empty() ? HxString(0, 0) : HxString(__lastShaderMessage.c_str());
+		return __lastShaderMessage.empty() ? alloc_null() : alloc_string(__lastShaderMessage.c_str());
 	}
 
 	static char *loadShaderSource(const char *path)
@@ -1530,10 +1530,10 @@ namespace lime
 		return NULL;
 	}
 
-	bool lime_bgfx_compile_shader_file(int type, HxString filePath, HxString varyingPath, HxString defines, HxString profile, HxString includeDirs, value data)
+	bool lime_bgfx_compile_shader_file(int type, value filePath, value varyingPath, value defines, value profile, value includeDirs, value data)
 	{
-		const char *path = hxs_utf8(filePath, nullptr);
-		const char *varyingFile = hxs_utf8(varyingPath, nullptr);
+		const char *path = val_string(filePath);
+		const char *varyingFile = val_string(varyingPath);
 
 		if (!path || !*path)
 		{
@@ -1554,7 +1554,7 @@ namespace lime
 			varying = loadShaderSource(varyingFile);
 		}
 
-		bool result = compileShader(type, src, varying ? varying : "", hxs_utf8(defines, nullptr), hxs_utf8(profile, nullptr), hxs_utf8(includeDirs, nullptr), path, data);
+		bool result = compileShader(type, src, varying ? varying : "", val_string(defines), val_string(profile), val_string(includeDirs), path, data);
 
 		SDL_free(src);
 
@@ -1701,15 +1701,15 @@ namespace lime
 #endif
 	}
 
-	value lime_bgfx_create_uniform(HxString name, int type, int num)
+	value lime_bgfx_create_uniform(value name, int type, int num)
 	{
-		bgfx::UniformHandle *uniform = new bgfx::UniformHandle(bgfx::createUniform(hxs_utf8(name, nullptr), (bgfx::UniformType::Enum)type, (uint16_t)num));
+		bgfx::UniformHandle *uniform = new bgfx::UniformHandle(bgfx::createUniform(val_string(name), (bgfx::UniformType::Enum)type, (uint16_t)num));
 		return CFFIPointer(uniform, gc_bgfx_uniform);
 	}
 
-	value lime_bgfx_create_uniform_freq(HxString name, int freq, int type, int num)
+	value lime_bgfx_create_uniform_freq(value name, int freq, int type, int num)
 	{
-		bgfx::UniformHandle *uniform = new bgfx::UniformHandle(bgfx::createUniform(hxs_utf8(name, nullptr), (bgfx::UniformFreq::Enum)freq, (bgfx::UniformType::Enum)type, (uint16_t)num));
+		bgfx::UniformHandle *uniform = new bgfx::UniformHandle(bgfx::createUniform(val_string(name), (bgfx::UniformFreq::Enum)freq, (bgfx::UniformType::Enum)type, (uint16_t)num));
 		return CFFIPointer(uniform, gc_bgfx_uniform);
 	}
 
@@ -2138,9 +2138,9 @@ namespace lime
 		bgfx::setViewMode((bgfx::ViewId)id, (bgfx::ViewMode::Enum)mode);
 	}
 
-	void lime_bgfx_set_view_name(int id, HxString name)
+	void lime_bgfx_set_view_name(int id, value name)
 	{
-		bgfx::setViewName((bgfx::ViewId)id, hxs_utf8(name, nullptr));
+		bgfx::setViewName((bgfx::ViewId)id, val_string(name));
 	}
 
 	void lime_bgfx_set_view_order(int id, int num, value order)
@@ -2198,9 +2198,9 @@ namespace lime
 		bgfx::setCondition(*oqh, visible);
 	}
 
-	void lime_bgfx_set_marker(HxString name)
+	void lime_bgfx_set_marker(value name)
 	{
-		bgfx::setMarker(hxs_utf8(name, nullptr));
+		bgfx::setMarker(val_string(name));
 	}
 
 	void lime_bgfx_set_palette_color(int index, double r, double g, double b, double a)
@@ -2218,34 +2218,34 @@ namespace lime
 		bgfx::setViewShadingRate((bgfx::ViewId)id, (bgfx::ShadingRate::Enum)shadingRate);
 	}
 
-	void lime_bgfx_set_shader_name(value handle, HxString name)
+	void lime_bgfx_set_shader_name(value handle, value name)
 	{
 		bgfx::ShaderHandle *shader = (bgfx::ShaderHandle *)val_data(handle);
-		bgfx::setName(*shader, hxs_utf8(name, nullptr));
+		bgfx::setName(*shader, val_string(name));
 	}
 
-	void lime_bgfx_set_texture_name(value handle, HxString name)
+	void lime_bgfx_set_texture_name(value handle, value name)
 	{
 		bgfx::TextureHandle *th = (bgfx::TextureHandle *)val_data(handle);
-		bgfx::setName(*th, hxs_utf8(name, nullptr));
+		bgfx::setName(*th, val_string(name));
 	}
 
-	void lime_bgfx_set_frame_buffer_name(value handle, HxString name)
+	void lime_bgfx_set_frame_buffer_name(value handle, value name)
 	{
 		bgfx::FrameBufferHandle *fbh = (bgfx::FrameBufferHandle *)val_data(handle);
-		bgfx::setName(*fbh, hxs_utf8(name, nullptr));
+		bgfx::setName(*fbh, val_string(name));
 	}
 
-	void lime_bgfx_set_index_buffer_name(value handle, HxString name)
+	void lime_bgfx_set_index_buffer_name(value handle, value name)
 	{
 		bgfx::IndexBufferHandle *ibh = (bgfx::IndexBufferHandle *)val_data(handle);
-		bgfx::setName(*ibh, hxs_utf8(name, nullptr));
+		bgfx::setName(*ibh, val_string(name));
 	}
 
-	void lime_bgfx_set_vertex_buffer_name(value handle, HxString name)
+	void lime_bgfx_set_vertex_buffer_name(value handle, value name)
 	{
 		bgfx::VertexBufferHandle *vbh = (bgfx::VertexBufferHandle *)val_data(handle);
-		bgfx::setName(*vbh, hxs_utf8(name, nullptr));
+		bgfx::setName(*vbh, val_string(name));
 	}
 
 	int lime_bgfx_get_renderer_type()
@@ -2320,7 +2320,7 @@ namespace lime
 		bgfx::topologySortTriList((bgfx::TopologySort::Enum)sort, (void *)(uintptr_t)dst, (uint32_t)dstSize, (const float *)(uintptr_t)dir, (const float *)(uintptr_t)pos, (const void *)(uintptr_t)vertices, (uint32_t)stride, (const void *)(uintptr_t)indices, (uint32_t)numIndices, index32);
 	}
 
-	void lime_bgfx_request_screen_shot(value handle, HxString filePath, value data, value callback)
+	void lime_bgfx_request_screen_shot(value handle, value filePath, value data, value callback)
 	{
 		bgfx::FrameBufferHandle fbh = BGFX_INVALID_HANDLE;
 
@@ -2329,7 +2329,7 @@ namespace lime
 			fbh = *(bgfx::FrameBufferHandle *)val_data(handle);
 		}
 
-		const char *path = hxs_utf8(filePath, nullptr);
+		const char *path = val_string(filePath);
 
 		if (!val_is_null(data) && !val_is_null(callback))
 		{

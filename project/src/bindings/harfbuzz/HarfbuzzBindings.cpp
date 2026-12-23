@@ -108,16 +108,11 @@ namespace lime
 		hb_buffer_add((hb_buffer_t *)val_data(buffer), (hb_codepoint_t)codepoint, cluster);
 	}
 
-	void lime_hb_buffer_add_hxstring(value buffer, HxString text, int itemOffset, int itemLength)
+	void lime_hb_buffer_add_string(value buffer, value text, int itemOffset, int itemLength)
 	{
-		if (hxs_encoding(text) == hx::StringUtf16)
-		{
-			hb_buffer_add_utf16((hb_buffer_t *)val_data(buffer), (const uint16_t *)text.c_str(), text.length, itemOffset, itemLength);
-		}
-		else
-		{
-			hb_buffer_add_utf8((hb_buffer_t *)val_data(buffer), text.c_str(), text.length, itemOffset, itemLength);
-		}
+		const char *str = val_string(text);
+		int length = itemLength >= 0 ? itemLength : (str ? (int)strlen(str) : 0);
+		hb_buffer_add_utf8((hb_buffer_t *)val_data(buffer), str, length, itemOffset, itemLength);
 	}
 
 	void lime_hb_buffer_add_codepoints(value buffer, double text, int textLength, int itemOffset, int itemLength)
@@ -125,16 +120,9 @@ namespace lime
 		hb_buffer_add_codepoints((hb_buffer_t *)val_data(buffer), (const hb_codepoint_t *)(uintptr_t)text, textLength, itemOffset, itemLength);
 	}
 
-	void lime_hb_buffer_add_utf8(value buffer, HxString text, int itemOffset, int itemLength)
+	void lime_hb_buffer_add_utf8(value buffer, value text, int itemOffset, int itemLength)
 	{
-		int textLength = text.length;
-		if (hxs_encoding(text) == hx::StringUtf16)
-		{
-			// hxs_utf8 doesn't give us the length, so treat it as null terminated
-			textLength = -1;
-		}
-
-		hb_buffer_add_utf8((hb_buffer_t *)val_data(buffer), hxs_utf8(text, nullptr), textLength, itemOffset, itemLength);
+		hb_buffer_add_utf8((hb_buffer_t *)val_data(buffer), val_string(text), -1, itemOffset, itemLength);
 	}
 
 	void lime_hb_buffer_add_utf16(value buffer, double text, int textLength, int itemOffset, int itemLength)
@@ -300,9 +288,11 @@ namespace lime
 		hb_buffer_reverse_clusters((hb_buffer_t *)val_data(buffer));
 	}
 
-	int lime_hb_buffer_serialize_format_from_string(HxString str)
+	int lime_hb_buffer_serialize_format_from_string(value str)
 	{
-		return hb_buffer_serialize_format_from_string(str.c_str(), str.length);
+		const char *cstr = val_string(str);
+
+		return hb_buffer_serialize_format_from_string(cstr, cstr ? (int)strlen(cstr) : 0);
 	}
 
 	value lime_hb_buffer_serialize_format_to_string(int format)
@@ -451,11 +441,13 @@ namespace lime
 		hb_face_set_upem((hb_face_t *)val_data(face), upem);
 	}
 
-	value lime_hb_feature_from_string(HxString str)
+	value lime_hb_feature_from_string(value str)
 	{
+		const char *cstr = val_string(str);
+
 		hb_feature_t feature;
 
-		if (hb_feature_from_string(str.c_str(), str.length, &feature))
+		if (hb_feature_from_string(cstr, cstr ? (int)strlen(cstr) : 0, &feature))
 		{
 			// TODO;
 			return alloc_null();
@@ -554,11 +546,13 @@ namespace lime
 		return result.Value();
 	}
 
-	int lime_hb_font_glyph_from_string(value font, HxString s)
+	int lime_hb_font_glyph_from_string(value font, value s)
 	{
+		const char *cstr = val_string(s);
+
 		hb_codepoint_t glyph = 0;
 
-		if (hb_font_glyph_from_string((hb_font_t *)val_data(font), s.c_str(), s.length, &glyph))
+		if (hb_font_glyph_from_string((hb_font_t *)val_data(font), cstr, cstr ? (int)strlen(cstr) : 0, &glyph))
 		{
 			return glyph;
 		}
@@ -629,9 +623,10 @@ namespace lime
 		hb_ft_font_set_load_flags((hb_font_t *)val_data(font), loadFlags);
 	}
 
-	value lime_hb_language_from_string(HxString str)
+	value lime_hb_language_from_string(value str)
 	{
-		hb_language_t language = hb_language_from_string(str.c_str(), str.length);
+		const char *cstr = val_string(str);
+		hb_language_t language = hb_language_from_string(cstr, cstr ? (int)strlen(cstr) : 0);
 		return CFFIPointer((void *)language);
 	}
 
@@ -841,7 +836,7 @@ namespace lime
 	DEFINE_PRIME1(lime_hb_blob_is_immutable);
 	DEFINE_PRIME1v(lime_hb_blob_make_immutable);
 	DEFINE_PRIME3v(lime_hb_buffer_add);
-	DEFINE_PRIME4v(lime_hb_buffer_add_hxstring);
+	DEFINE_PRIME4v(lime_hb_buffer_add_string);
 	DEFINE_PRIME5v(lime_hb_buffer_add_codepoints);
 	DEFINE_PRIME4v(lime_hb_buffer_add_utf8);
 	DEFINE_PRIME5v(lime_hb_buffer_add_utf16);

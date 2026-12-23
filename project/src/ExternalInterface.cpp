@@ -108,7 +108,7 @@ namespace lime
 		ApplicationEvent::eventObject = new AutoGCRoot(eventObject);
 	}
 
-	int lime_application_alert(value application, int type, HxString message, HxString title, value buttons)
+	int lime_application_alert(value application, int type, value message, value title, value buttons)
 	{
 		Application *app = (Application *)val_data(application);
 
@@ -126,7 +126,7 @@ namespace lime
 			}
 		}
 
-		return app->Alert(type, hxs_utf8(message, nullptr), hxs_utf8(title, nullptr), targetButtons.data(), targetButtons.size());
+		return app->Alert(type, val_string(message), val_string(title), targetButtons.data(), targetButtons.size());
 	}
 
 	int lime_application_exec(value application)
@@ -184,9 +184,9 @@ namespace lime
 		HaxeResource::Init(val_is_null(listNames) ? NULL : new AutoGCRoot(listNames), val_is_null(getBytes) ? NULL : new AutoGCRoot(getBytes));
 	}
 
-	int lime_bytes_read_file(HxString path, value bytes)
+	int lime_bytes_read_file(value path, value bytes)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (!file.handle)
 		{
@@ -217,9 +217,9 @@ namespace lime
 		return bytesRead;
 	}
 
-	void lime_bytes_write_file(HxString path, value bytes)
+	void lime_bytes_write_file(value path, value bytes)
 	{
-		File file(hxs_utf8(path, nullptr), "wb");
+		File file(val_string(path), "wb");
 
 		if (file.handle)
 		{
@@ -257,9 +257,9 @@ namespace lime
 		return Clipboard::HasText();
 	}
 
-	void lime_clipboard_set_text(HxString text)
+	void lime_clipboard_set_text(value text)
 	{
-		Clipboard::SetText(hxs_utf8(text, nullptr));
+		Clipboard::SetText(val_string(text));
 	}
 
 	double lime_data_pointer_offset(double pointer, int offset)
@@ -291,12 +291,12 @@ namespace lime
 		DropEvent::eventObject = new AutoGCRoot(eventObject);
 	}
 
-	void lime_file_dialog_open_directory(value window, HxString title, value callback, HxString defaultPath, bool allowMultiple)
+	void lime_file_dialog_open_directory(value window, value title, value callback, value defaultPath, bool allowMultiple)
 	{
 		Window *targetWindow = window ? (Window *)val_data(window) : nullptr;
-		const char *targetTitle = hxs_utf8(title, nullptr);
+		const char *targetTitle = val_string(title);
 		AutoGCRoot *targetCallback = new AutoGCRoot(callback);
-		const char *targetDefaultPath = hxs_utf8(defaultPath, nullptr);
+		const char *targetDefaultPath = val_string(defaultPath);
 
 		FileDialog::OpenDirectory(
 			targetWindow, targetTitle,
@@ -318,12 +318,12 @@ namespace lime
 			targetDefaultPath, allowMultiple);
 	}
 
-	void lime_file_dialog_open_file(value window, HxString title, value callback, value names, value patterns, int filterCount, HxString defaultPath, bool allowMultiple)
+	void lime_file_dialog_open_file(value window, value title, value callback, value names, value patterns, int filterCount, value defaultPath, bool allowMultiple)
 	{
 		Window *targetWindow = window ? (Window *)val_data(window) : nullptr;
-		const char *targetTitle = hxs_utf8(title, nullptr);
+		const char *targetTitle = val_string(title);
 		AutoGCRoot *targetCallback = new AutoGCRoot(callback);
-		const char *targetDefaultPath = hxs_utf8(defaultPath, nullptr);
+		const char *targetDefaultPath = val_string(defaultPath);
 
 		int targetCount = 0;
 
@@ -364,12 +364,12 @@ namespace lime
 			targetNames.data(), targetPatterns.data(), targetCount, targetDefaultPath, allowMultiple);
 	}
 
-	void lime_file_dialog_save_file(value window, HxString title, value callback, value names, value patterns, int filterCount, HxString defaultPath)
+	void lime_file_dialog_save_file(value window, value title, value callback, value names, value patterns, int filterCount, value defaultPath)
 	{
 		Window *targetWindow = window ? (Window *)val_data(window) : nullptr;
-		const char *targetTitle = hxs_utf8(title, nullptr);
+		const char *targetTitle = val_string(title);
 		AutoGCRoot *targetCallback = new AutoGCRoot(callback);
-		const char *targetDefaultPath = hxs_utf8(defaultPath, nullptr);
+		const char *targetDefaultPath = val_string(defaultPath);
 
 		int targetCount = 0;
 
@@ -421,28 +421,28 @@ namespace lime
 		return font->GetFamilyName();
 	}
 
-	int lime_font_get_glyph_index(value fontHandle, HxString character)
+	int lime_font_get_glyph_index(value fontHandle, value character)
 	{
 		Font *font = (Font *)val_data(fontHandle);
-		return font->GetGlyphIndex(hxs_utf8(character, nullptr));
+		return font->GetGlyphIndex(val_string(character));
 	}
 
-	value lime_font_get_glyph_indices(value fontHandle, HxString characters)
+	value lime_font_get_glyph_indices(value fontHandle, value characters)
 	{
 		Font *font = (Font *)val_data(fontHandle);
-		return (value)font->GetGlyphIndices(hxs_utf8(characters, nullptr));
+		return font->GetGlyphIndices(val_string(characters));
 	}
 
 	value lime_font_get_glyph_metrics(value fontHandle, int index)
 	{
 		Font *font = (Font *)val_data(fontHandle);
-		return (value)font->GetGlyphMetrics(index);
+		return font->GetGlyphMetrics(index);
 	}
 
 	value lime_font_get_glyph_kerning(value fontHandle, int leftIndex, int rightIndex)
 	{
 		Font *font = (Font *)val_data(fontHandle);
-		return (value)font->GetKerning(leftIndex, rightIndex);
+		return font->GetKerning(leftIndex, rightIndex);
 	}
 
 	int lime_font_get_height(value fontHandle)
@@ -946,9 +946,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_png_decode_file(HxString path, value buffer)
+	bool lime_png_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -984,9 +984,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_jpeg_decode_file(HxString path, value buffer)
+	bool lime_jpeg_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1022,9 +1022,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_bmp_decode_file(HxString path, value buffer)
+	bool lime_bmp_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1060,9 +1060,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_svg_decode_file(HxString path, value buffer)
+	bool lime_svg_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1098,9 +1098,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_svg_decode_sized_file(HxString path, int width, int height, value buffer)
+	bool lime_svg_decode_sized_file(value path, int width, int height, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1136,9 +1136,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_gif_decode_file(HxString path, value buffer)
+	bool lime_gif_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1174,9 +1174,9 @@ namespace lime
 		return false;
 	}
 
-	bool lime_webp_decode_file(HxString path, value buffer)
+	bool lime_webp_decode_file(value path, value buffer)
 	{
-		File file(hxs_utf8(path, nullptr), "rb");
+		File file(val_string(path), "rb");
 
 		if (file.handle)
 		{
@@ -1355,7 +1355,7 @@ namespace lime
 		GestureEvent::eventObject = new AutoGCRoot(eventObject);
 	}
 
-	int lime_window_alert(value window, int type, HxString message, HxString title, value buttons)
+	int lime_window_alert(value window, int type, value message, value title, value buttons)
 	{
 		Window *targetWindow = (Window *)val_data(window);
 
@@ -1373,7 +1373,7 @@ namespace lime
 			}
 		}
 
-		return targetWindow->Alert(type, hxs_utf8(message, nullptr), hxs_utf8(title, nullptr), targetButtons.data(), targetButtons.size());
+		return targetWindow->Alert(type, val_string(message), val_string(title), targetButtons.data(), targetButtons.size());
 	}
 
 	bool lime_window_set_vsync_mode(value window, int mode)
@@ -1398,9 +1398,9 @@ namespace lime
 		((Window *)val_data(window))->ContextMakeCurrent();
 	}
 
-	value lime_window_create(value application, int width, int height, int flags, HxString title)
+	value lime_window_create(value application, int width, int height, int flags, value title)
 	{
-		Window *window = new Window((Application *)val_data(application), width, height, flags, hxs_utf8(title, nullptr));
+		Window *window = new Window((Application *)val_data(application), width, height, flags, val_string(title));
 		return CFFIPointer(window, gc_window);
 	}
 
@@ -1609,10 +1609,10 @@ namespace lime
 		targetWindow->SetTextInputRect(&_rect);
 	}
 
-	value lime_window_set_title(value window, HxString title)
+	value lime_window_set_title(value window, value title)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		const char *titleUtf8 = hxs_utf8(title, nullptr);
+		const char *titleUtf8 = val_string(title);
 		const char *result = targetWindow->SetTitle(titleUtf8);
 
 		if (result)

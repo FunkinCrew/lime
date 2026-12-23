@@ -270,9 +270,9 @@ namespace lime
 		return result;
 	}
 
-	int lime_ma_log_post(value pLog, int level, HxString pMessage)
+	int lime_ma_log_post(value pLog, int level, value pMessage)
 	{
-		return ma_log_post((ma_log *)val_data(pLog), level, hxs_utf8(pMessage, nullptr));
+		return ma_log_post((ma_log *)val_data(pLog), level, val_string(pMessage));
 	}
 
 	ma_result ma_decoder_read_callback(ma_decoder *pDecoder, void *pBufferOut, size_t bytesToRead, size_t *pBytesRead)

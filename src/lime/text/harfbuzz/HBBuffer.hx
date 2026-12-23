@@ -39,7 +39,7 @@ abstract HBBuffer(CFFIPointer) from CFFIPointer to CFFIPointer
 	public function addString(text:String, itemOffset:Int, itemLength:Int):Void
 	{
 		#if (lime_cffi && lime_harfbuzz && !macro)
-		NativeCFFI.lime_hb_buffer_add_hxstring(this, text, itemOffset, itemLength);
+		NativeCFFI.lime_hb_buffer_add_string(this, text, itemOffset, itemLength);
 		#end
 	}
 
