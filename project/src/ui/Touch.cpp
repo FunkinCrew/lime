@@ -22,9 +22,16 @@ namespace lime
 		return result;
 	}
 
-	const char *Touch::GetDeviceName(int id)
+	value Touch::GetDeviceName(int id)
 	{
-		return SDL_GetTouchDeviceName(id);
+		const char *name = SDL_GetTouchDeviceName(id);
+
+		if (name)
+		{
+			return alloc_string(name);
+		}
+
+		return alloc_null();
 	}
 
 	int Touch::GetDeviceType(int id)

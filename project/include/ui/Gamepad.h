@@ -11,8 +11,8 @@ namespace lime
 		static bool Connect(int id);
 		static bool Disconnect(int id);
 		static void AddMapping(const char *content);
-		static char *GetDeviceGUID(int id);
-		static const char *GetDeviceName(int id);
+		static value GetDeviceGUID(int id);
+		static value GetDeviceName(int id);
 		static int GetDeviceType(int id);
 		static int GetButtonLabel(int id, int button);
 		static value GetPowerInfo(int id);

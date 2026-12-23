@@ -33,26 +33,25 @@ namespace lime
 		SDL_AddGamepadMapping(content);
 	}
 
-	char *Gamepad::GetDeviceGUID(int id)
+	value Gamepad::GetDeviceGUID(int id)
 	{
-		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+		char guid[64];
 
-		if (!gameController)
-			return nullptr;
+		SDL_GUIDToString(SDL_GetGamepadGUIDForID(id), guid, sizeof(guid));
 
-		char *guid = new char[64];
-		SDL_GUIDToString(SDL_GetGamepadGUIDForID(id), guid, 64);
-		return guid;
+		return alloc_string(guid);
 	}
 
-	const char *Gamepad::GetDeviceName(int id)
+	value Gamepad::GetDeviceName(int id)
 	{
-		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
+		const char *name = SDL_GetGamepadNameForID(id);
 
-		if (!gameController)
-			return nullptr;
+		if (name)
+		{
+			return alloc_string(name);
+		}
 
-		return SDL_GetGamepadName(gameController);
+		return alloc_null();
 	}
 
 	int Gamepad::GetDeviceType(int id)

@@ -49,9 +49,16 @@ namespace lime
 		return true;
 	}
 
-	const char *Sensor::GetDeviceName(int id)
+	value Sensor::GetDeviceName(int id)
 	{
-		return SDL_GetSensorNameForID(id);
+		const char *name = SDL_GetSensorNameForID(id);
+
+		if (name)
+		{
+			return alloc_string(name);
+		}
+
+		return alloc_null();
 	}
 
 	int Sensor::GetDeviceType(int id)

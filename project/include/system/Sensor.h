@@ -11,7 +11,7 @@ namespace lime
 		static value GetDevices();
 		static bool Open(int id);
 		static bool Close(int id);
-		static const char *GetDeviceName(int id);
+		static value GetDeviceName(int id);
 		static int GetDeviceType(int id);
 	};
 

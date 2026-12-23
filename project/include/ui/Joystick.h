@@ -10,8 +10,8 @@ namespace lime
 	  public:
 		static bool Connect(int id);
 		static bool Disconnect(int id);
-		static char *GetDeviceGUID(int id);
-		static const char *GetDeviceName(int id);
+		static value GetDeviceGUID(int id);
+		static value GetDeviceName(int id);
 		static int GetDeviceType(int id);
 		static value GetPowerInfo(int id);
 		static int GetNumAxes(int id);

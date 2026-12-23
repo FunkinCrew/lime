@@ -26,26 +26,25 @@ namespace lime
 		return true;
 	}
 
-	char *Joystick::GetDeviceGUID(int id)
+	value Joystick::GetDeviceGUID(int id)
 	{
-		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+		char guid[64];
 
-		if (!joystick)
-			return nullptr;
+		SDL_GUIDToString(SDL_GetJoystickGUIDForID(id), guid, sizeof(guid));
 
-		char *guid = new char[64];
-		SDL_GUIDToString(SDL_GetJoystickGUID(joystick), guid, 64);
-		return guid;
+		return alloc_string(guid);
 	}
 
-	const char *Joystick::GetDeviceName(int id)
+	value Joystick::GetDeviceName(int id)
 	{
-		SDL_Joystick *joystick = SDL_GetJoystickFromID(id);
+		const char *name = SDL_GetJoystickNameForID(id);
 
-		if (!joystick)
-			return nullptr;
+		if (name)
+		{
+			return alloc_string(name);
+		}
 
-		return SDL_GetJoystickName(joystick);
+		return alloc_null();
 	}
 
 	int Joystick::GetDeviceType(int id)
