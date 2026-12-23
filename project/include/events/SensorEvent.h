@@ -11,7 +11,6 @@ namespace lime
 		double x;
 		double y;
 		double z;
-		int type;
 
 		static AutoGCRoot *callback;
 		static AutoGCRoot *eventObject;

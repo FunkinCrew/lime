@@ -319,50 +319,6 @@ namespace lime
 		return display;
 	}
 
-	int System::GetFirstGyroscopeSensorId()
-	{
-		int count = 0;
-
-		SDL_SensorID *sensors = SDL_GetSensors(&count);
-
-		if (!sensors)
-			return -1;
-
-		for (int i = 0; i < count; i++)
-		{
-			if (SDL_GetSensorTypeForID(sensors[i]) == SDL_SENSOR_GYRO)
-			{
-				SDL_free(sensors);
-				return sensors[i];
-			}
-		}
-
-		SDL_free(sensors);
-		return -1;
-	}
-
-	int System::GetFirstAccelerometerSensorId()
-	{
-		int count = 0;
-
-		SDL_SensorID *sensors = SDL_GetSensors(&count);
-
-		if (!sensors)
-			return -1;
-
-		for (int i = 0; i < count; i++)
-		{
-			if (SDL_GetSensorTypeForID(sensors[i]) == SDL_SENSOR_ACCEL)
-			{
-				SDL_free(sensors);
-				return sensors[i];
-			}
-		}
-
-		SDL_free(sensors);
-		return -1;
-	}
-
 	double System::GetTimer()
 	{
 		return SDL_GetTicksNS();

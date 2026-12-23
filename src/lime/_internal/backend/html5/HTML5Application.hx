@@ -11,8 +11,6 @@ import lime.app.Application;
 import lime.media.AudioManager;
 import lime.system.Orientation;
 import lime.system.Theme;
-import lime.system.Sensor;
-import lime.system.SensorType;
 import lime.ui.GamepadAxis;
 import lime.ui.KeyCode;
 import lime.ui.KeyModifier;
@@ -23,14 +21,11 @@ import lime.ui.Window;
 
 @:access(lime._internal.backend.html5.HTML5Window)
 @:access(lime.app.Application)
-@:access(lime.system.Sensor)
 @:access(lime.ui.Gamepad)
 @:access(lime.ui.Joystick)
 @:access(lime.ui.Window)
 class HTML5Application
 {
-	private var accelerometer:Sensor;
-	private var gyroscope:Sensor;
 	private var systemThemeQuery:MediaQueryList;
 	private var currentUpdate:Float;
 	private var deltaTime:Float;
@@ -60,16 +55,6 @@ class HTML5Application
 		framePeriod = -1;
 
 		AudioManager.init();
-
-		if (Reflect.hasField(Browser.window, "DeviceMotionEvent"))
-		{
-			accelerometer = Sensor.registerSensor(SensorType.ACCEL, 1);
-		}
-
-		if (Reflect.hasField(Browser.window, "DeviceOrientationEvent"))
-		{
-			gyroscope = Sensor.registerSensor(SensorType.GYRO, 2);
-		}
 	}
 
 	public function alert(type:lime.ui.MessageBoxType, message:String, title:String, buttons:Array<String>):Int
@@ -276,16 +261,6 @@ class HTML5Application
 				observer.observe(canvas);
 			}
 		");
-
-		if (accelerometer != null)
-		{
-			Browser.window.addEventListener("devicemotion", handleAccelEvent, false);
-		}
-
-		if (gyroscope != null)
-		{
-			Browser.window.addEventListener("deviceorientation", handleGyroEvent, false);
-		}
 
 		systemThemeQuery = Browser.window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -562,22 +537,6 @@ class HTML5Application
 					event.preventDefault();
 				}
 			}
-		}
-	}
-
-	private function handleAccelEvent(event:DeviceMotionEvent):Void
-	{
-		if (accelerometer != null)
-		{
-			accelerometer.onUpdate.dispatch(event.accelerationIncludingGravity.x, event.accelerationIncludingGravity.y, event.accelerationIncludingGravity.z);
-		}
-	}
-
-	private function handleGyroEvent(event:DeviceOrientationEvent):Void
-	{
-		if (gyroscope != null)
-		{
-			gyroscope.onUpdate.dispatch(event.beta, event.gamma, event.alpha);
 		}
 	}
 

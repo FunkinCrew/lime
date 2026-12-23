@@ -9,7 +9,6 @@ namespace lime
 
 	SensorEvent::SensorEvent()
 	{
-		type = 0;
 		id = 0;
 		x = 0;
 		y = 0;
@@ -23,7 +22,6 @@ namespace lime
 			value object = SensorEvent::eventObject->get();
 
 			alloc_field(object, val_id("id"), alloc_int(event->id));
-			alloc_field(object, val_id("type"), alloc_int(event->type));
 			alloc_field(object, val_id("x"), alloc_float(event->x));
 			alloc_field(object, val_id("y"), alloc_float(event->y));
 			alloc_field(object, val_id("z"), alloc_float(event->z));

@@ -30,9 +30,6 @@ namespace lime
 		static int GetNumDisplays();
 		static void *GetDisplay(int id);
 
-		static int GetFirstGyroscopeSensorId();
-		static int GetFirstAccelerometerSensorId();
-
 		static double GetTimer();
 
 		static int GetTheme();

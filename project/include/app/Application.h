@@ -13,7 +13,6 @@ namespace lime
 	{
 	  public:
 		Application();
-		~Application();
 
 		int Alert(int type, const char *message, const char *title, const char **buttons, int count);
 		int Exec();

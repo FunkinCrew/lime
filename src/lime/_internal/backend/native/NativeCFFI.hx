@@ -123,7 +123,6 @@ class NativeCFFI
 	private static final lime_webp_decode_bytes = Prime.load("lime", "lime_webp_decode_bytes", "oob");
 	private static final lime_webp_decode_file = Prime.load("lime", "lime_webp_decode_file", "sob");
 	private static final lime_render_event_manager_register = Prime.load("lime", "lime_render_event_manager_register", "oov");
-	private static final lime_sensor_event_manager_register = Prime.load("lime", "lime_sensor_event_manager_register", "oov");
 	private static final lime_system_get_allow_screen_timeout = Prime.load("lime", "lime_system_get_allow_screen_timeout", "b");
 	private static final lime_system_set_allow_screen_timeout = Prime.load("lime", "lime_system_set_allow_screen_timeout", "bb");
 	private static final lime_system_get_hint = Prime.load("lime", "lime_system_get_hint", "so");
@@ -133,12 +132,16 @@ class NativeCFFI
 	private static final lime_system_get_directory = Prime.load("lime", "lime_system_get_directory", "isso");
 	private static final lime_system_get_display = Prime.load("lime", "lime_system_get_display", "io");
 	private static final lime_system_get_num_displays = Prime.load("lime", "lime_system_get_num_displays", "i");
-	private static final lime_system_get_first_gyroscope_sensor_id = Prime.load("lime", "lime_system_get_first_gyroscope_sensor_id", "i");
-	private static final lime_system_get_first_accelerometer_sensor_id = Prime.load("lime", "lime_system_get_first_accelerometer_sensor_id", "i");
 	private static final lime_system_get_platform_label = Prime.load("lime", "lime_system_get_platform_label", "o");
 	private static final lime_system_get_platform_name = Prime.load("lime", "lime_system_get_platform_name", "o");
 	private static final lime_system_get_platform_version = Prime.load("lime", "lime_system_get_platform_version", "o");
 	private static final lime_system_get_preferred_locales = Prime.load("lime", "lime_system_get_preferred_locales", "o");
+	private static final lime_sensor_event_manager_register = Prime.load("lime", "lime_sensor_event_manager_register", "oov");
+	private static final lime_sensor_get_devices = Prime.load("lime", "lime_sensor_get_devices", "o");
+	private static final lime_sensor_open = Prime.load("lime", "lime_sensor_open", "ib");
+	private static final lime_sensor_close = Prime.load("lime", "lime_sensor_close", "ib");
+	private static final lime_sensor_get_device_name = Prime.load("lime", "lime_sensor_get_device_name", "io");
+	private static final lime_sensor_get_device_type = Prime.load("lime", "lime_sensor_get_device_type", "ii");
 	private static final lime_system_get_timer = Prime.load("lime", "lime_system_get_timer", "d");
 	private static final lime_system_get_theme = Prime.load("lime", "lime_system_get_theme", "i");
 	private static final lime_system_get_power_info = Prime.load("lime", "lime_system_get_power_info", "o");
@@ -312,7 +315,6 @@ class NativeCFFI
 	private static final lime_webp_decode_bytes = CFFI.load("lime", "lime_webp_decode_bytes", 2);
 	private static final lime_webp_decode_file = CFFI.load("lime", "lime_webp_decode_file", 2);
 	private static final lime_render_event_manager_register = CFFI.load("lime", "lime_render_event_manager_register", 2);
-	private static final lime_sensor_event_manager_register = CFFI.load("lime", "lime_sensor_event_manager_register", 2);
 	private static final lime_system_get_allow_screen_timeout = CFFI.load("lime", "lime_system_get_allow_screen_timeout", 0);
 	private static final lime_system_set_allow_screen_timeout = CFFI.load("lime", "lime_system_set_allow_screen_timeout", 1);
 	private static final lime_system_get_hint = CFFI.load("lime", "lime_system_get_hint", 1);
@@ -322,8 +324,6 @@ class NativeCFFI
 	private static final lime_system_get_directory = CFFI.load("lime", "lime_system_get_directory", 3);
 	private static final lime_system_get_display = CFFI.load("lime", "lime_system_get_display", 1);
 	private static final lime_system_get_num_displays = CFFI.load("lime", "lime_system_get_num_displays", 0);
-	private static final lime_system_get_first_gyroscope_sensor_id = CFFI.load("lime", "lime_system_get_first_gyroscope_sensor_id", 0);
-	private static final lime_system_get_first_accelerometer_sensor_id = CFFI.load("lime", "lime_system_get_first_accelerometer_sensor_id", 0);
 	private static final lime_system_get_platform_label = CFFI.load("lime", "lime_system_get_platform_label", 0);
 	private static final lime_system_get_platform_name = CFFI.load("lime", "lime_system_get_platform_name", 0);
 	private static final lime_system_get_platform_version = CFFI.load("lime", "lime_system_get_platform_version", 0);
@@ -333,6 +333,12 @@ class NativeCFFI
 	private static final lime_system_open_file = CFFI.load("lime", "lime_system_open_file", 1);
 	private static final lime_system_open_url = CFFI.load("lime", "lime_system_open_url", 2);
 	private static final lime_system_get_preferred_locales = CFFI.load("lime", "lime_system_get_preferred_locales", 0);
+	private static final lime_sensor_event_manager_register = CFFI.load("lime", "lime_sensor_event_manager_register", 2);
+	private static final lime_sensor_get_devices = CFFI.load("lime", "lime_sensor_get_devices", 0);
+	private static final lime_sensor_open = CFFI.load("lime", "lime_sensor_open", 1);
+	private static final lime_sensor_close = CFFI.load("lime", "lime_sensor_close", 1);
+	private static final lime_sensor_get_device_name = CFFI.load("lime", "lime_sensor_get_device_name", 1);
+	private static final lime_sensor_get_device_type = CFFI.load("lime", "lime_sensor_get_device_type", 1);
 	private static final lime_text_event_manager_register = CFFI.load("lime", "lime_text_event_manager_register", 2);
 	private static final lime_touch_event_manager_register = CFFI.load("lime", "lime_touch_event_manager_register", 2);
 	private static final lime_gesture_event_manager_register = CFFI.load("lime", "lime_gesture_event_manager_register", 2);

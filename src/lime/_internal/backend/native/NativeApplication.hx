@@ -96,11 +96,6 @@ class NativeApplication
 		Font.init();
 
 		AudioManager.init();
-
-		#if (!macro && lime_cffi && (ios || android))
-		Sensor.registerSensor(SensorType.ACCEL, NativeCFFI.lime_system_get_first_accelerometer_sensor_id());
-		Sensor.registerSensor(SensorType.GYRO, NativeCFFI.lime_system_get_first_gyroscope_sensor_id());
-		#end
 	}
 
 	private function advanceTimer():Void
@@ -490,7 +485,7 @@ class NativeApplication
 
 	private function handleSensorEvent():Void
 	{
-		var sensor = Sensor.__sensorByID.get(sensorEventInfo.id);
+		var sensor = Sensor.devices.get(sensorEventInfo.id);
 
 		if (sensor != null)
 		{
@@ -1079,11 +1074,9 @@ private enum abstract RenderEventType(Int)
 	public var x:Float;
 	public var y:Float;
 	public var z:Float;
-	public var type:SensorType;
 
-	public function new(type:SensorType = null, id:Int = 0, x:Float = 0, y:Float = 0, z:Float = 0)
+	public function new(id:Int = 0, x:Float = 0, y:Float = 0, z:Float = 0)
 	{
-		this.type = type;
 		this.id = id;
 		this.x = x;
 		this.y = y;
@@ -1092,7 +1085,7 @@ private enum abstract RenderEventType(Int)
 
 	public function clone():SensorEventInfo
 	{
-		return new SensorEventInfo(type, id, x, y, z);
+		return new SensorEventInfo(id, x, y, z);
 	}
 }
 

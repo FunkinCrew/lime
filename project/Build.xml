@@ -250,6 +250,7 @@
 		<file name="src/system/DisplayMode.cpp" />
 		<file name="src/system/JNI.cpp" if="android" />
 		<file name="src/system/Mutex.cpp" />
+		<file name="src/system/Sensor.cpp" />
 		<file name="src/system/System.cpp" />
 		<file name="src/ui/Cursor.cpp" />
 		<file name="src/ui/FileDialog.cpp" />
