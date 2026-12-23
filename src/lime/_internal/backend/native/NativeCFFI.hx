@@ -28,6 +28,7 @@ class NativeCFFI
 	private static final lime_cffi_get_native_pointer = Prime.load("lime", "lime_cffi_get_native_pointer", "od");
 	private static final lime_clipboard_event_manager_register = Prime.load("lime", "lime_clipboard_event_manager_register", "oov");
 	private static final lime_clipboard_get_text = Prime.load("lime", "lime_clipboard_get_text", "o");
+	private static final lime_clipboard_has_text = Prime.load("lime", "lime_clipboard_has_text", "b");
 	private static final lime_clipboard_set_text = Prime.load("lime", "lime_clipboard_set_text", "sv");
 	private static final lime_data_pointer_offset = Prime.load("lime", "lime_data_pointer_offset", "did");
 	private static final lime_deflate_compress = Prime.load("lime", "lime_deflate_compress", "oob");
@@ -220,6 +221,7 @@ class NativeCFFI
 	private static final lime_cffi_get_native_pointer = CFFI.load("lime", "lime_cffi_get_native_pointer", 1);
 	private static final lime_clipboard_event_manager_register = CFFI.load("lime", "lime_clipboard_event_manager_register", 2);
 	private static final lime_clipboard_get_text = CFFI.load("lime", "lime_clipboard_get_text", 0);
+	private static final lime_clipboard_has_text = CFFI.load("lime", "lime_clipboard_get_text", 0);
 	private static final lime_clipboard_set_text = CFFI.load("lime", "lime_clipboard_set_text", 1);
 	private static final lime_data_pointer_offset = CFFI.load("lime", "lime_data_pointer_offset", 2);
 	private static final lime_deflate_compress = CFFI.load("lime", "lime_deflate_compress", 2);

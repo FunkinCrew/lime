@@ -5,9 +5,20 @@
 namespace lime
 {
 
-	char *Clipboard::GetText()
+	value Clipboard::GetText()
 	{
-		return SDL_GetClipboardText();
+		char *text = SDL_GetClipboardText();
+
+		if (text)
+		{
+			value result = alloc_string(text);
+
+			SDL_free(text);
+
+			return result;
+		}
+
+		return alloc_null();
 	}
 
 	bool Clipboard::HasText()

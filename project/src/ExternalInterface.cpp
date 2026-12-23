@@ -249,19 +249,12 @@ namespace lime
 
 	value lime_clipboard_get_text()
 	{
-		if (Clipboard::HasText())
-		{
-			char *text = Clipboard::GetText();
+		return Clipboard::GetText();
+	}
 
-			if (text)
-			{
-				value result = alloc_string(text);
-				free(text);
-				return result;
-			}
-		}
-
-		return alloc_null();
+	bool lime_clipboard_has_text()
+	{
+		return Clipboard::HasText();
 	}
 
 	void lime_clipboard_set_text(HxString text)
@@ -1905,6 +1898,7 @@ namespace lime
 	DEFINE_PRIME1(lime_cffi_get_native_pointer);
 	DEFINE_PRIME2v(lime_clipboard_event_manager_register);
 	DEFINE_PRIME0(lime_clipboard_get_text);
+	DEFINE_PRIME0(lime_clipboard_has_text);
 	DEFINE_PRIME1v(lime_clipboard_set_text);
 	DEFINE_PRIME2(lime_data_pointer_offset);
 	DEFINE_PRIME2(lime_deflate_compress);
