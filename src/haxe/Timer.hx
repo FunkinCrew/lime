@@ -199,6 +199,23 @@ class Timer
 // This override mainly exists so targets like iOS won't be freezing because of the way the mainloop works on the target
 import lime.system.System;
 
+/**
+	The `Timer` class allows you to create asynchronous timers on platforms that
+	support events.
+
+	The intended usage is to create an instance of the `Timer` class with a given
+	interval, set its `run()` method to a custom function to be invoked and
+	eventually call `stop()` to stop the `Timer`.
+
+	Note that a running `Timer` may or may not prevent the program to exit
+	automatically when `main()` returns.
+
+	It is also possible to extend this class and override its `run()` method in
+	the child class.
+
+	Timers get polled on `UPDATE` calls and shifted across pause/resume, while
+	`NativeApplication` still pumps Haxe's event loop each call.
+**/
 class Timer
 {
 	private static var sRunningTimers:Array<Timer> = [];
@@ -207,6 +224,17 @@ class Timer
 	private var mFireAt:Float;
 	private var mRunning:Bool;
 
+	/**
+		Creates a new timer that will run every `time_ms` milliseconds.
+
+		After creating the Timer instance, it calls `this.run` repeatedly,
+		with delays of `time_ms` milliseconds, until `this.stop` is called.
+
+		The first invocation occurs after `time_ms` milliseconds, not
+		immediately.
+
+		The accuracy of this depends on frame calls.
+	**/
 	public function new(time_ms:Int)
 	{
 		mTime = time_ms;
@@ -215,13 +243,44 @@ class Timer
 		mRunning = true;
 	}
 
+	/**
+		Stops `this` Timer.
+
+		After calling this method, no additional invocations of `this.run`
+		will occur.
+
+		It is not possible to restart `this` Timer once stopped.
+	**/
 	public function stop()
 	{
 		mRunning = false;
 	}
 
+	/**
+		This method is invoked repeatedly on `this` Timer.
+
+		It can be overridden in a subclass, or rebound directly to a custom
+		function:
+
+		```haxe
+		var timer = new haxe.Timer(1000); // 1000ms delay
+		timer.run = function() { ... }
+		```
+
+		Once bound, it can still be rebound to different functions until `this`
+		Timer is stopped through a call to `this.stop`.
+	**/
 	public dynamic function run() {}
 
+	/**
+		Invokes `f` after `time_ms` milliseconds.
+
+		This is a convenience function for creating a new Timer instance with
+		`time_ms` as argument, binding its `run()` method to `f` and then stopping
+		`this` Timer upon the first invocation.
+
+		If `f` is `null`, the result is unspecified.
+	**/
 	public static function delay(f:Void->Void, time_ms:Int)
 	{
 		var t = new haxe.Timer(time_ms);
@@ -235,6 +294,17 @@ class Timer
 		return t;
 	}
 
+	/**
+		Measures the time it takes to execute `f`, in seconds with fractions.
+
+		This is a convenience function for calculating the difference between
+		`Timer.stamp()` before and after the invocation of `f`.
+
+		The difference is passed as argument to `Log.trace()`, with `"s"` appended
+		to denote the unit. The optional `pos` argument is passed through.
+
+		If `f` is `null`, the result is unspecified.
+	**/
 	public static function measure<T>(f:Void->T, ?pos:PosInfos):T
 	{
 		var t0 = stamp();
@@ -243,6 +313,12 @@ class Timer
 		return r;
 	}
 
+	/**
+		Returns a timestamp, in seconds with fractions.
+
+		The value itself might differ depending on platforms, only differences
+		between two values make sense.
+	**/
 	public static inline function stamp():Float
 	{
 		return System.getTimer() / 1000;
