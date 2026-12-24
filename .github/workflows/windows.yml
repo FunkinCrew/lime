@@ -73,3 +73,53 @@ jobs:
           name: Windows-Alias
           path: templates/bin/alias/Windows
           if-no-files-found: error
+
+  windows-arm64:
+    runs-on: windows-11-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: 4.3.7
+
+      - name: Install Haxe dependencies
+        run: |
+          haxelib git hxcpp https://github.com/FunkinCrew/hxcpp --quiet
+          haxelib install format --quiet
+          haxelib install hxp --quiet
+
+      - name: Configure Lime
+        run: |
+          haxelib dev lime ${{ github.workspace }}
+          haxelib run lime rebuild hxcpp
+
+      - name: Remove Previous NDLLs
+        shell: bash
+        run: |
+          rm -rf ./ndll
+          mkdir ./ndll
+
+      - name: Rebuild Lime (ARM64)
+        run: haxelib run lime rebuild windows -arm64 -release
+
+      - name: Rebuild Lime (Alias ARM64)
+        run: haxelib run lime rebuild alias -arm64
+
+      - name: Upload Artifact (ndll/WindowsArm64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: WindowsArm64-NDLL
+          path: ndll/WindowsArm64
+          if-no-files-found: error
+
+      - name: Upload Artifact (templates/bin/alias/WindowsArm64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: WindowsArm64-Alias
+          path: templates/bin/alias/WindowsArm64
+          if-no-files-found: error
