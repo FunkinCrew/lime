@@ -7,6 +7,7 @@
             <compilerflag value="-I/usr/include/pipewire-0.3" />
             <compilerflag value="-I/usr/include/spa-0.2" />
             <compilerflag value="-I/usr/include/dbus-1.0" />
+            <compilerflag value="-I/usr/include/libdecor-0" />
 
             <section>
 
@@ -37,7 +38,6 @@
         <compilerflag value="-I${NATIVE_TOOLKIT_PATH}/sdl/src" />
 
         <compilerflag value="-I${NATIVE_TOOLKIT_PATH}/sdl/wayland-generated-protocols" if="linux" />
-        <compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/libdecor/include" if="linux" />
 
         <section>
 
