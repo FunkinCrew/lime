@@ -83,6 +83,9 @@
 			<compilerflag value="-DBX_CONFIG_DEBUG=1" if="debug" />
 			<compilerflag value="-DBX_CONFIG_DEBUG=0" unless="debug" />
 
+			<!-- Disable the video decoding backend -->
+			<compilerflag value="-DBGFX_CONFIG_VIDEO=0" />
+
 			<!-- disable uneeded asserts -->
 			<compilerflag value="-DBGFX_CONFIG_DEBUG_UNIFORM=0" />
 
