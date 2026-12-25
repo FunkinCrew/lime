@@ -403,7 +403,7 @@ class NativeCFFI
 	#if (lime_cffi && !macro && android && cpp)
 	private static final lime_jni_call_member = Prime.load("lime", "lime_jni_call_member", "oooo");
 	private static final lime_jni_call_static = Prime.load("lime", "lime_jni_call_static", "ooo");
-	private static final lime_jni_create_field = Prime.load("lime", "lime_jni_create_field", "sssbo");
+	private static final lime_jni_create_field = Prime.load("lime", "lime_jni_create_field", "ooobo");
 	private static final lime_jni_create_method = Prime.load("lime", "lime_jni_create_method", "ooobbo");
 	private static final lime_jni_get_env = Prime.load("lime", "lime_jni_get_env", "d");
 	private static final lime_jni_get_member = Prime.load("lime", "lime_jni_get_member", "ooo");
