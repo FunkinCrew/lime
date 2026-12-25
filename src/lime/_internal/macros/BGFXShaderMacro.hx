@@ -17,7 +17,7 @@ class BGFXShaderMacro
 			if (Context.getResources().exists(name))
 				return;
 
-			Context.addResource(name, File.getBytes(Context.resolvePath('lime/_internal/macros/bgfx/shader.sh')));
+			Context.addResource(name, File.getBytes(Context.resolvePath('../project/lib/bgfx/src/bgfx_shader.sh')));
 		}
 	}
 }
