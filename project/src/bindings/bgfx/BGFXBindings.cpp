@@ -2732,8 +2732,11 @@ namespace lime
 		return bgfx::NativeWindowHandleType::Default;
 	}
 
+#if defined(ANDROID)
+	static bgfx::TextureFormat::Enum defaultBackbufferFormat = bgfx::TextureFormat::RGBA8;
+#else
 	static bgfx::TextureFormat::Enum defaultBackbufferFormat = bgfx::TextureFormat::BGRA8;
-
+#endif
 	bool BGFXBindings::Init(SDL_Window *sdlWindow)
 	{
 		// Sets the renderer to run on the main thread
