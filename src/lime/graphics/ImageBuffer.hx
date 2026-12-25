@@ -2,7 +2,6 @@ package lime.graphics;
 
 import haxe.io.Bytes;
 
-import lime.graphics.cairo.CairoSurface;
 import lime.utils.UInt8Array;
 #if (js && html5)
 import lime._internal.graphics.ImageCanvasUtil;

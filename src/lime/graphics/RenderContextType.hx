@@ -6,11 +6,6 @@ package lime.graphics;
 enum abstract RenderContextType(String) from String to String
 {
 	/**
-		Describes a Cairo render context
-	**/
-	var CAIRO = "cairo";
-
-	/**
 		Describes an HTML5 canvas render context
 	**/
 	var CANVAS = "canvas";
@@ -34,6 +29,11 @@ enum abstract RenderContextType(String) from String to String
 		Describes a BGFX render context
 	**/
 	var BGFX = "bgfx";
+
+	/**
+		Describes a NanoVG render context
+	**/
+	var NANOVG = "nanovg";
 
 	/**
 		Describes a custom render context

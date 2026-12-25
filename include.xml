@@ -8,7 +8,6 @@
 	<define name="native" if="cpp" />
 
 	<define name="lime-funkin" />
-	<define name="lime-cairo" if="native" />
 	<define name="lime-canvas" if="html5" />
 	<define name="lime-cffi" if="native" />
 	<define name="lime-harfbuzz" if="native" />
@@ -19,6 +18,7 @@
 	<!-- <define name="lime-opengl" if="desktop" unless="html5" /> -->
 	<!-- <define name="lime-opengles" if="mobile" /> -->
 	<define name="lime-bgfx" if="native" unless="lime-opengl || lime-opengles" />
+	<define name="lime-nanovg" if="lime-bgfx" />
 	<define name="lime-webgl" if="html5" />
 
 	<haxedef name="no-compilation" />

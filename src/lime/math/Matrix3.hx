@@ -332,11 +332,6 @@ abstract Matrix3(Float32Array) to Float32Array
 		return result;
 	}
 
-	@:from private static inline function fromCairoMatrix3(matrix:CairoMatrix3):Matrix3
-	{
-		return new Matrix3(matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty);
-	}
-
 	@:from private static inline function fromFloat32Array(array:Float32Array):Matrix3
 	{
 		if (array.length != 9)
@@ -476,11 +471,6 @@ abstract Matrix3(Float32Array) to Float32Array
 		set_d(d);
 		set_tx(tx);
 		set_ty(ty);
-	}
-
-	@:dox(hide) @:noCompletion @:to public inline function toCairoMatrix3():CairoMatrix3
-	{
-		return new CairoMatrix3(a, b, c, d, tx, ty);
 	}
 
 	@:dox(hide) public inline function toString():String
@@ -640,28 +630,5 @@ abstract Matrix3(Float32Array) to Float32Array
 	{
 		this[index] = value;
 		return value;
-	}
-}
-
-/**
-	An object with the same data as a `Matrix3`, in Cairo's expected format.
-**/
-class CairoMatrix3
-{
-	public var a:Float;
-	public var b:Float;
-	public var c:Float;
-	public var d:Float;
-	public var tx:Float;
-	public var ty:Float;
-
-	public function new(a:Float = 1, b:Float = 0, c:Float = 0, d:Float = 1, tx:Float = 0, ty:Float = 0)
-	{
-		this.a = a;
-		this.b = b;
-		this.c = c;
-		this.d = d;
-		this.tx = tx;
-		this.ty = ty;
 	}
 }

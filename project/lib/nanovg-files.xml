@@ -1,0 +1,51 @@
+<xml>
+
+	<files id="native-toolkit-nanovg" cxx_standard="20">
+
+		<section if="isMsvc">
+
+			<compilerflag value="/Zc:__cplusplus" />
+			<compilerflag value="/Zc:preprocessor" />
+
+		</section>
+
+		<section>
+
+			<compilerflag value="-DBX_CONFIG_DEBUG=1" if="debug" />
+			<compilerflag value="-DBX_CONFIG_DEBUG=0" unless="debug" />
+
+		</section>
+
+		<section>
+
+			<section>
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/include" />
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bx/include" />
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/freetype/include" />
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/harfbuzz/src" />
+
+			</section>
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/bgfx/examples/common/nanovg" />
+
+		</section>
+
+		<compilerflag value="-DFONS_USE_FREETYPE" />
+
+		<compilerflag value="-DFONS_USE_HARFBUZZ" />
+
+		<section>
+
+			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/examples/common/nanovg/nanovg.cpp" />
+
+			<file name="${NATIVE_TOOLKIT_PATH}/bgfx/examples/common/nanovg/nanovg_bgfx.cpp" />
+
+		</section>
+
+	</files>
+
+</xml>
