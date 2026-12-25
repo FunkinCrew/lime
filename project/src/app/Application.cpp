@@ -846,7 +846,8 @@ namespace lime
 #endif
 
 #ifdef LIME_BGFX
-		BGFXBindings::defaultWindow = window->sdlWindow;
+		if (!BGFXBindings::defaultWindow)
+			BGFXBindings::defaultWindow = window->sdlWindow;
 #endif
 	}
 
