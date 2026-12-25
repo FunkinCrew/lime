@@ -570,6 +570,17 @@ class BGFX
 		return context.createFrameBufferFromAttachments(attachments, destroyTextures);
 	}
 
+	public static inline function createFrameBufferFromSwapChain(swapchain:BGFXSwapChain):BGFXFrameBuffer
+	{
+		return context.createFrameBufferFromSwapChain(swapchain);
+	}
+
+
+	public static inline function updateSwapChain(framebuffer:BGFXFrameBuffer, swapchain:BGFXSwapChain):Void
+	{
+		context.updateSwapChain(framebuffer, swapchain);
+	}
+
 	public static inline function isFrameBufferValid(attachments:Array<BGFXAttachment>):Bool
 	{
 		return context.isFrameBufferValid(attachments);

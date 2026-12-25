@@ -1283,7 +1283,7 @@ class NativeCFFI
 	private static final lime_bgfx_compile_shader_string = Prime.load("lime", "lime_bgfx_compile_shader_string", "ioooooob");
 	private static final lime_bgfx_compile_shader_file = Prime.load("lime", "lime_bgfx_compile_shader_file", "ioooooob");
 	private static final lime_bgfx_get_last_shader_message = Prime.load("lime", "lime_bgfx_get_last_shader_message", "o");
-	private static final lime_bgfx_reset = Prime.load("lime", "lime_bgfx_reset", "ioov");
+	private static final lime_bgfx_reset = Prime.load("lime", "lime_bgfx_reset", "iov");
 	private static final lime_bgfx_create_uniform = Prime.load("lime", "lime_bgfx_create_uniform", "oiio");
 	private static final lime_bgfx_create_uniform_freq = Prime.load("lime", "lime_bgfx_create_uniform_freq", "oiiio");
 	private static final lime_bgfx_set_uniform = Prime.load("lime", "lime_bgfx_set_uniform", "odiv");
@@ -1306,6 +1306,8 @@ class NativeCFFI
 	private static final lime_bgfx_create_frame_buffer_scaled = Prime.load("lime", "lime_bgfx_create_frame_buffer_scaled", "iioo");
 	private static final lime_bgfx_create_frame_buffer_from_textures = Prime.load("lime", "lime_bgfx_create_frame_buffer_from_textures", "obo");
 	private static final lime_bgfx_create_frame_buffer_from_attachments = Prime.load("lime", "lime_bgfx_create_frame_buffer_from_attachments", "obo");
+	private static final lime_bgfx_create_frame_buffer_from_swap_chain = Prime.load("lime", "lime_bgfx_create_frame_buffer_from_swap_chain", "oo");
+	private static final lime_bgfx_update_swap_chain = Prime.load("lime", "lime_bgfx_update_swap_chain", "oov");
 	private static final lime_bgfx_is_frame_buffer_valid = Prime.load("lime", "lime_bgfx_is_frame_buffer_valid", "ob");
 	private static final lime_bgfx_get_texture = Prime.load("lime", "lime_bgfx_get_texture", "oio");
 	private static final lime_bgfx_set_view_frame_buffer = Prime.load("lime", "lime_bgfx_set_view_frame_buffer", "iov");
@@ -1447,7 +1449,7 @@ class NativeCFFI
 	private static final lime_bgfx_compile_shader_string = CFFI.load("lime", "lime_bgfx_compile_shader_string", -1);
 	private static final lime_bgfx_compile_shader_file = CFFI.load("lime", "lime_bgfx_compile_shader_file", -1);
 	private static final lime_bgfx_get_last_shader_message = CFFI.load("lime", "lime_bgfx_get_last_shader_message", 0);
-	private static final lime_bgfx_reset = CFFI.load("lime", "lime_bgfx_reset", 3);
+	private static final lime_bgfx_reset = CFFI.load("lime", "lime_bgfx_reset", 2);
 	private static final lime_bgfx_create_uniform = CFFI.load("lime", "lime_bgfx_create_uniform", 3);
 	private static final lime_bgfx_create_uniform_freq = CFFI.load("lime", "lime_bgfx_create_uniform_freq", 4);
 	private static final lime_bgfx_set_uniform = CFFI.load("lime", "lime_bgfx_set_uniform", 3);
@@ -1470,6 +1472,8 @@ class NativeCFFI
 	private static final lime_bgfx_create_frame_buffer_scaled = CFFI.load("lime", "lime_bgfx_create_frame_buffer_scaled", 3);
 	private static final lime_bgfx_create_frame_buffer_from_textures = CFFI.load("lime", "lime_bgfx_create_frame_buffer_from_textures", 2);
 	private static final lime_bgfx_create_frame_buffer_from_attachments = CFFI.load("lime", "lime_bgfx_create_frame_buffer_from_attachments", 2);
+	private static final lime_bgfx_create_frame_buffer_from_swap_chain = CFFI.load("lime", "lime_bgfx_create_frame_buffer_from_swap_chain", 1);
+	private static final lime_bgfx_update_swap_chain = CFFI.load("lime", "lime_bgfx_update_swap_chain", 2);
 	private static final lime_bgfx_is_frame_buffer_valid = CFFI.load("lime", "lime_bgfx_is_frame_buffer_valid", 1);
 	private static final lime_bgfx_get_texture = CFFI.load("lime", "lime_bgfx_get_texture", 2);
 	private static final lime_bgfx_set_view_frame_buffer = CFFI.load("lime", "lime_bgfx_set_view_frame_buffer", 2);

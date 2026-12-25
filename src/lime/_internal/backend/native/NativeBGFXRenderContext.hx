@@ -837,8 +837,7 @@ class NativeBGFXRenderContext
 	public function reset(flags:Int = 0, ?swapChain:BGFXSwapChain):Void
 	{
 		#if (lime_cffi && lime_bgfx && !macro)
-		NativeCFFI.lime_bgfx_reset(flags, swapChain, swapChain != null
-			&& swapChain.window != null ? swapChain.window.__backend.handle : null);
+		NativeCFFI.lime_bgfx_reset(flags, swapChain);
 		#end
 	}
 
@@ -1026,6 +1025,22 @@ class NativeBGFXRenderContext
 		return NativeCFFI.lime_bgfx_create_frame_buffer_from_attachments(attachments, destroyTextures);
 		#else
 		return null;
+		#end
+	}
+
+	public function createFrameBufferFromSwapChain(swapchain:BGFXSwapChain):BGFXFrameBuffer
+	{
+		#if (lime_cffi && lime_bgfx && !macro)
+		return NativeCFFI.lime_bgfx_create_frame_buffer_from_swap_chain(swapchain);
+		#else
+		return null;
+		#end
+	}
+
+	public function updateSwapChain(framebuffer:BGFXFrameBuffer, swapchain:BGFXSwapChain):Void
+	{
+		#if (lime_cffi && lime_bgfx && !macro)
+		NativeCFFI.lime_bgfx_update_swap_chain(framebuffer, swapchain);
 		#end
 	}
 
