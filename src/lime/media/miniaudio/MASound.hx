@@ -6,6 +6,7 @@ import haxe.Int64;
 import lime._internal.backend.native.NativeCFFI;
 
 @:access(lime._internal.backend.native.NativeCFFI)
+@:access(lime.media.miniaudio.MASoundConfig)
 @:forward
 abstract MASound(MANode) from MANode to MANode
 {
@@ -18,7 +19,7 @@ abstract MASound(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_sound_init(pEngine, pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_sound_init(pEngine, pConfig.toCFFIObject());
 		}
 		#end
 

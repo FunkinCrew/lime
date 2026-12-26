@@ -6,6 +6,7 @@ import haxe.Int64;
 import lime._internal.backend.native.NativeCFFI;
 
 @:access(lime._internal.backend.native.NativeCFFI)
+@:access(lime.media.miniaudio.MASoundConfig)
 @:forward
 abstract MASoundGroup(MANode) from MANode to MANode
 {
@@ -23,7 +24,7 @@ abstract MASoundGroup(MANode) from MANode to MANode
 			// call to set_spatialization_enabled().
 			pConfig.flags |= MASound.FLAG_NO_SPATIALIZATION;
 
-			return NativeCFFI.lime_ma_sound_init(pEngine, pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_sound_init(pEngine, pConfig.toCFFIObject());
 		}
 		#end
 

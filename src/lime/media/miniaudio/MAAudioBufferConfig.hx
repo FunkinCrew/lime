@@ -33,7 +33,8 @@ class MAAudioBufferConfig
 		pData = null;
 	}
 
-	public function toDynamicObject():Dynamic
+	@:noCompletion
+	private function toCFFIObject():Dynamic
 	{
 		return {
 			format: format,

@@ -7,6 +7,7 @@ import lime._internal.backend.native.NativeCFFI;
 import lime.system.CFFIPointer;
 
 @:access(lime._internal.backend.native.NativeCFFI)
+@:access(lime.media.miniaudio.MAAudioBufferConfig)
 @:forward
 abstract MAAudioBuffer(MADataSource) from MADataSource to MADataSource
 {
@@ -15,7 +16,7 @@ abstract MAAudioBuffer(MADataSource) from MADataSource to MADataSource
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_audio_buffer_init(pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_audio_buffer_init(pConfig.toCFFIObject());
 		}
 		#end
 
@@ -27,7 +28,7 @@ abstract MAAudioBuffer(MADataSource) from MADataSource to MADataSource
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_audio_buffer_init_and_copy_data(pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_audio_buffer_init_and_copy_data(pConfig.toCFFIObject());
 		}
 		#end
 

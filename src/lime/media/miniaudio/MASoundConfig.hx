@@ -36,7 +36,8 @@ class MASoundConfig
 		pNotifications = new MASoundNotifications();
 	}
 
-	public function toDynamicObject():Dynamic
+	@:noCompletion
+	private function toCFFIObject():Dynamic
 	{
 		return {
 			pDataSource: pDataSource,
