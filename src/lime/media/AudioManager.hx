@@ -73,6 +73,9 @@ class AudioManager
 			// Keep the stereo mix in front left and right, leaving any extra device channels silent.
 			config.channelMixMode = MA_CHANNEL_MIX_MODE_SIMPLE;
 
+			// Cut the period from the default 10 ms to 5 ms for lower latency.
+			config.periodSizeInMilliseconds = 5;
+
 			#if ios
 			// Since we are doing our own modification to the `AVAudioSession` shared instance,
 			// we should automatically start the `ma_engine` instance, only after it's initialized,
