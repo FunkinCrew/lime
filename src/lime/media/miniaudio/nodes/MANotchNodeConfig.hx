@@ -25,15 +25,5 @@ class MANotchNodeConfig
 		q = 0;
 		frequency = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			q: q,
-			frequency: frequency
-		}
-	}
 }
 #end

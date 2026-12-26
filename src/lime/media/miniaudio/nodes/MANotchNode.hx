@@ -12,7 +12,7 @@ abstract MANotchNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_notch_node_init(pNodeGraph, pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_notch_node_init(pNodeGraph, pConfig);
 		}
 		#end
 
@@ -22,7 +22,7 @@ abstract MANotchNode(MANode) from MANode to MANode
 	public function reinit(pConfig:MANotchNodeConfig):MAResult
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
-		return pConfig != null ? NativeCFFI.lime_ma_notch_node_reinit(pConfig.toDynamicObject(), this) : MAResult.INVALID_ARGS;
+		return pConfig != null ? NativeCFFI.lime_ma_notch_node_reinit(pConfig, this) : MAResult.INVALID_ARGS;
 		#else
 		return MAResult.ERROR;
 		#end

@@ -42,25 +42,5 @@ class MAEngineConfig
 		noDevice = false;
 		noClip = false;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			pLog: pLog,
-			listenerCount: listenerCount,
-			channels: channels,
-			sampleRate: sampleRate,
-			periodSizeInFrames: periodSizeInFrames,
-			periodSizeInMilliseconds: periodSizeInMilliseconds,
-			periods: periods,
-			spatializationVolumeSmoothTimeInFrames: spatializationVolumeSmoothTimeInFrames,
-			spatializationVolumeSmoothTimeInMilliseconds: spatializationVolumeSmoothTimeInMilliseconds,
-			defaultVolumeSmoothTimeInFrames: defaultVolumeSmoothTimeInFrames,
-			preMixStackSizeInBytes: preMixStackSizeInBytes,
-			noAutoStart: noAutoStart,
-			noDevice: noDevice,
-			noClip: noClip
-		}
-	}
 }
 #end

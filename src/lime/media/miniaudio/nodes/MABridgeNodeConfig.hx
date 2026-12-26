@@ -25,16 +25,5 @@ class MABridgeNodeConfig
 		prefillFrames = 1024;
 		bypassOnUnderrun = false;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			sizeInFrames: sizeInFrames,
-			prefillFrames: prefillFrames,
-			bypassOnUnderrun: bypassOnUnderrun
-		}
-	}
 }
 #end

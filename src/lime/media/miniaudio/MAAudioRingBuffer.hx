@@ -13,7 +13,7 @@ abstract MAAudioRingBuffer(MADataSource) from MADataSource to MADataSource
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_audio_ring_buffer_init(pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_audio_ring_buffer_init(pConfig);
 		}
 		#end
 

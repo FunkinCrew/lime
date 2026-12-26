@@ -12,7 +12,7 @@ abstract MAReverbNode(MANode) from MANode to MANode
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_reverb_node_init(pNodeGraph, pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_reverb_node_init(pNodeGraph, pConfig);
 		}
 		#end
 

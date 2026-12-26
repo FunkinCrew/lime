@@ -25,15 +25,5 @@ class MAAudioRingBufferConfig
 		sampleRate = 0;
 		sizeInFrames = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			format: format,
-			channels: channels,
-			sampleRate: sampleRate,
-			sizeInFrames: sizeInFrames
-		}
-	}
 }
 #end

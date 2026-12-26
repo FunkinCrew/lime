@@ -16,7 +16,7 @@ abstract MAEngine(CFFIPointer) from CFFIPointer to CFFIPointer
 		#if (lime_cffi && lime_miniaudio && !macro)
 		if (pConfig != null)
 		{
-			return NativeCFFI.lime_ma_engine_init(pConfig.toDynamicObject());
+			return NativeCFFI.lime_ma_engine_init(pConfig);
 		}
 		#end
 

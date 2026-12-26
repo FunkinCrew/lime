@@ -31,19 +31,5 @@ class MAReverbNodeConfig
 		dryVolume = 0;
 		mode = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			roomSize: roomSize,
-			damping: damping,
-			width: width,
-			wetVolume: wetVolume,
-			dryVolume: dryVolume,
-			mode: mode
-		}
-	}
 }
 #end

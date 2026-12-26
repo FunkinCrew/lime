@@ -25,15 +25,5 @@ class MADelayNodeConfig
 		delayInFrames = 0;
 		decay = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			delayInFrames: delayInFrames,
-			decay: decay
-		}
-	}
 }
 #end

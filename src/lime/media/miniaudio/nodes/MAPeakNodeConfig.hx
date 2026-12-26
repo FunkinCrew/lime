@@ -28,16 +28,5 @@ class MAPeakNodeConfig
 		q = 0;
 		frequency = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			gainDB: gainDB,
-			q: q,
-			frequency: frequency
-		}
-	}
 }
 #end

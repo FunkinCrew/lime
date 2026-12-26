@@ -36,18 +36,5 @@ class MABiquadNodeConfig
 		a1 = 0;
 		a2 = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			b0: b0,
-			b1: b1,
-			b2: b2,
-			a0: a0,
-			a1: a1,
-			a2: a2
-		}
-	}
 }
 #end

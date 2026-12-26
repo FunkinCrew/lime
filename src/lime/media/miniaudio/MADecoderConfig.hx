@@ -22,14 +22,5 @@ class MADecoderConfig
 		channels = 0;
 		sampleRate = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			format: format,
-			channels: channels,
-			sampleRate: sampleRate
-		}
-	}
 }
 #end

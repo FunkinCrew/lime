@@ -25,15 +25,5 @@ class MAHpfNodeConfig
 		cutoffFrequency = 0;
 		order = 0;
 	}
-
-	public function toDynamicObject():Dynamic
-	{
-		return {
-			channels: channels,
-			sampleRate: sampleRate,
-			cutoffFrequency: cutoffFrequency,
-			order: order
-		}
-	}
 }
 #end
