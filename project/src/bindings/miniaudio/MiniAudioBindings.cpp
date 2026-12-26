@@ -1586,6 +1586,9 @@ namespace lime
 		// Periods Count Device Config
 		config.deviceConfig.periods = val_int(val_field(pConfig, val_id("periods")));
 
+		// Channel Mix Mode Config
+		config.deviceConfig.playback.channelMixMode = (ma_channel_mix_mode)val_int(val_field(pConfig, val_id("channelMixMode")));
+
 #ifdef MA_HAS_WASAPI
 		// WASAPI Device Config
 		config.deviceConfig.wasapi.usage = ma_wasapi_usage_games;
