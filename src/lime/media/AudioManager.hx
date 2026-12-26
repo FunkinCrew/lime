@@ -67,6 +67,12 @@ class AudioManager
 			config.pLog = log;
 			#end
 
+			// Force the channels to be only 2.
+			config.channels = 2;
+
+			// Keep the stereo mix in front left and right, leaving any extra device channels silent.
+			config.channelMixMode = MA_CHANNEL_MIX_MODE_SIMPLE;
+
 			#if ios
 			// Since we are doing our own modification to the `AVAudioSession` shared instance,
 			// we should automatically start the `ma_engine` instance, only after it's initialized,
