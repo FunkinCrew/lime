@@ -1596,6 +1596,7 @@ namespace lime
 		config.deviceConfig.aaudio.usage = ma_aaudio_usage_game;
 		config.deviceConfig.aaudio.contentType = ma_aaudio_content_type_sonification;
 		config.deviceConfig.aaudio.performanceMode = ma_aaudio_performance_mode_low_latency;
+		config.deviceConfig.aaudio.allowedCapturePolicy = ma_aaudio_allow_capture_by_all;
 #endif
 
 #ifdef LIME_MINIAUDIO_WITH_SDL3
