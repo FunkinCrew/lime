@@ -46,6 +46,7 @@ import lime.utils.DroppedFile;
 @:access(lime.graphics.opengl.GL)
 @:access(lime.graphics.OpenGLRenderContext)
 @:access(lime.graphics.RenderContext)
+@:access(lime.system.Clipboard)
 @:access(lime.ui.Gamepad)
 @:access(lime.ui.Joystick)
 @:access(lime.ui.Window)
@@ -465,12 +466,11 @@ class HTML5Window
 
 	private function handleCutOrCopyEvent(event:ClipboardEvent):Void
 	{
-		var text = Clipboard.text;
-		if (text == null)
-		{
-			text = "";
-		}
-		event.clipboardData.setData("text/plain", text);
+		if (!Clipboard.hasText())
+			return;
+
+		event.clipboardData.setData("text/plain", Clipboard.getText());
+
 		if (event.cancelable)
 			event.preventDefault();
 	}
@@ -803,7 +803,10 @@ class HTML5Window
 		if (untyped event.clipboardData.types.indexOf("text/plain") > -1)
 		{
 			var text = event.clipboardData.getData("text/plain");
-			Clipboard.text = text;
+
+			Clipboard.__text = text;
+
+			Clipboard.onUpdate.dispatch();
 
 			if (textInputEnabled)
 			{
@@ -1039,7 +1042,7 @@ class HTML5Window
 		return value;
 	}
 
-	public function setClipboard(value:String):Void
+	public function setClipboard(value:String):Bool
 	{
 		if (textArea == null)
 		{
@@ -1052,18 +1055,19 @@ class HTML5Window
 			textArea.style.width = "0px";
 			Browser.document.body.appendChild(textArea);
 		}
+
 		textArea.value = value;
 		textArea.focus();
 		textArea.select();
 
-		if (Browser.document.queryCommandEnabled("copy"))
-		{
-			Browser.document.execCommand("copy");
-		}
+		final success:Bool = Browser.document.execCommand("copy");
+
 		if (textInputEnabled)
 		{
 			focusTextInput();
 		}
+
+		return success;
 	}
 
 	public function setCursor(value:MouseCursor):MouseCursor

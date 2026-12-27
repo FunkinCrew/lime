@@ -4,12 +4,14 @@ import lime._internal.backend.native.NativeCFFI;
 import lime.app.Application;
 import lime.app.Event;
 import lime.system.CFFI;
+import lime.utils.Bytes;
 #if (js && html5)
 import lime._internal.backend.html5.HTML5Window;
+import lime.ui.Window;
 #end
 
 /**
-	Reads and writes text on the system clipboard.
+	Reads and writes text/data on the system clipboard.
 **/
 @:access(lime._internal.backend.native.NativeCFFI)
 @:access(lime.ui.Window)
@@ -20,85 +22,137 @@ class Clipboard
 	**/
 	public static var onUpdate = new Event<Void->Void>();
 
+	#if (!lime_cffi || macro)
+	@:noCompletion private static var __text:String;
+	#end
+
 	/**
-		The text currently stored in the clipboard.
+		Retrieve the mime types available in the clipboard.
 	**/
-	public static var text(get, set):String;
-
-	private static var _text:String;
-	@:noCompletion private static var __updated = false;
-
-	private static function __update():Void
+	public static function getMimeTypes():Array<String>
 	{
-		var cacheText = _text;
-		_text = null;
-
 		#if (lime_cffi && !macro)
-		_text = NativeCFFI.lime_clipboard_has_text() ? NativeCFFI.lime_clipboard_get_text() : null;
-		#elseif (js || html5)
-		_text = cacheText;
+		return NativeCFFI.lime_clipboard_get_mime_types();
+		#else
+		return __text != null ? ['text/plain'] : [];
 		#end
-		__updated = true;
-
-		if (_text != cacheText)
-		{
-			onUpdate.dispatch();
-		}
 	}
 
-	// Get & Set Methods
-	private static function get_text():String
+	/**
+		Gets text from the clipboard.
+	**/
+	public static function getText():String
 	{
-		// On some native platforms, __update() is called automatically when the
-		// native clipboard changes. On others, __update() needs to be called
-		// manually.
-		#if (js || html5 || ios || android)
-		__update();
-		#elseif linux
-		// Xorg won't call __update until we call set_text at least once.
-		// Details: SDL_x11clipboard.c calls X11_XSetSelectionOwner,
-		// registering this app to receive clipboard events.
-		if (_text == null)
-		{
-			__update();
-
-			// Call set_text while changing as little as possible. (Rich text
-			// formatting will unavoidably be lost.)
-			set_text(_text);
-		}
-		#elseif (windows || macos)
-		if (!__updated)
-		{
-			// Lime listens for clipboard updates automatically, but if the
-			// clipboard has never been updated since before the app started,
-			// we need to populate the initial contents manually
-			__update();
-		}
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_clipboard_get_text();
+		#else
+		return __text;
 		#end
-
-		return _text;
 	}
 
-	private static function set_text(value:String):String
+	/**
+		Whether the clipboard has text or not.
+	**/
+	public static function hasText():Bool
 	{
-		var cacheText = _text;
-		_text = value;
-
 		#if (lime_cffi && !macro)
-		NativeCFFI.lime_clipboard_set_text(value);
-		#elseif (js && html5)
-		var window = Application.current.window;
-		if (window != null)
+		return NativeCFFI.lime_clipboard_has_text();
+		#else
+		return __text != null;
+		#end
+	}
+
+	/**
+		Puts text into the clipboard.
+	**/
+	public static function setText(text:String):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_clipboard_set_text(text);
+		#else
+		var success:Bool = true;
+
+		__text = text;
+
+		#if (js && html5)
+		success = Application.current.window != null && Application.current.window.__backend.setClipboard(text);
+		#end
+
+		onUpdate.dispatch();
+
+		return success;
+		#end
+	}
+
+	/**
+		Get the data from the clipboard for a given mime type.
+	**/
+	public static function getData(mimeType:String):Bytes
+	{
+		#if (lime_cffi && !macro)
+		final bytes:Bytes = Bytes.alloc(0);
+
+		if (NativeCFFI.lime_clipboard_get_data(mimeType, bytes))
 		{
-			window.__backend.setClipboard(value);
+			return bytes;
+		}
+		#else
+		if (hasData(mimeType))
+		{
+			return Bytes.ofString(__text);
 		}
 		#end
 
-		if (_text != cacheText)
+		return null;
+	}
+
+	/**
+		Whether there is data in the clipboard for the provided mime type.
+	**/
+	public static function hasData(mimeType:String):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_clipboard_has_data(mimeType);
+		#else
+		return mimeType == 'text/plain' && __text != null;
+		#end
+	}
+
+	/**
+		Offer clipboard data to the OS.
+	**/
+	public static function setData(mimeTypes:Array<String>, callback:String->Bytes):Bool
+	{
+		if (callback == null || mimeTypes == null || mimeTypes.length == 0)
 		{
-			onUpdate.dispatch();
+			return false;
 		}
 
-		return value;
+		function clipboardDataCallback(mimeType:String):Bytes
+		{
+			try
+			{
+				return callback(mimeType);
+			}
+			catch (e:Dynamic) {}
+
+			return null;
+		}
+
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_clipboard_set_data(mimeTypes, clipboardDataCallback);
+		#else
+		if (mimeTypes.contains('text/plain'))
+		{
+			final bytes:Bytes = clipboardDataCallback('text/plain');
+
+			if (bytes != null)
+			{
+				return setText(bytes.toString());
+			}
+		}
+
+		return false;
+		#end
 	}
 }

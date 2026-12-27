@@ -204,7 +204,7 @@ class NativeApplication
 
 	private function handleClipboardEvent():Void
 	{
-		Clipboard.__update();
+		Clipboard.onUpdate.dispatch();
 	}
 
 	private function handleDropEvent():Void
