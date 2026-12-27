@@ -155,7 +155,15 @@ class AudioManager
 			return;
 
 		#if lime_miniaudio
+		if (engine == null)
+			return;
+
 		engine.start();
+		#elseif (js && html5)
+		if (audioContext == null)
+			return;
+
+		audioContext.resume();
 		#end
 
 		__active = true;
@@ -167,7 +175,15 @@ class AudioManager
 			return;
 
 		#if lime_miniaudio
+		if (engine == null)
+			return;
+
 		engine.stop();
+		#elseif (js && html5)
+		if (audioContext == null)
+			return;
+
+		audioContext.suspend();
 		#end
 
 		__active = false;
