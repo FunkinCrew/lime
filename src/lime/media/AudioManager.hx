@@ -111,16 +111,11 @@ class AudioManager
 		#elseif (js && html5)
 		if (audioContext == null)
 		{
-			audioContext = cast untyped js.Syntax.code("new window.AudioContext ()");
+			audioContext = cast js.Syntax.code("window.AudioContext ? new window.AudioContext() : window.webkitAudioContext ? new window.webkitAudioContext() : null");
 
 			if (audioContext == null)
 			{
-				audioContext = cast untyped js.Syntax.code("new window.webkitAudioContext ()");
-
-				if (audioContext == null)
-				{
-					Log.error("Unable to create AudioContext for Web!");
-				}
+				Log.error("Unable to create AudioContext for Web!");
 			}
 		}
 		#end
