@@ -13,21 +13,47 @@ import lime.media.miniaudio.MALogLevel;
 import lime.media.howlerjs.Howler;
 #end
 
+/**
+	The `AudioManager` class manages the global audio state of a Lime application.
+	It allows for initializing, suspending, resuming, and shutting down the underlying
+	audio engine or context.
+
+	Depending on the platform, the audio backend may vary, using a MiniAudio engine
+	on native targets and an `AudioContext` on HTML5.
+
+	@see lime.media.AudioSource
+	@see lime.media.AudioBuffer
+**/
 @:allow(lime._internal.backend.native.NativeApplication)
 class AudioManager
 {
-	#if lime_miniaudio
-	#if lime_miniaudio_debug_output
+	#if (lime_miniaudio && lime_miniaudio_debug_output)
+	/**
+		The MiniAudio log used to output debug messages from the engine.
+	**/
 	public static var log:MALog;
 	#end
+
+	#if lime_miniaudio
+	/**
+		The global MiniAudio engine used for audio playback.
+	**/
 	public static var engine:MAEngine;
-	#elseif (js && html5)
+	#end
+
+	#if (js && html5)
+	/**
+		The global `AudioContext` used for audio playback.
+	**/
 	public static var audioContext:js.html.audio.AudioContext;
 	#end
 
 	@:noCompletion private static var __resumeOnFocus:Bool = false;
 	@:noCompletion private static var __active:Bool = true;
 
+	/**
+		Initializes the audio engine or context, if it has not been created already.
+	**/
 	public static function init():Void
 	{
 		#if lime_miniaudio
@@ -121,6 +147,9 @@ class AudioManager
 		#end
 	}
 
+	/**
+		Stops the audio engine and releases its resources.
+	**/
 	public static function shutdown():Void
 	{
 		#if lime_miniaudio
@@ -144,6 +173,9 @@ class AudioManager
 		#end
 	}
 
+	/**
+		Resumes audio playback after a call to `suspend()`.
+	**/
 	public static function resume():Void
 	{
 		if (__active)
@@ -164,6 +196,9 @@ class AudioManager
 		__active = true;
 	}
 
+	/**
+		Suspends audio playback until `resume()` is called.
+	**/
 	public static function suspend():Void
 	{
 		if (!__active)
