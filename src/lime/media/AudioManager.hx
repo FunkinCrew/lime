@@ -136,6 +136,9 @@ class AudioManager
 			engine = null;
 		}
 
+		__active = true;
+		__resumeOnFocus = false;
+
 		#if lime_miniaudio_debug_output
 		if (log != null)
 		{
