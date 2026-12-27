@@ -15,7 +15,6 @@ namespace lime
 		~Bytes();
 
 		void Resize(int size);
-		void Commit();
 	};
 
 } // namespace lime
