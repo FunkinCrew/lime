@@ -16,20 +16,6 @@ import lime.media.howlerjs.Howler;
 @:allow(lime._internal.backend.native.NativeApplication)
 class AudioManager
 {
-	#if (lime_miniaudio && lime_miniaudio_debug_output)
-	@:noCompletion
-	private static function onLog(level:MALogLevel, pMessage:String):Void
-	{
-		Log.println('${MAHelpers.log_level_to_string(level)}: ${pMessage}');
-	}
-	#end
-
-	@:noCompletion
-	private static var resumeOnFocus:Bool = false;
-
-	@:noCompletion
-	private static var active:Bool = true;
-
 	#if lime_miniaudio
 	#if lime_miniaudio_debug_output
 	public static var log:MALog;
@@ -38,6 +24,9 @@ class AudioManager
 	#elseif (js && html5)
 	public static var audioContext:js.html.audio.AudioContext;
 	#end
+
+	@:noCompletion private static var __resumeOnFocus:Bool = false;
+	@:noCompletion private static var __active:Bool = true;
 
 	public static function init():Void
 	{
@@ -159,44 +148,52 @@ class AudioManager
 
 	public static function resume():Void
 	{
-		if (active)
+		if (__active)
 			return;
 
 		#if lime_miniaudio
 		engine.start();
 		#end
 
-		active = true;
+		__active = true;
 	}
 
 	public static function suspend():Void
 	{
-		if (!active)
+		if (!__active)
 			return;
 
 		#if lime_miniaudio
 		engine.stop();
 		#end
 
-		active = false;
+		__active = false;
 	}
 
 	@:noCompletion
 	private static function onActivate():Void
 	{
-		if (resumeOnFocus)
+		if (__resumeOnFocus)
 		{
-			resumeOnFocus = false;
+			__resumeOnFocus = false;
 
-			AudioManager.resume();
+			resume();
 		}
 	}
 
 	@:noCompletion
 	private static function onDeactivate():Void
 	{
-		resumeOnFocus = resumeOnFocus || AudioManager.active;
+		__resumeOnFocus = __resumeOnFocus || __active;
 
-		AudioManager.suspend();
+		suspend();
 	}
+
+	#if (lime_miniaudio && lime_miniaudio_debug_output)
+	@:noCompletion
+	private static function onLog(level:MALogLevel, pMessage:String):Void
+	{
+		Log.println('${MAHelpers.log_level_to_string(level)}: ${pMessage}');
+	}
+	#end
 }
