@@ -1601,6 +1601,28 @@ namespace lime
 		targetWindow->SetIcon(&imageBuffer);
 	}
 
+	void lime_window_set_icon_with_alternatives(value window, value buffer, value altBuffers)
+	{
+		Window *targetWindow = (Window *)val_data(window);
+
+		ImageBuffer imageBuffer = ImageBuffer(buffer);
+		std::vector<ImageBuffer *> altImageBuffers;
+
+		if (altBuffers)
+		{
+			int count = val_array_size(altBuffers);
+			altImageBuffers.reserve(count);
+
+			for (int i = 0; i < count; i++)
+			{
+				ImageBuffer altImageBuffer = ImageBuffer(val_array_i(altBuffers, i));
+				altImageBuffers.push_back(&altImageBuffer);
+			}
+		}
+
+		targetWindow->SetIconWithAlternatives(&imageBuffer, altImageBuffers.data(), altImageBuffers.size());
+	}
+
 	bool lime_window_set_maximized(value window, bool maximized)
 	{
 		Window *targetWindow = (Window *)val_data(window);
@@ -1967,6 +1989,7 @@ namespace lime
 	DEFINE_PRIME2v(lime_window_set_display_mode);
 	DEFINE_PRIME2(lime_window_set_fullscreen);
 	DEFINE_PRIME2v(lime_window_set_icon);
+	DEFINE_PRIME3v(lime_window_set_icon_with_alternatives);
 	DEFINE_PRIME2(lime_window_set_maximized);
 	DEFINE_PRIME2(lime_window_set_minimized);
 	DEFINE_PRIME2v(lime_window_set_mouse_lock);

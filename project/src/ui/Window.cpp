@@ -608,6 +608,31 @@ namespace lime
 		}
 	}
 
+	void Window::SetIconWithAlternatives(ImageBuffer *mainImage, ImageBuffer **altImages, int count)
+	{
+		SDL_PixelFormat mainFormat = SDL_GetPixelFormatForMasks(mainImage->bitsPerPixel, 0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000);
+		SDL_Surface *mainSurface = SDL_CreateSurfaceFrom(mainImage->width, mainImage->height, mainFormat, mainImage->data->buffer->b, mainImage->Stride());
+
+
+		if (mainSurface)
+		{
+			for (int i = 0; i < count; ++i)
+			{
+				SDL_PixelFormat altFormat = SDL_GetPixelFormatForMasks(altImages[i]->bitsPerPixel, 0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000);
+				SDL_Surface *altSurface = SDL_CreateSurfaceFrom(altImages[i]->width, altImages[i]->height, altFormat, altImages[i]->data->buffer->b, altImages[i]->Stride());
+
+				if (altSurface)
+				{
+					SDL_AddSurfaceAlternateImage(mainSurface, altSurface);
+					SDL_DestroySurface(altSurface);
+				}
+			}
+
+			SDL_SetWindowIcon(sdlWindow, mainSurface);
+			SDL_DestroySurface(mainSurface);
+		}
+	}
+
 	bool Window::SetMaximized(bool maximized)
 	{
 		if (maximized)
