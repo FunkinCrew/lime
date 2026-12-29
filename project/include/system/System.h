@@ -11,9 +11,11 @@ namespace lime
 	{
 		APPLICATION,
 		APPLICATION_STORAGE,
+		APPLICATION_EXTERNAL_STORAGE,
 		DESKTOP,
 		DOCUMENTS,
-		USER
+		USER,
+		CACHE
 	};
 
 	class System

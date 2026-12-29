@@ -64,6 +64,11 @@ class System
 	public static var applicationStorageDirectory(get, never):String;
 
 	/**
+		The application's dedicated external storage directory, only supported on Android.
+	**/
+	public static var applicationExternalStorageDirectory(get, never):String;
+
+	/**
 		The path to the directory containing the user's desktop.
 	**/
 	public static var desktopDirectory(get, never):String;
@@ -100,9 +105,15 @@ class System
 	**/
 	public static var userDirectory(get, never):String;
 
+	/**
+		The user and app specific path where cache files can be written.
+	**/
+	public static var cacheDirectory(get, never):String;
+
 	@:noCompletion private static var __applicationDirectory:String;
 	@:noCompletion private static var __applicationEntryPoint:Map<String, Function>;
 	@:noCompletion private static var __applicationStorageDirectory:String;
+	@:noCompletion private static var __applicationExternalStorageDirectory:String;
 	@:noCompletion private static var __desktopDirectory:String;
 	@:noCompletion private static var __deviceModel:String;
 	@:noCompletion private static var __deviceVendor:String;
@@ -114,6 +125,7 @@ class System
 	@:noCompletion private static var __platformName:String;
 	@:noCompletion private static var __platformVersion:String;
 	@:noCompletion private static var __userDirectory:String;
+	@:noCompletion private static var __cacheDirectory:String;
 
 	#if (js && html5)
 	@:keep @:expose("lime.embed")
@@ -516,7 +528,7 @@ class System
 		{
 			var path:String;
 
-			if (type == APPLICATION_STORAGE)
+			if (type == APPLICATION_STORAGE || type == CACHE)
 			{
 				var company = "MyCompany";
 				var file = "MyApplication";
@@ -625,6 +637,16 @@ class System
 		}
 
 		return __applicationStorageDirectory;
+	}
+
+	private static function get_applicationExternalStorageDirectory():String
+	{
+		if (__applicationExternalStorageDirectory == null)
+		{
+			__applicationExternalStorageDirectory = __getDirectory(APPLICATION_EXTERNAL_STORAGE);
+		}
+
+		return __applicationExternalStorageDirectory;
 	}
 
 	private static function get_deviceModel():String
@@ -828,13 +850,25 @@ class System
 
 		return __userDirectory;
 	}
+
+	private static function get_cacheDirectory():String
+	{
+		if (__cacheDirectory == null)
+		{
+			__cacheDirectory = __getDirectory(CACHE);
+		}
+
+		return __cacheDirectory;
+	}
 }
 
 private enum abstract SystemDirectory(Int) from Int to Int from UInt to UInt
 {
 	var APPLICATION = 0;
 	var APPLICATION_STORAGE = 1;
-	var DESKTOP = 2;
-	var DOCUMENTS = 3;
-	var USER = 4;
+	var APPLICATION_EXTERNAL_STORAGE = 2;
+	var DESKTOP = 3;
+	var DOCUMENTS = 4;
+	var USER = 5;
+	var CACHE = 6;
 }

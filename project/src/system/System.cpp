@@ -299,6 +299,20 @@ namespace lime
 				return alloc_null();
 			}
 
+			case APPLICATION_EXTERNAL_STORAGE:
+			{
+#ifdef ANDROID
+				const char *path = SDL_GetAndroidExternalStoragePath();
+
+				if (path)
+				{
+					return alloc_string(path);
+				}
+#endif
+
+				return alloc_null();
+			}
+
 			case DESKTOP:
 			{
 				const char *folder = SDL_GetUserFolder(SDL_FOLDER_DESKTOP);
@@ -330,6 +344,22 @@ namespace lime
 				if (folder)
 				{
 					return alloc_string(folder);
+				}
+
+				return alloc_null();
+			}
+
+			case CACHE:
+			{
+				char *cachePath = SDL_GetCachePath(company, title);
+
+				if (cachePath)
+				{
+					value result = alloc_string(cachePath);
+
+					SDL_free(cachePath);
+
+					return result;
 				}
 
 				return alloc_null();
