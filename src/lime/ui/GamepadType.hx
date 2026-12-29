@@ -15,6 +15,11 @@ enum abstract GamepadType(Int) from Int to Int from UInt to UInt
 	var NINTENDO_SWITCH_JOYCON_PAIR = 10;
 	var GAMECUBE = 11;
 	var STEAM = 12;
+	var NES = 13;
+	var SNES = 14;
+	var N64 = 15;
+	var WII = 16;
+	var SEGA_GENESIS = 17;
 
 	public inline function toString():String
 	{
@@ -33,6 +38,11 @@ enum abstract GamepadType(Int) from Int to Int from UInt to UInt
 			case NINTENDO_SWITCH_JOYCON_PAIR: "NINTENDO_SWITCH_JOYCON_PAIR";
 			case GAMECUBE: "GAMECUBE";
 			case STEAM: "STEAM";
+			case NES: "NES";
+			case SNES: "SNES";
+			case N64: "N64";
+			case WII: "WII";
+			case SEGA_GENESIS: "SEGA_GENESIS";
 			default: "UNKNOWN (" + this + ")";
 		}
 	}
