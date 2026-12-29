@@ -26,6 +26,7 @@ namespace lime
 		static value GetPlatformLabel();
 		static value GetPlatformName();
 		static value GetPlatformVersion();
+		static int GetSDKVersion();
 		static double GetTimer();
 		static int GetTheme();
 		static value GetPowerInfo();

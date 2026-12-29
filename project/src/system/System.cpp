@@ -153,6 +153,15 @@ namespace lime
 #endif
 	}
 
+	int System::GetSDKVersion()
+	{
+#ifdef ANDROID
+		return SDL_GetAndroidSDKVersion();
+#else
+		return -1;
+#endif
+	}
+
 	double System::GetTimer()
 	{
 		return SDL_GetTicksNS();

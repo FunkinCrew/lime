@@ -101,6 +101,11 @@ class System
 	public static var platformVersion(get, never):String;
 
 	/**
+		The API level of the current device, only supported on Android.
+	**/
+	public static var sdkVersion(get, never):Int;
+
+	/**
 		The path to the user's home directory.
 	**/
 	public static var userDirectory(get, never):String;
@@ -839,6 +844,15 @@ class System
 		}
 
 		return __platformVersion;
+	}
+
+	private static function get_sdkVersion():Int
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_get_sdk_version();
+		#else
+		return -1;
+		#end
 	}
 
 	private static function get_userDirectory():String

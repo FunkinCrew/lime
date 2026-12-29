@@ -1258,6 +1258,11 @@ namespace lime
 		return System::GetPlatformVersion();
 	}
 
+	int lime_system_get_sdk_version()
+	{
+		return System::GetSDKVersion();
+	}
+
 	double lime_system_get_timer()
 	{
 		return System::GetTimer();
@@ -1898,6 +1903,7 @@ namespace lime
 	DEFINE_PRIME0(lime_system_get_platform_label);
 	DEFINE_PRIME0(lime_system_get_platform_name);
 	DEFINE_PRIME0(lime_system_get_platform_version);
+	DEFINE_PRIME0(lime_system_get_sdk_version);
 	DEFINE_PRIME0(lime_system_get_timer);
 	DEFINE_PRIME0(lime_system_get_theme);
 	DEFINE_PRIME0(lime_system_get_power_info);

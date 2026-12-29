@@ -147,6 +147,7 @@ class NativeCFFI
 	private static final lime_sensor_close = Prime.load("lime", "lime_sensor_close", "ib");
 	private static final lime_sensor_get_device_name = Prime.load("lime", "lime_sensor_get_device_name", "io");
 	private static final lime_sensor_get_device_type = Prime.load("lime", "lime_sensor_get_device_type", "ii");
+	private static final lime_system_get_sdk_version = Prime.load("lime", "lime_system_get_sdk_version", "i");
 	private static final lime_system_get_timer = Prime.load("lime", "lime_system_get_timer", "d");
 	private static final lime_system_get_theme = Prime.load("lime", "lime_system_get_theme", "i");
 	private static final lime_system_get_power_info = Prime.load("lime", "lime_system_get_power_info", "o");
@@ -337,6 +338,7 @@ class NativeCFFI
 	private static final lime_system_get_platform_label = CFFI.load("lime", "lime_system_get_platform_label", 0);
 	private static final lime_system_get_platform_name = CFFI.load("lime", "lime_system_get_platform_name", 0);
 	private static final lime_system_get_platform_version = CFFI.load("lime", "lime_system_get_platform_version", 0);
+	private static final lime_system_get_sdk_version = CFFI.load("lime", "lime_system_get_sdk_version", 0);
 	private static final lime_system_get_timer = CFFI.load("lime", "lime_system_get_timer", 0);
 	private static final lime_system_get_theme = CFFI.load("lime", "lime_system_get_theme", 0);
 	private static final lime_system_get_power_info = CFFI.load("lime", "lime_system_get_power_info", 0);
