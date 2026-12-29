@@ -73,7 +73,14 @@ class System
 	**/
 	public static var desktopDirectory(get, never):String;
 
+	/**
+		The model name of the current device.
+	**/
 	public static var deviceModel(get, never):String;
+
+	/**
+		The manufacturer name of the current device.
+	**/
 	public static var deviceVendor(get, never):String;
 
 	/**
@@ -96,8 +103,19 @@ class System
 	**/
 	public static var numDisplays(get, never):Int;
 
+	/**
+		The label of the current platform.
+	**/
 	public static var platformLabel(get, never):String;
+
+	/**
+		The name of the current platform.
+	**/
 	public static var platformName(get, never):String;
+
+	/**
+		The version of the current operating system.
+	**/
 	public static var platformVersion(get, never):String;
 
 	/**
