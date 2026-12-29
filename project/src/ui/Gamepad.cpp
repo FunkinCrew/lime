@@ -56,12 +56,7 @@ namespace lime
 
 	int Gamepad::GetDeviceType(int id)
 	{
-		SDL_Gamepad *gameController = SDL_GetGamepadFromID(id);
-
-		if (!gameController)
-			return SDL_GAMEPAD_TYPE_UNKNOWN;
-
-		return (int)SDL_GetGamepadType(gameController);
+		return (int)SDL_GetGamepadTypeForID(id);
 	}
 
 	int Gamepad::GetButtonLabel(int id, int button)

@@ -63,7 +63,7 @@ namespace lime
 
 	int Sensor::GetDeviceType(int id)
 	{
-		return SDL_GetSensorTypeForID(id);
+		return (int)SDL_GetSensorTypeForID(id);
 	}
 
 } // namespace lime
