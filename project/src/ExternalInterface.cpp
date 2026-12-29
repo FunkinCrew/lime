@@ -1288,6 +1288,16 @@ namespace lime
 		return System::SetAllowScreenTimeout(allow);
 	}
 
+	bool lime_system_show_toast(value message, int duration, int gravity, int xoffset, int yoffset)
+	{
+		return System::ShowToast(val_string(message), duration, gravity, xoffset, yoffset);
+	}
+
+	bool lime_system_request_permission(value permission, value callback)
+	{
+		return System::RequestPermission(val_string(permission), callback);
+	}
+
 	int lime_system_get_windows_console_mode(int handleType)
 	{
 #if defined(HX_WINDOWS)
@@ -1913,6 +1923,8 @@ namespace lime
 	DEFINE_PRIME1(lime_system_set_allow_screen_timeout);
 	DEFINE_PRIME1(lime_system_get_hint);
 	DEFINE_PRIME2v(lime_system_set_hint);
+	DEFINE_PRIME5(lime_system_show_toast);
+	DEFINE_PRIME2(lime_system_request_permission);
 	DEFINE_PRIME2(lime_system_set_windows_console_mode);
 	DEFINE_PRIME0(lime_system_get_preferred_locales);
 	DEFINE_PRIME2v(lime_sensor_event_manager_register);

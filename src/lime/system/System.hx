@@ -395,6 +395,39 @@ class System
 	#end
 
 	/**
+		Shows an toast notification, only supported on Android.
+	**/
+	public static function showToast(message:String, duration:Int, gravity:Int, xoffset:Int, yoffset:Int):Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_show_toast(message, duration, gravity, xoffset, yoffset);
+		#else
+		return false;
+		#end
+	}
+
+	/**
+		Request permissions at runtime, asynchronously, only supported on Android.
+	**/
+	public static function requestPermission(permission:String, callback:String->Bool->Void):Bool
+	{
+		#if (lime_cffi && !macro)
+		function requestPermissionCallback(permission:String, granted:Bool):Void
+		{
+			try
+			{
+				callback(permission, granted);
+			}
+			catch (e:Dynamic) {}
+		}
+
+		return NativeCFFI.lime_system_request_permission(permission, requestPermissionCallback);
+		#else
+		return false;
+		#end
+	}
+
+	/**
 		Opens a file with the system default application.
 
 		In a web browser, opens a URL with target `_blank`.

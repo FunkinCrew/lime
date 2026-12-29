@@ -32,6 +32,8 @@ namespace lime
 		static value GetPowerInfo();
 		static bool GetAllowScreenTimeout();
 		static bool SetAllowScreenTimeout(bool allow);
+		static bool ShowToast(const char *message, int duration, int gravity, int xoffset, int yoffset);
+		static bool RequestPermission(const char *permission, value callback);
 		static void OpenFile(const char *path);
 		static void OpenURL(const char *url, const char *target = nullptr);
 		static value GetHint(const char *key);

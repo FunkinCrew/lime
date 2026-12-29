@@ -23,6 +23,23 @@
 namespace lime
 {
 
+#ifdef ANDROID
+	static void SDLCALL requestAndroidPermissionCallback(void *userdata, const char *permission, bool granted)
+	{
+		int base = 0;
+
+		gc_set_top_of_stack(&base, true);
+
+		AutoGCRoot *root = (AutoGCRoot *)userdata;
+
+		val_call2(root->get(), alloc_string(permission), alloc_bool(granted));
+
+		delete root;
+
+		gc_set_top_of_stack(0, true);
+	}
+#endif
+
 #ifdef HX_WINDOWS
 	value GetWMIValue(BSTR query, BSTR field)
 	{
@@ -204,6 +221,24 @@ namespace lime
 		}
 
 		return allow;
+	}
+
+	bool System::ShowToast(const char *message, int duration, int gravity, int xoffset, int yoffset)
+	{
+#ifdef ANDROID
+		return SDL_ShowAndroidToast(message, duration, gravity, xoffset, yoffset);
+#else
+		return false;
+#endif
+	}
+
+	bool System::RequestPermission(const char *permission, value callback)
+	{
+#ifdef ANDROID
+		return SDL_RequestAndroidPermission(permission, requestAndroidPermissionCallback, new AutoGCRoot(callback));
+#else
+		return false;
+#endif
 	}
 
 	void System::OpenFile(const char *path)
