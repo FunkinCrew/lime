@@ -1191,31 +1191,34 @@ class HTML5Window
 
 	public function setIcon(image:Image):Void
 	{
-		// var iconWidth = 16;
-		// var iconHeight = 16;
+		__setIcons([image]);
+	}
 
-		// image = image.clone ();
+	public function setIconWithAlternatives(image:Image, altImages:Array<Image>):Void
+	{
+		__setIcons([image].concat(altImages));
+	}
 
-		// if (image.width != iconWidth || image.height != iconHeight) {
-		//
-		// image.resize (iconWidth, iconHeight);
-		//
-		// }
+	private function __setIcons(images:Array<Image>):Void
+	{
+		var headNode:Node = cast Browser.document.getElementsByTagName("head")[0];
+		var links:Array<Node> = cast Browser.document.querySelectorAll("link[rel~='icon']");
 
-		ImageCanvasUtil.convertToCanvas(image);
-
-		var link:LinkElement = cast Browser.document.querySelector("link[rel*='icon']");
-
-		if (link == null)
+		for (link in links)
 		{
-			link = cast Browser.document.createElement("link");
+			link.parentNode.removeChild(link);
 		}
 
-		link.type = "image/x-icon";
-		link.rel = "shortcut icon";
-		link.href = image.buffer.src.toDataURL("image/x-icon");
+		for (image in images)
+		{
+			ImageCanvasUtil.convertToCanvas(image);
 
-		Browser.document.getElementsByTagName("head")[0].appendChild(link);
+			var link:LinkElement = cast Browser.document.createElement("link");
+			link.type = "image/x-icon";
+			link.rel = "shortcut icon";
+			link.href = image.buffer.src.toDataURL("image/x-icon");
+			headNode.appendChild(link);
+		}
 	}
 
 	public function setMaximized(value:Bool):Bool

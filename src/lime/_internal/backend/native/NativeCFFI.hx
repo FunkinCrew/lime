@@ -189,6 +189,7 @@ class NativeCFFI
 	private static final lime_window_set_display_mode = Prime.load("lime", "lime_window_set_display_mode", "oov");
 	private static final lime_window_set_fullscreen = Prime.load("lime", "lime_window_set_fullscreen", "obb");
 	private static final lime_window_set_icon = Prime.load("lime", "lime_window_set_icon", "oov");
+	private static final lime_window_set_icon_with_alternatives = Prime.load("lime", "lime_window_set_icon_with_alternatives", "ooov");
 	private static final lime_window_set_maximized = Prime.load("lime", "lime_window_set_maximized", "obb");
 	private static final lime_window_set_minimized = Prime.load("lime", "lime_window_set_minimized", "obb");
 	private static final lime_window_set_mouse_lock = Prime.load("lime", "lime_window_set_mouse_lock", "obv");
@@ -389,6 +390,7 @@ class NativeCFFI
 	private static final lime_window_set_display_mode = CFFI.load("lime", "lime_window_set_display_mode", 2);
 	private static final lime_window_set_fullscreen = CFFI.load("lime", "lime_window_set_fullscreen", 2);
 	private static final lime_window_set_icon = CFFI.load("lime", "lime_window_set_icon", 2);
+	private static final lime_window_set_icon_with_alternatives = CFFI.load("lime", "lime_window_set_icon_with_alternatives", 3);
 	private static final lime_window_set_maximized = CFFI.load("lime", "lime_window_set_maximized", 2);
 	private static final lime_window_set_minimized = CFFI.load("lime", "lime_window_set_minimized", 2);
 	private static final lime_window_set_mouse_lock = CFFI.load("lime", "lime_window_set_mouse_lock", 2);

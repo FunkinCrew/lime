@@ -689,6 +689,16 @@ class NativeWindow
 		}
 	}
 
+	public function setIconWithAlternatives(image:Image, altImages:Array<Image>):Void
+	{
+		if (handle != null)
+		{
+			#if (!macro && lime_cffi)
+			NativeCFFI.lime_window_set_icon_with_alternatives(handle, image.buffer, [for (i in altImages) i.buffer]);
+			#end
+		}
+	}
+
 	public function setMaximized(value:Bool):Bool
 	{
 		if (handle != null)
