@@ -70,7 +70,6 @@ class System
 
 	public static var deviceModel(get, never):String;
 	public static var deviceVendor(get, never):String;
-	public static var disableCFFI:Bool;
 
 	/**
 		The path to the directory containing the user's documents.
