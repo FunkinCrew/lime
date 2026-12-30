@@ -26,6 +26,7 @@ namespace lime
 		static int GetDeviceFormFactor();
 		static bool IsChromebook();
 		static bool IsDeXMode();
+		static bool IsGooglePlayOnPC();
 		static value GetPlatformLabel();
 		static value GetPlatformName();
 		static value GetPlatformVersion();

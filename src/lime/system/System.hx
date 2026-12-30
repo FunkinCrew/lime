@@ -285,6 +285,18 @@ class System
 	}
 
 	/**
+		Whether the application is running on Google Play Games on PC, only supported on Android.
+	**/
+	public static function isGooglePlayOnPC():Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_is_google_play_on_pc();
+		#else
+		return false;
+		#end
+	}
+
+	/**
 		Returns information about the video display with the specified ID.
 	**/
 	public static function getDisplay(id:Int):Display

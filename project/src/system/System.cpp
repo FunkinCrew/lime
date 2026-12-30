@@ -168,6 +168,15 @@ namespace lime
 #endif
 	}
 
+	bool System::IsGooglePlayOnPC()
+	{
+#ifdef ANDROID
+		return SDL_IsGooglePlayOnPC();
+#else
+		return false;
+#endif
+	}
+
 	value System::GetPlatformLabel()
 	{
 #ifdef HX_WINDOWS
