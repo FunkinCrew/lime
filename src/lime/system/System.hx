@@ -84,6 +84,11 @@ class System
 	public static var deviceVendor(get, never):String;
 
 	/**
+		The form factor of the current device.
+	**/
+	public static var deviceFormFactor(get, never):FormFactor;
+
+	/**
 		The path to the directory containing the user's documents.
 	**/
 	public static var documentsDirectory(get, never):String;
@@ -756,6 +761,15 @@ class System
 		}
 
 		return __deviceVendor;
+	}
+
+	private static function get_deviceFormFactor():FormFactor
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_get_device_form_factor();
+		#else
+		return UNKNOWN;
+		#end
 	}
 
 	private static function get_desktopDirectory():String

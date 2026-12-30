@@ -1228,6 +1228,11 @@ namespace lime
 		return System::GetDeviceVendor();
 	}
 
+	int lime_system_get_device_form_factor()
+	{
+		return System::GetDeviceFormFactor();
+	}
+
 	value lime_system_get_directory(int type, value company, value title)
 	{
 		return System::GetDirectory((SystemDirectory)type, val_string(company), val_string(title));
@@ -1929,6 +1934,7 @@ namespace lime
 	DEFINE_PRIME0(lime_system_get_allow_screen_timeout);
 	DEFINE_PRIME0(lime_system_get_device_model);
 	DEFINE_PRIME0(lime_system_get_device_vendor);
+	DEFINE_PRIME0(lime_system_get_device_form_factor);
 	DEFINE_PRIME3(lime_system_get_directory);
 	DEFINE_PRIME1(lime_system_get_display);
 	DEFINE_PRIME0(lime_system_get_num_displays);
