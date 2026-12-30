@@ -493,7 +493,7 @@ namespace lime
 
 		alloc_field(display, val_id("safeArea"), Rectangle(usable.x, usable.y, usable.w, usable.h).Value());
 
-		const SDL_DisplayMode *displayMode = SDL_GetDesktopDisplayMode(id);
+		const SDL_DisplayMode *displayMode = SDL_GetCurrentDisplayMode(id);
 
 		float pixelDensity = displayMode ? displayMode->pixel_density : 1.0f;
 
@@ -518,28 +518,9 @@ namespace lime
 
 		if (displayMode)
 		{
-			mode.height = displayMode->h;
-
-			switch (displayMode->format)
-			{
-				case SDL_PIXELFORMAT_ARGB8888:
-
-					mode.pixelFormat = ARGB32;
-					break;
-
-				case SDL_PIXELFORMAT_BGRA8888:
-				case SDL_PIXELFORMAT_BGRX8888:
-
-					mode.pixelFormat = BGRA32;
-					break;
-
-				default:
-
-					mode.pixelFormat = RGBA32;
-			}
-
-			mode.refreshRate = displayMode->refresh_rate;
 			mode.width = displayMode->w;
+			mode.height = displayMode->h;
+			mode.refreshRate = displayMode->refresh_rate;
 
 			alloc_field(display, val_id("currentMode"), mode.Value());
 		}
@@ -558,29 +539,9 @@ namespace lime
 		{
 			const SDL_DisplayMode *sdlDisplayMode = displayModes[i];
 
-			mode.height = sdlDisplayMode->h;
-
-			switch (sdlDisplayMode->format)
-			{
-				case SDL_PIXELFORMAT_ARGB8888:
-
-					mode.pixelFormat = ARGB32;
-					break;
-
-				case SDL_PIXELFORMAT_BGRA8888:
-				case SDL_PIXELFORMAT_BGRX8888:
-
-					mode.pixelFormat = BGRA32;
-					break;
-
-				default:
-
-					mode.pixelFormat = RGBA32;
-			}
-
-			mode.refreshRate = sdlDisplayMode->refresh_rate;
-
 			mode.width = sdlDisplayMode->w;
+			mode.height = sdlDisplayMode->h;
+			mode.refreshRate = sdlDisplayMode->refresh_rate;
 
 			val_array_set_i(supportedModes, i, mode.Value());
 		}

@@ -333,19 +333,16 @@ class System
 
 			for (mode in supportedModes)
 			{
-				displayMode = new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelFormat);
+				displayMode = new DisplayMode(mode.width, mode.height, mode.refreshRate);
 				display.supportedModes.push(displayMode);
 			}
 
 			var mode = displayInfo.currentMode;
-			var currentMode = new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelFormat);
+			var currentMode = new DisplayMode(mode.width, mode.height, mode.refreshRate);
 
 			for (mode in display.supportedModes)
 			{
-				if (currentMode.pixelFormat == mode.pixelFormat
-					&& currentMode.width == mode.width
-					&& currentMode.height == mode.height
-					&& currentMode.refreshRate == mode.refreshRate)
+				if (currentMode.width == mode.width && currentMode.height == mode.height && currentMode.refreshRate == mode.refreshRate)
 				{
 					currentMode = mode;
 					break;

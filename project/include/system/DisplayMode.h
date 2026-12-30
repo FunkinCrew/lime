@@ -9,14 +9,13 @@ namespace lime
 	class DisplayMode
 	{
 	  public:
-		int height;
-		PixelFormat pixelFormat;
-		int refreshRate;
 		int width;
+		int height;
+		int refreshRate;
 
 		DisplayMode();
 		DisplayMode(value displayMode);
-		DisplayMode(int width, int height, PixelFormat pixelFormat, int refreshRate);
+		DisplayMode(int width, int height, int refreshRate);
 
 		value Value();
 		value Value(value displayMode);
