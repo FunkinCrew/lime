@@ -297,6 +297,18 @@ class System
 	}
 
 	/**
+		Whether the current platform is Ubuntu Touch, only supported on Linux.
+	**/
+	public static function isUbuntuTouch():Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_is_ubuntu_touch();
+		#else
+		return false;
+		#end
+	}
+
+	/**
 		Returns information about the video display with the specified ID.
 	**/
 	public static function getDisplay(id:Int):Display

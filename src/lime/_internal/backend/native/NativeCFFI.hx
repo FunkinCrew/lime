@@ -138,6 +138,7 @@ class NativeCFFI
 	private static final lime_system_is_chromebook = Prime.load("lime", "lime_system_is_chromebook", "b");
 	private static final lime_system_is_dex_mode = Prime.load("lime", "lime_system_is_dex_mode", "b");
 	private static final lime_system_is_google_play_on_pc = Prime.load("lime", "lime_system_is_google_play_on_pc", "b");
+	private static final lime_system_is_ubuntu_touch = Prime.load("lime", "lime_system_is_ubuntu_touch", "b");
 	private static final lime_system_get_directory = Prime.load("lime", "lime_system_get_directory", "iooo");
 	private static final lime_system_get_display = Prime.load("lime", "lime_system_get_display", "io");
 	private static final lime_system_get_num_displays = Prime.load("lime", "lime_system_get_num_displays", "i");
@@ -343,6 +344,7 @@ class NativeCFFI
 	private static final lime_system_is_chromebook = CFFI.load("lime", "lime_system_is_chromebook", 0);
 	private static final lime_system_is_dex_mode = CFFI.load("lime", "lime_system_is_dex_mode", 0);
 	private static final lime_system_is_google_play_on_pc = CFFI.load("lime", "lime_system_is_google_play_on_pc", 0);
+	private static final lime_system_is_ubuntu_touch = CFFI.load("lime", "lime_system_is_ubuntu_touch", 0);
 	private static final lime_system_get_directory = CFFI.load("lime", "lime_system_get_directory", 3);
 	private static final lime_system_get_display = CFFI.load("lime", "lime_system_get_display", 1);
 	private static final lime_system_get_num_displays = CFFI.load("lime", "lime_system_get_num_displays", 0);

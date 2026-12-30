@@ -1248,6 +1248,11 @@ namespace lime
 		return System::IsGooglePlayOnPC();
 	}
 
+	bool lime_system_is_ubuntu_touch()
+	{
+		return System::IsUbuntuTouch();
+	}
+
 	value lime_system_get_directory(int type, value company, value title)
 	{
 		return System::GetDirectory((SystemDirectory)type, val_string(company), val_string(title));
@@ -1953,6 +1958,7 @@ namespace lime
 	DEFINE_PRIME0(lime_system_is_chromebook);
 	DEFINE_PRIME0(lime_system_is_dex_mode);
 	DEFINE_PRIME0(lime_system_is_google_play_on_pc);
+	DEFINE_PRIME0(lime_system_is_ubuntu_touch);
 	DEFINE_PRIME3(lime_system_get_directory);
 	DEFINE_PRIME1(lime_system_get_display);
 	DEFINE_PRIME0(lime_system_get_num_displays);
