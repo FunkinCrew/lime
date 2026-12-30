@@ -261,6 +261,18 @@ class System
 	#end
 
 	/**
+		Whether the application is running on a Chromebook, only supported on Android.
+	**/
+	public static function isChromebook():Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_is_chromebook();
+		#else
+		return false;
+		#end
+	}
+
+	/**
 		Returns information about the video display with the specified ID.
 	**/
 	public static function getDisplay(id:Int):Display

@@ -150,6 +150,15 @@ namespace lime
 		return (int)SDL_GetDeviceFormFactor();
 	}
 
+	bool System::IsChromebook()
+	{
+#ifdef ANDROID
+		return SDL_IsChromebook();
+#else
+		return false;
+#endif
+	}
+
 	value System::GetPlatformLabel()
 	{
 #ifdef HX_WINDOWS
