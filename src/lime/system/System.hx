@@ -273,6 +273,18 @@ class System
 	}
 
 	/**
+		Whether the application is running on a Samsung DeX docking station, only supported on Android.
+	**/
+	public static function isDeXMode():Bool
+	{
+		#if (lime_cffi && !macro)
+		return NativeCFFI.lime_system_is_dex_mode();
+		#else
+		return false;
+		#end
+	}
+
+	/**
 		Returns information about the video display with the specified ID.
 	**/
 	public static function getDisplay(id:Int):Display

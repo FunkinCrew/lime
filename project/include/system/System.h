@@ -25,6 +25,7 @@ namespace lime
 		static value GetDeviceVendor();
 		static int GetDeviceFormFactor();
 		static bool IsChromebook();
+		static bool IsDeXMode();
 		static value GetPlatformLabel();
 		static value GetPlatformName();
 		static value GetPlatformVersion();

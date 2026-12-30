@@ -159,6 +159,15 @@ namespace lime
 #endif
 	}
 
+	bool System::IsDeXMode()
+	{
+#ifdef ANDROID
+		return SDL_IsDeXMode();
+#else
+		return false;
+#endif
+	}
+
 	value System::GetPlatformLabel()
 	{
 #ifdef HX_WINDOWS
