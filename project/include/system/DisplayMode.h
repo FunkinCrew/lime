@@ -6,9 +6,8 @@
 namespace lime
 {
 
-	class DisplayMode
+	struct DisplayMode
 	{
-	  public:
 		int width;
 		int height;
 		double refreshRate;
@@ -19,6 +18,7 @@ namespace lime
 
 		value Value();
 		value Value(value displayMode);
+		static value Value(value displayMode, int width, int height, double refreshRate);
 	};
 
 } // namespace lime

@@ -23,10 +23,15 @@ namespace lime
 
 	value Vector2::Value()
 	{
-		return Value(alloc_empty_object());
+		return Value(alloc_empty_object(), x, y);
 	}
 
 	value Vector2::Value(value vec)
+	{
+		return Value(vec, x, y);
+	}
+
+	value Vector2::Value(value vec, double x, double y)
 	{
 		alloc_field(vec, val_id("x"), alloc_float(x));
 		alloc_field(vec, val_id("y"), alloc_float(y));

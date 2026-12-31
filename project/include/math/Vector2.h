@@ -16,6 +16,7 @@ namespace lime
 
 		value Value();
 		value Value(value vec);
+		static value Value(value vec, double x, double y);
 	};
 
 } // namespace lime

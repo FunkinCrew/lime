@@ -29,15 +29,20 @@ namespace lime
 
 	value Rectangle::Value()
 	{
-		return Value(alloc_empty_object());
+		return Value(alloc_empty_object(), x, y, width, height);
 	}
 
 	value Rectangle::Value(value rect)
 	{
-		alloc_field(rect, val_id("height"), alloc_float(height));
-		alloc_field(rect, val_id("width"), alloc_float(width));
+		return Value(rect, x, y, width, height);
+	}
+
+	value Rectangle::Value(value rect, double x, double y, double width, double height)
+	{
 		alloc_field(rect, val_id("x"), alloc_float(x));
 		alloc_field(rect, val_id("y"), alloc_float(y));
+		alloc_field(rect, val_id("width"), alloc_float(width));
+		alloc_field(rect, val_id("height"), alloc_float(height));
 
 		return rect;
 	}

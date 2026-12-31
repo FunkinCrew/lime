@@ -35,10 +35,15 @@ namespace lime
 
 	value Matrix3::Value()
 	{
-		return Value(alloc_empty_object());
+		return Value(alloc_empty_object(), a, b, c, d, tx, ty);
 	}
 
 	value Matrix3::Value(value matrix3)
+	{
+		return Value(matrix3, a, b, c, d, tx, ty);
+	}
+
+	value Matrix3::Value(value matrix3, double a, double b, double c, double d, double tx, double ty)
 	{
 		alloc_field(matrix3, val_id("a"), alloc_float(a));
 		alloc_field(matrix3, val_id("b"), alloc_float(b));

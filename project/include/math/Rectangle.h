@@ -18,6 +18,7 @@ namespace lime
 
 		value Value();
 		value Value(value rect);
+		static value Value(value rect, double x, double y, double width, double height);
 	};
 
 } // namespace lime

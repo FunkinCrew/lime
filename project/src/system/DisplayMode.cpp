@@ -26,10 +26,15 @@ namespace lime
 
 	value DisplayMode::Value()
 	{
-		return Value(alloc_empty_object());
+		return Value(alloc_empty_object(), width, height, refreshRate);
 	}
 
 	value DisplayMode::Value(value displayMode)
+	{
+		return Value(displayMode, width, height, refreshRate);
+	}
+
+	value DisplayMode::Value(value displayMode, int width, int height, double refreshRate)
 	{
 		alloc_field(displayMode, val_id("width"), alloc_int(width));
 		alloc_field(displayMode, val_id("height"), alloc_int(height));

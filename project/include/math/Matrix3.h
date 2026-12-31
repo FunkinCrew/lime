@@ -20,6 +20,7 @@ namespace lime
 
 		value Value();
 		value Value(value matrix3);
+		static value Value(value matrix3, double a, double b, double c, double d, double tx, double ty);
 	};
 
 } // namespace lime
