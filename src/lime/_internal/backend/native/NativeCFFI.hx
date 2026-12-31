@@ -140,7 +140,8 @@ class NativeCFFI
 	private static final lime_system_is_google_play_on_pc = Prime.load("lime", "lime_system_is_google_play_on_pc", "b");
 	private static final lime_system_is_ubuntu_touch = Prime.load("lime", "lime_system_is_ubuntu_touch", "b");
 	private static final lime_system_get_directory = Prime.load("lime", "lime_system_get_directory", "iooo");
-	private static final lime_system_get_display = Prime.load("lime", "lime_system_get_display", "io");
+	private static final lime_system_get_display = Prime.load("lime", "lime_system_get_display", "iob");
+	private static final lime_system_get_supported_display_modes = Prime.load("lime", "lime_system_get_supported_display_modes", "io");
 	private static final lime_system_get_num_displays = Prime.load("lime", "lime_system_get_num_displays", "i");
 	private static final lime_system_get_platform_label = Prime.load("lime", "lime_system_get_platform_label", "o");
 	private static final lime_system_get_platform_name = Prime.load("lime", "lime_system_get_platform_name", "o");
@@ -346,7 +347,8 @@ class NativeCFFI
 	private static final lime_system_is_google_play_on_pc = CFFI.load("lime", "lime_system_is_google_play_on_pc", 0);
 	private static final lime_system_is_ubuntu_touch = CFFI.load("lime", "lime_system_is_ubuntu_touch", 0);
 	private static final lime_system_get_directory = CFFI.load("lime", "lime_system_get_directory", 3);
-	private static final lime_system_get_display = CFFI.load("lime", "lime_system_get_display", 1);
+	private static final lime_system_get_display = CFFI.load("lime", "lime_system_get_display", 2);
+	private static final lime_system_get_supported_display_modes = CFFI.load("lime", "lime_system_get_supported_display_modes", 1);
 	private static final lime_system_get_num_displays = CFFI.load("lime", "lime_system_get_num_displays", 0);
 	private static final lime_system_get_platform_label = CFFI.load("lime", "lime_system_get_platform_label", 0);
 	private static final lime_system_get_platform_name = CFFI.load("lime", "lime_system_get_platform_name", 0);

@@ -46,7 +46,8 @@ namespace lime
 		static value GetPreferredLocales();
 		static value GetDirectory(SystemDirectory type, const char *company, const char *title);
 		static int GetNumDisplays();
-		static value GetDisplay(int id);
+		static bool GetDisplay(int id, value display);
+		static value GetSupportedDisplayModes(int id);
 #ifdef HX_WINDOWS
 		static int GetWindowsConsoleMode(int handleType);
 		static bool SetWindowsConsoleMode(int handleType, int mode);

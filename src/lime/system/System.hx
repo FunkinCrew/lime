@@ -314,55 +314,47 @@ class System
 	public static function getDisplay(id:Int):Display
 	{
 		#if (lime_cffi && !macro)
-		var displayInfo:Dynamic = NativeCFFI.lime_system_get_display(id);
+		var display:Display = new Display();
 
-		if (displayInfo != null)
+		if (NativeCFFI.lime_system_get_display(id, display))
 		{
-			var display = new Display();
 			display.id = id;
-			display.name = displayInfo.name;
-			display.bounds = new Rectangle(displayInfo.bounds.x, displayInfo.bounds.y, displayInfo.bounds.width, displayInfo.bounds.height);
-			display.orientation = displayInfo.orientation;
-			display.safeArea = new Rectangle(displayInfo.safeArea.x, displayInfo.safeArea.y, displayInfo.safeArea.width, displayInfo.safeArea.height);
-			display.dpi = displayInfo.dpi;
-			display.supportedModes = [];
 
-			var displayMode;
-
-			var supportedModes:Array<Dynamic> = displayInfo.supportedModes;
+			var supportedModes:Array<Dynamic> = NativeCFFI.lime_system_get_supported_display_modes(id);
 
 			for (mode in supportedModes)
 			{
-				displayMode = new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelDensity, mode.refreshRateNumerator,
-					mode.refreshRateDenominator);
-				display.supportedModes.push(displayMode);
+				display.supportedModes.push(new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelDensity, mode.refreshRateNumerator,
+					mode.refreshRateDenominator));
 			}
 
-			var mode = displayInfo.currentMode;
-			var currentMode = new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelDensity, mode.refreshRateNumerator,
-				mode.refreshRateDenominator);
-
-			for (mode in display.supportedModes)
+			if (display.supportedModes.length > 0)
 			{
-				if (currentMode.width == mode.width && currentMode.height == mode.height && currentMode.refreshRate == mode.refreshRate)
+				for (mode in display.supportedModes)
 				{
-					currentMode = mode;
-					break;
+					if (display.currentMode.width == mode.width
+						&& display.currentMode.height == mode.height
+						&& display.currentMode.pixelDensity == mode.pixelDensity
+						&& display.currentMode.refreshRate == mode.refreshRate)
+					{
+						@:privateAccess display.currentMode = mode;
+						break;
+					}
 				}
 			}
-
-			display.currentMode = currentMode;
-
-			return display;
+			else
+			{
+				display.supportedModes.push(display.currentMode);
+			}
 		}
+
+		return display;
 		#elseif (js && html5)
 		if (id == 0)
 		{
 			var display = new Display();
-			display.id = 0;
-			display.name = "Generic Display";
-			display.dpi = 96 * Browser.window.devicePixelRatio;
-			display.currentMode = new DisplayMode(Browser.window.screen.width, Browser.window.screen.height, 60, ARGB32);
+			display.bounds = new Rectangle(0, 0, Browser.window.screen.width, Browser.window.screen.height);
+			display.safeArea = new Rectangle(0, 0, Browser.window.screen.width, Browser.window.screen.height);
 
 			if (Browser.window.screen.orientation != null)
 			{
@@ -380,14 +372,9 @@ class System
 						display.orientation = UNKNOWN;
 				}
 			}
-			else
-			{
-				display.orientation = UNKNOWN;
-			}
 
+			display.currentMode = new DisplayMode(Browser.window.screen.width, Browser.window.screen.height, 60, Browser.window.devicePixelRatio, 60, 1);
 			display.supportedModes = [display.currentMode];
-			display.bounds = new Rectangle(0, 0, display.currentMode.width, display.currentMode.height);
-			display.safeArea = new Rectangle(0, 0, display.currentMode.width, display.currentMode.height);
 			return display;
 		}
 		#end

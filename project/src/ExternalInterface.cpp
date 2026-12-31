@@ -1258,9 +1258,14 @@ namespace lime
 		return System::GetDirectory((SystemDirectory)type, val_string(company), val_string(title));
 	}
 
-	value lime_system_get_display(int id)
+	bool lime_system_get_display(int id, value display)
 	{
-		return System::GetDisplay(id);
+		return System::GetDisplay(id, display);
+	}
+
+	value lime_system_get_supported_display_modes(int id)
+	{
+		return System::GetSupportedDisplayModes(id);
 	}
 
 	int lime_system_get_num_displays()
@@ -1957,7 +1962,8 @@ namespace lime
 	DEFINE_PRIME0(lime_system_is_google_play_on_pc);
 	DEFINE_PRIME0(lime_system_is_ubuntu_touch);
 	DEFINE_PRIME3(lime_system_get_directory);
-	DEFINE_PRIME1(lime_system_get_display);
+	DEFINE_PRIME2(lime_system_get_display);
+	DEFINE_PRIME1(lime_system_get_supported_display_modes);
 	DEFINE_PRIME0(lime_system_get_num_displays);
 	DEFINE_PRIME0(lime_system_get_platform_label);
 	DEFINE_PRIME0(lime_system_get_platform_name);
