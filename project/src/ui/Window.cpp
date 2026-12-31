@@ -547,6 +547,12 @@ namespace lime
 
 	void Window::SetDisplayMode(value displayMode)
 	{
+		if (val_is_null(displayMode))
+		{
+			SDL_SetWindowFullscreenMode(sdlWindow, NULL);
+			return;
+		}
+
 		DisplayMode mode(displayMode);
 
 		SDL_DisplayMode sdlDisplayMode;
