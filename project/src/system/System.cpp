@@ -516,7 +516,7 @@ namespace lime
 
 		if (displayMode)
 		{
-			alloc_field(display, val_id("currentMode"), DisplayMode::Value(alloc_empty_object(), displayMode->w, displayMode->h, displayMode->refresh_rate));
+			alloc_field(display, val_id("currentMode"), DisplayMode::Value(alloc_empty_object(), displayMode));
 		}
 		else
 		{
@@ -531,7 +531,7 @@ namespace lime
 
 		for (int i = 0; i < numDisplayModes; i++)
 		{
-			val_array_set_i(supportedModes, i, DisplayMode::Value(alloc_empty_object(), displayModes[i]->w, displayModes[i]->h, displayModes[i]->refresh_rate));
+			val_array_set_i(supportedModes, i, DisplayMode::Value(alloc_empty_object(), displayModes[i]));
 		}
 
 		alloc_field(display, val_id("supportedModes"), supportedModes);

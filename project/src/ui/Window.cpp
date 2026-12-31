@@ -397,7 +397,7 @@ namespace lime
 
 		if (mode)
 		{
-			return DisplayMode::Value(alloc_empty_object(), mode->w, mode->h, mode->refresh_rate);
+			return DisplayMode::Value(alloc_empty_object(), mode);
 		}
 
 		return alloc_null();

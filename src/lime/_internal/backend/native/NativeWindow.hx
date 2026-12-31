@@ -50,7 +50,7 @@ class NativeWindow
 		this.parent = parent;
 
 		cursor = DEFAULT;
-		displayMode = new DisplayMode(0, 0, 0);
+		displayMode = new DisplayMode();
 
 		var attributes = parent.__attributes;
 		var contextAttributes = Reflect.hasField(attributes, "context") ? attributes.context : {};
@@ -305,9 +305,8 @@ class NativeWindow
 
 			if (data != null)
 			{
-				displayMode.width = data.width;
-				displayMode.height = data.height;
-				displayMode.refreshRate = data.refreshRate;
+				displayMode = new DisplayMode(data.width, data.height, data.refreshRate, data.pixelDensity, data.refreshRateNumerator,
+					data.refreshRateDenominator);
 			}
 			#end
 		}
