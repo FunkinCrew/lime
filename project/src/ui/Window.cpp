@@ -549,7 +549,7 @@ namespace lime
 	{
 		SDL_DisplayMode mode;
 
-		if (SDL_GetClosestFullscreenDisplayMode(SDL_GetDisplayForWindow(sdlWindow), displayMode->width, displayMode->height, (float)displayMode->refreshRate, true, &mode))
+		if (SDL_GetClosestFullscreenDisplayMode(SDL_GetDisplayForWindow(sdlWindow), displayMode->width, displayMode->height, displayMode->refreshRate, true, &mode))
 		{
 			SDL_SetWindowFullscreenMode(sdlWindow, &sdlDisplayMode);
 		}

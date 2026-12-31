@@ -14,10 +14,10 @@ namespace lime
 	{
 		this->width = val_int(val_field(displayMode, val_id("width")));
 		this->height = val_int(val_field(displayMode, val_id("height")));
-		this->refreshRate = val_int(val_field(displayMode, val_id("refreshRate")));
+		this->refreshRate = val_number(val_field(displayMode, val_id("refreshRate")));
 	}
 
-	DisplayMode::DisplayMode(int width, int height, int refreshRate)
+	DisplayMode::DisplayMode(int width, int height, double refreshRate)
 	{
 		this->width = width;
 		this->height = height;
@@ -33,7 +33,7 @@ namespace lime
 	{
 		alloc_field(displayMode, val_id("width"), alloc_int(width));
 		alloc_field(displayMode, val_id("height"), alloc_int(height));
-		alloc_field(displayMode, val_id("refreshRate"), alloc_int(refreshRate));
+		alloc_field(displayMode, val_id("refreshRate"), alloc_float(refreshRate));
 
 		return displayMode;
 	}

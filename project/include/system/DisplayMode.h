@@ -11,11 +11,11 @@ namespace lime
 	  public:
 		int width;
 		int height;
-		int refreshRate;
+		double refreshRate;
 
 		DisplayMode();
 		DisplayMode(value displayMode);
-		DisplayMode(int width, int height, int refreshRate);
+		DisplayMode(int width, int height, double refreshRate);
 
 		value Value();
 		value Value(value displayMode);
