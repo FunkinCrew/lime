@@ -510,18 +510,9 @@ namespace lime
 		SDL_SetWindowOpacity(sdlWindow, opacity);
 	}
 
-	bool Window::SetResizable(bool resizable)
+	void Window::SetResizable(bool resizable)
 	{
-		if (resizable)
-		{
-			SDL_SetWindowResizable(sdlWindow, true);
-		}
-		else
-		{
-			SDL_SetWindowResizable(sdlWindow, false);
-		}
-
-		return (SDL_GetWindowFlags(sdlWindow) & SDL_WINDOW_RESIZABLE);
+		SDL_SetWindowResizable(sdlWindow, resizable);
 	}
 
 	double Window::GetScale()
@@ -572,7 +563,7 @@ namespace lime
 		SDL_SetWindowTitle(sdlWindow, title);
 	}
 
-	bool Window::SetVisible(bool visible)
+	void Window::SetVisible(bool visible)
 	{
 		if (visible)
 		{
@@ -582,8 +573,6 @@ namespace lime
 		{
 			SDL_HideWindow(sdlWindow);
 		}
-
-		return !(SDL_GetWindowFlags(sdlWindow) & SDL_WINDOW_HIDDEN);
 	}
 
 	bool Window::SetVSyncMode(int mode)

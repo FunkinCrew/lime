@@ -652,7 +652,7 @@ class NativeWindow
 		if (handle != null)
 		{
 			#if (!macro && lime_cffi)
-			value = NativeCFFI.lime_window_set_fullscreen(handle, value);
+			NativeCFFI.lime_window_set_fullscreen(handle, value);
 
 			parent.__width = NativeCFFI.lime_window_get_width(handle);
 			parent.__height = NativeCFFI.lime_window_get_height(handle);
@@ -694,7 +694,7 @@ class NativeWindow
 		if (handle != null)
 		{
 			#if (!macro && lime_cffi)
-			return NativeCFFI.lime_window_set_maximized(handle, value);
+			NativeCFFI.lime_window_set_maximized(handle, value);
 			#end
 		}
 
@@ -706,7 +706,7 @@ class NativeWindow
 		if (handle != null)
 		{
 			#if (!macro && lime_cffi)
-			return NativeCFFI.lime_window_set_minimized(handle, value);
+			NativeCFFI.lime_window_set_minimized(handle, value);
 			#end
 		}
 
@@ -729,11 +729,6 @@ class NativeWindow
 		{
 			#if (!macro && lime_cffi)
 			NativeCFFI.lime_window_set_resizable(handle, value);
-
-			// TODO: remove need for workaround
-
-			NativeCFFI.lime_window_set_borderless(handle, !parent.__borderless);
-			NativeCFFI.lime_window_set_borderless(handle, parent.__borderless);
 			#end
 		}
 
@@ -745,7 +740,7 @@ class NativeWindow
 		if (handle != null)
 		{
 			#if (!macro && lime_cffi)
-			return NativeCFFI.lime_window_set_title(handle, value);
+			NativeCFFI.lime_window_set_title(handle, value);
 			#end
 		}
 

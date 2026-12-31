@@ -80,13 +80,13 @@ namespace lime
 		void SetMouseLock(bool mouseLock);
 		float GetOpacity();
 		void SetOpacity(float opacity);
-		bool SetResizable(bool resizable);
+		void SetResizable(bool resizable);
 		double GetScale();
 		bool GetTextInputEnabled();
 		void SetTextInputEnabled(bool enabled);
 		void SetTextInputRect(value rect);
 		void SetTitle(const char *title);
-		bool SetVisible(bool visible);
+		void SetVisible(bool visible);
 		bool SetVSyncMode(int mode);
 		int GetX();
 		int GetY();

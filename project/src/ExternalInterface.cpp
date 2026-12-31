@@ -1205,18 +1205,14 @@ namespace lime
 		return CFFIPointer(new Window((Application *)val_data(application), width, height, flags, val_string(title)), gc_window);
 	}
 
-	bool lime_window_set_always_on_top(value window, bool alwaysOnTop)
+	void lime_window_set_always_on_top(value window, bool alwaysOnTop)
 	{
 		((Window *)val_data(window))->SetAlwaysOnTop(alwaysOnTop);
-
-		return alwaysOnTop;
 	}
 
-	bool lime_window_set_borderless(value window, bool borderless)
+	void lime_window_set_borderless(value window, bool borderless)
 	{
 		((Window *)val_data(window))->SetBorderless(borderless);
-
-		return borderless;
 	}
 
 	double lime_window_get_context(value window)
@@ -1249,11 +1245,9 @@ namespace lime
 		return ((Window *)val_data(window))->GetDisplayScale();
 	}
 
-	bool lime_window_set_fullscreen(value window, bool fullscreen)
+	void lime_window_set_fullscreen(value window, bool fullscreen)
 	{
 		((Window *)val_data(window))->SetFullscreen(fullscreen);
-
-		return fullscreen;
 	}
 
 	double lime_window_get_handle(value window)
@@ -1301,18 +1295,14 @@ namespace lime
 		return (int32_t)((Window *)val_data(window))->GetID();
 	}
 
-	bool lime_window_set_maximized(value window, bool maximized)
+	void lime_window_set_maximized(value window, bool maximized)
 	{
 		((Window *)val_data(window))->SetMaximized(maximized);
-
-		return maximized;
 	}
 
-	bool lime_window_set_minimized(value window, bool minimized)
+	void lime_window_set_minimized(value window, bool minimized)
 	{
 		((Window *)val_data(window))->SetMinimized(minimized);
-
-		return minimized;
 	}
 
 	bool lime_window_get_mouse_lock(value window)
@@ -1335,9 +1325,9 @@ namespace lime
 		((Window *)val_data(window))->SetOpacity(opacity);
 	}
 
-	bool lime_window_set_resizable(value window, bool resizable)
+	void lime_window_set_resizable(value window, bool resizable)
 	{
-		return ((Window *)val_data(window))->SetResizable(resizable);
+		((Window *)val_data(window))->SetResizable(resizable);
 	}
 
 	double lime_window_get_scale(value window)
@@ -1360,16 +1350,14 @@ namespace lime
 		((Window *)val_data(window))->SetTextInputRect(rect);
 	}
 
-	value lime_window_set_title(value window, value title)
+	void lime_window_set_title(value window, value title)
 	{
 		((Window *)val_data(window))->SetTitle(val_string(title));
-
-		return title;
 	}
 
-	bool lime_window_set_visible(value window, bool visible)
+	void lime_window_set_visible(value window, bool visible)
 	{
-		return ((Window *)val_data(window))->SetVisible(visible);
+		((Window *)val_data(window))->SetVisible(visible);
 	}
 
 	bool lime_window_set_vsync_mode(value window, int mode)
@@ -1713,15 +1701,15 @@ namespace lime
 	DEFINE_PRIME1(lime_touch_get_device_name);
 	DEFINE_PRIME1(lime_touch_get_device_type);
 	DEFINE_PRIME5(lime_window_create);
-	DEFINE_PRIME2(lime_window_set_always_on_top);
-	DEFINE_PRIME2(lime_window_set_borderless);
+	DEFINE_PRIME2v(lime_window_set_always_on_top);
+	DEFINE_PRIME2v(lime_window_set_borderless);
 	DEFINE_PRIME1(lime_window_get_context);
 	DEFINE_PRIME2v(lime_window_set_cursor);
 	DEFINE_PRIME1(lime_window_get_display);
 	DEFINE_PRIME1(lime_window_get_display_mode);
 	DEFINE_PRIME2v(lime_window_set_display_mode);
 	DEFINE_PRIME1(lime_window_get_display_scale);
-	DEFINE_PRIME2(lime_window_set_fullscreen);
+	DEFINE_PRIME2v(lime_window_set_fullscreen);
 	DEFINE_PRIME1(lime_window_get_handle);
 	DEFINE_PRIME1(lime_window_get_height);
 	DEFINE_PRIME1(lime_window_get_width);
@@ -1731,19 +1719,19 @@ namespace lime
 	DEFINE_PRIME2v(lime_window_set_icon);
 	DEFINE_PRIME3v(lime_window_set_icon_with_alternatives);
 	DEFINE_PRIME1(lime_window_get_id);
-	DEFINE_PRIME2(lime_window_set_maximized);
-	DEFINE_PRIME2(lime_window_set_minimized);
+	DEFINE_PRIME2v(lime_window_set_maximized);
+	DEFINE_PRIME2v(lime_window_set_minimized);
 	DEFINE_PRIME1(lime_window_get_mouse_lock);
 	DEFINE_PRIME2v(lime_window_set_mouse_lock);
 	DEFINE_PRIME1(lime_window_get_opacity);
 	DEFINE_PRIME2v(lime_window_set_opacity);
-	DEFINE_PRIME2(lime_window_set_resizable);
+	DEFINE_PRIME2v(lime_window_set_resizable);
 	DEFINE_PRIME1(lime_window_get_scale);
 	DEFINE_PRIME1(lime_window_get_text_input_enabled);
 	DEFINE_PRIME2v(lime_window_set_text_input_enabled);
 	DEFINE_PRIME2v(lime_window_set_text_input_rect);
-	DEFINE_PRIME2(lime_window_set_title);
-	DEFINE_PRIME2(lime_window_set_visible);
+	DEFINE_PRIME2v(lime_window_set_title);
+	DEFINE_PRIME2v(lime_window_set_visible);
 	DEFINE_PRIME2(lime_window_set_vsync_mode);
 	DEFINE_PRIME1(lime_window_get_x);
 	DEFINE_PRIME1(lime_window_get_y);
