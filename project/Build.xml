@@ -39,6 +39,64 @@
 
 	<files id="lime">
 
+		<section>
+
+			<depend name="include/app/Application.h" />
+			<depend name="include/bindings/bgfx/BGFXBindings.h" />
+			<depend name="include/bindings/opengl/OpenGLBindings.h" />
+			<depend name="include/events/ApplicationEvent.h" />
+			<depend name="include/events/ClipboardEvent.h" />
+			<depend name="include/events/DropEvent.h" />
+			<depend name="include/events/GamepadEvent.h" />
+			<depend name="include/events/GestureEvent.h" />
+			<depend name="include/events/JoystickEvent.h" />
+			<depend name="include/events/KeyEvent.h" />
+			<depend name="include/events/MouseEvent.h" />
+			<depend name="include/events/OrientationEvent.h" />
+			<depend name="include/events/RenderEvent.h" />
+			<depend name="include/events/SensorEvent.h" />
+			<depend name="include/events/TextEvent.h" />
+			<depend name="include/events/TouchEvent.h" />
+			<depend name="include/events/WindowEvent.h" />
+			<depend name="include/graphics/AnimationDecoder.h" />
+			<depend name="include/graphics/AnimationDecoderFrame.h" />
+			<depend name="include/graphics/format/BMP.h" />
+			<depend name="include/graphics/format/GIF.h" />
+			<depend name="include/graphics/format/JPEG.h" />
+			<depend name="include/graphics/format/PNG.h" />
+			<depend name="include/graphics/format/SVG.h" />
+			<depend name="include/graphics/format/WEBP.h" />
+			<depend name="include/graphics/ImageBuffer.h" />
+			<depend name="include/graphics/PixelFormat.h" />
+			<depend name="include/math/Matrix3.h" />
+			<depend name="include/math/Rectangle.h" />
+			<depend name="include/math/Vector2.h" />
+			<depend name="include/system/CFFI.h" />
+			<depend name="include/system/CFFIPointer.h" />
+			<depend name="include/system/Clipboard.h" />
+			<depend name="include/system/DisplayMode.h" />
+			<depend name="include/system/JNI.h" />
+			<depend name="include/system/Mutex.h" />
+			<depend name="include/system/Sensor.h" />
+			<depend name="include/system/System.h" />
+			<depend name="include/text/Font.h" />
+			<depend name="include/ui/Cursor.h" />
+			<depend name="include/ui/FileDialog.h" />
+			<depend name="include/ui/Gamepad.h" />
+			<depend name="include/ui/Gesture.h" />
+			<depend name="include/ui/Joystick.h" />
+			<depend name="include/ui/KeyCode.h" />
+			<depend name="include/ui/Touch.h" />
+			<depend name="include/ui/Window.h" />
+			<depend name="include/utils/ArrayBufferView.h" />
+			<depend name="include/utils/Bytes.h" />
+			<depend name="include/utils/compress/LZMA.h" />
+			<depend name="include/utils/compress/Zlib.h" />
+			<depend name="include/utils/File.h" />
+			<depend name="include/utils/HaxeResource.h" />
+
+		</section>
+
 		<objprefix value="opengl_" if="LIME_OPENGL" />
 		<objprefix value="bgfx_" if="LIME_BGFX" />
 
