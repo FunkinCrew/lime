@@ -1,4 +1,5 @@
 #include <graphics/AnimationDecoder.h>
+#include <graphics/AnimationDecoderFrame.h>
 #include <graphics/ImageBuffer.h>
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -52,46 +53,45 @@ namespace lime
 		return true;
 	}
 
-	bool AnimationDecoder::GetFrame(ImageBuffer *imageBuffer, int *duration)
+	bool AnimationDecoder::GetFrame(value frame)
 	{
-		if (!handle || !imageBuffer)
+		if (!handle || val_is_null(frame))
 		{
 			return false;
 		}
 
-		SDL_Surface *frame = nullptr;
+		AnimationDecoderFrame decodedFrame(frame);
+
+		SDL_Surface *surface = nullptr;
 
 		Uint64 frameDuration = 0;
 
-		bool success = IMG_GetAnimationDecoderFrame((IMG_AnimationDecoder *)handle, &frame, &frameDuration);
+		bool success = IMG_GetAnimationDecoderFrame((IMG_AnimationDecoder *)handle, &surface, &frameDuration);
 
-		if (!success || !frame)
+		if (!success || !surface)
 		{
 			return false;
 		}
 
-		if (frame->format != SDL_PIXELFORMAT_RGBA32)
+		decodedFrame.duration = (int)frameDuration;
+
+		if (surface->format != SDL_PIXELFORMAT_RGBA32)
 		{
-			SDL_Surface *old_frame = frame;
-			frame = SDL_ConvertSurface(old_frame, SDL_PIXELFORMAT_RGBA32);
-			SDL_DestroySurface(old_frame);
+			SDL_Surface *old_surface = surface;
+			surface = SDL_ConvertSurface(old_surface, SDL_PIXELFORMAT_RGBA32);
+			SDL_DestroySurface(old_surface);
 		}
 
-		if (!frame)
+		if (!surface)
 		{
 			return false;
 		}
 
-		imageBuffer->Resize(frame->w, frame->h, 32);
+		decodedFrame.buffer->Resize(surface->w, surface->h, 32);
 
-		memcpy(imageBuffer->data->buffer->b, frame->pixels, frame->h * frame->pitch);
+		memcpy(decodedFrame.buffer->data->buffer->b, surface->pixels, surface->h * surface->pitch);
 
-		if (duration)
-		{
-			(*duration) = (int)frameDuration;
-		}
-
-		SDL_DestroySurface(frame);
+		SDL_DestroySurface(surface);
 
 		return true;
 	}

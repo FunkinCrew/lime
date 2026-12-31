@@ -4,11 +4,14 @@
 namespace lime
 {
 
-	bool Zlib::Compress(ZlibType type, Bytes *data, Bytes *result)
+	bool Zlib::Compress(ZlibType type, value buffer, value bytes)
 	{
-		if (data == NULL || data->b == NULL || data->length <= 0)
+		Bytes data(buffer);
+		Bytes result(bytes);
+
+		if (data.b == NULL || data.length <= 0)
 		{
-			result->Resize(0);
+			result.Resize(0);
 
 			return false;
 		}
@@ -31,18 +34,18 @@ namespace lime
 
 		if (deflateInit2(&stream, Z_BEST_COMPRESSION, Z_DEFLATED, windowBits, 8, Z_DEFAULT_STRATEGY) != Z_OK)
 		{
-			result->Resize(0);
+			result.Resize(0);
 
 			return false;
 		}
 
-		int maxBufferSize = deflateBound(&stream, data->length);
+		int maxBufferSize = deflateBound(&stream, data.length);
 
-		result->Resize(maxBufferSize);
+		result.Resize(maxBufferSize);
 
-		stream.next_in = (Bytef *)data->b;
-		stream.avail_in = data->length;
-		stream.next_out = (Bytef *)result->b;
+		stream.next_in = (Bytef *)data.b;
+		stream.avail_in = data.length;
+		stream.next_out = (Bytef *)result.b;
 		stream.avail_out = maxBufferSize;
 
 		int ret = deflate(&stream, Z_FINISH);
@@ -51,21 +54,24 @@ namespace lime
 
 		if (ret == Z_STREAM_END)
 		{
-			result->Resize((int)stream.total_out);
+			result.Resize((int)stream.total_out);
 
 			return true;
 		}
 
-		result->Resize(0);
+		result.Resize(0);
 
 		return false;
 	}
 
-	bool Zlib::Decompress(ZlibType type, Bytes *data, Bytes *result)
+	bool Zlib::Decompress(ZlibType type, value buffer, value bytes)
 	{
-		if (data == NULL || data->b == NULL || data->length <= 0)
+		Bytes data(buffer);
+		Bytes result(bytes);
+
+		if (data.b == NULL || data.length <= 0)
 		{
-			result->Resize(0);
+			result.Resize(0);
 
 			return false;
 		}
@@ -88,17 +94,17 @@ namespace lime
 
 		if (inflateInit2(&stream, windowBits) != Z_OK)
 		{
-			result->Resize(0);
+			result.Resize(0);
 
 			return false;
 		}
 
-		stream.next_in = (Bytef *)data->b;
-		stream.avail_in = data->length;
+		stream.next_in = (Bytef *)data.b;
+		stream.avail_in = data.length;
 
-		int capacity = data->length > 16384 ? data->length * 4 : 65536;
+		int capacity = data.length > 16384 ? data.length * 4 : 65536;
 
-		result->Resize(capacity);
+		result.Resize(capacity);
 
 		int status = Z_OK;
 
@@ -107,10 +113,10 @@ namespace lime
 			if (stream.total_out >= (uLong)capacity)
 			{
 				capacity *= 2;
-				result->Resize(capacity);
+				result.Resize(capacity);
 			}
 
-			stream.next_out = (Bytef *)(result->b + stream.total_out);
+			stream.next_out = (Bytef *)(result.b + stream.total_out);
 			stream.avail_out = capacity - stream.total_out;
 
 			status = inflate(&stream, Z_NO_FLUSH);
@@ -120,12 +126,12 @@ namespace lime
 
 		if (status == Z_STREAM_END)
 		{
-			result->Resize((int)stream.total_out);
+			result.Resize((int)stream.total_out);
 
 			return true;
 		}
 
-		result->Resize(0);
+		result.Resize(0);
 
 		return false;
 	}

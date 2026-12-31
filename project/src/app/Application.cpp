@@ -110,7 +110,7 @@ namespace lime
 		background = false;
 	}
 
-	int Application::Alert(int type, const char *message, const char *title, const char **buttons, int count)
+	int Application::Alert(int type, value message, value title, value buttons)
 	{
 		SDL_MessageBoxFlags flags = SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT;
 
@@ -129,40 +129,44 @@ namespace lime
 				break;
 		}
 
-		SDL_MessageBoxData data;
-		SDL_zero(data);
-		data.flags = flags;
-		data.title = title;
-		data.message = message;
-
 		std::vector<SDL_MessageBoxButtonData> sdlButtons;
 
-		sdlButtons.reserve(count);
+		if (buttons)
+		{
+			int buttonCount = val_array_size(buttons);
 
-		if (count == 1)
-		{
-			SDL_MessageBoxButtonData button;
-			button.flags = SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT;
-			button.buttonID = 0;
-			button.text = buttons[0];
-			sdlButtons.push_back(button);
-		}
-		else
-		{
-			for (int i = 0; i < count; ++i)
+			sdlButtons.reserve(buttonCount);
+
+			for (int i = 0; i < buttonCount; ++i)
 			{
 				SDL_MessageBoxButtonData button;
+
 				SDL_zero(button);
+
 				button.buttonID = i;
-				button.text = buttons[i];
+
+				button.text = val_string(val_array_i(buttons, i));
+
+				if (buttonCount == 1)
+				{
+					button.flags = SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT;
+				}
+
 				sdlButtons.push_back(button);
 			}
 		}
 
+		SDL_MessageBoxData data;
+
+		SDL_zero(data);
+
+		data.flags = flags;
+		data.title = val_string(title);
+		data.message = val_string(message);
 		data.numbuttons = sdlButtons.size();
 		data.buttons = sdlButtons.data();
 
-		int buttonID;
+		int buttonID = -1;
 
 		if (!SDL_ShowMessageBox(&data, &buttonID))
 		{

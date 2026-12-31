@@ -3,7 +3,6 @@
 #include <SDL3/SDL.h>
 #include <string>
 #include <system/CFFI.h>
-#include <system/JNI.h>
 #include <system/Mutex.h>
 
 #ifdef __GNUC__
@@ -58,15 +57,6 @@ namespace lime
 
 		int ref_count;
 	};
-
-	void *JNI::GetEnv()
-	{
-#ifdef ANDROID
-		return SDL_GetAndroidJNIEnv();
-#else
-		return 0;
-#endif
-	}
 
 	std::map<std::string, jclass> jClassCache;
 	jclass GameActivity;
@@ -149,7 +139,7 @@ namespace lime
 
 		jClassCacheMutex.Unlock();
 
-		JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+		JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 
 		jclass tmp = env->FindClass(className);
 
@@ -523,7 +513,7 @@ namespace lime
 		{
 			if (mObject)
 			{
-				mObject = ((JNIEnv *)JNI::GetEnv())->NewGlobalRef(mObject);
+				mObject = ((JNIEnv *)SDL_GetAndroidJNIEnv())->NewGlobalRef(mObject);
 			}
 		}
 
@@ -531,7 +521,7 @@ namespace lime
 		{
 			if (mObject)
 			{
-				((JNIEnv *)JNI::GetEnv())->DeleteGlobalRef(mObject);
+				((JNIEnv *)SDL_GetAndroidJNIEnv())->DeleteGlobalRef(mObject);
 			}
 		}
 
@@ -1025,7 +1015,7 @@ namespace lime
 	{
 		JNIField(value inClass, value inField, value inSignature, bool inStatic)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			JNIInit(env);
 
 			mClass = 0;
@@ -1071,7 +1061,7 @@ namespace lime
 
 		value GetStatic()
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 
 			if (mFieldType.isObject())
 			{
@@ -1117,7 +1107,7 @@ namespace lime
 
 		void SetStatic(value inValue)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			jvalue setValue;
 
 			if (!HaxeToJNI(env, inValue, mFieldType, setValue))
@@ -1168,7 +1158,7 @@ namespace lime
 
 		value GetMember(jobject inObject)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 
 			if (mFieldType.isObject())
 			{
@@ -1214,7 +1204,7 @@ namespace lime
 
 		void SetMember(jobject inObject, value inValue)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			jvalue setValue;
 
 			if (!HaxeToJNI(env, inValue, mFieldType, setValue))
@@ -1351,7 +1341,7 @@ namespace lime
 
 		JNIMethod(value inClass, value inMethod, value inSignature, bool inStatic, bool inQuiet)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			JNIInit(env);
 
 			mClass = 0;
@@ -1456,7 +1446,7 @@ namespace lime
 
 		value CallStatic(value inArgs)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			env->PushLocalFrame(128);
 			jvalue jargs[MAX];
 
@@ -1522,7 +1512,7 @@ namespace lime
 
 		value CallMember(jobject inObject, value inArgs)
 		{
-			JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+			JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 			jvalue jargs[MAX];
 
 			if (!HaxeToJNIArgs(env, inArgs, jargs))
@@ -1630,7 +1620,7 @@ namespace lime
 
 	double lime_jni_get_env()
 	{
-		JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+		JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 		return (uintptr_t)env;
 	}
 
@@ -1648,7 +1638,7 @@ namespace lime
 
 	void lime_jni_post_ui_callback(value inCallback)
 	{
-		JNIEnv *env = (JNIEnv *)JNI::GetEnv();
+		JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
 		JNIInit(env);
 
 		AutoGCRoot *root = new AutoGCRoot(inCallback);
@@ -1753,5 +1743,10 @@ extern "C"
 		gc_set_top_of_stack(0, true);
 
 		return val;
+	}
+
+	int lime_jni_register_prims()
+	{
+		return 0;
 	}
 }

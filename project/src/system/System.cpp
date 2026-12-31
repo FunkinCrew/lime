@@ -1,7 +1,6 @@
 #include <graphics/PixelFormat.h>
 #include <math/Rectangle.h>
 #include <system/DisplayMode.h>
-#include <system/JNI.h>
 #include <system/System.h>
 
 #if defined(IPHONE)

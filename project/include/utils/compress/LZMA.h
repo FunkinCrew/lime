@@ -1,5 +1,6 @@
 #pragma once
 
+#include <system/CFFI.h>
 #include <utils/Bytes.h>
 
 namespace lime
@@ -8,8 +9,8 @@ namespace lime
 	class LZMA
 	{
 	  public:
-		static bool Compress(Bytes *data, Bytes *result);
-		static bool Decompress(Bytes *data, Bytes *result);
+		static bool Compress(value buffer, value bytes);
+		static bool Decompress(value buffer, value bytes);
 	};
 
 } // namespace lime

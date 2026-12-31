@@ -28,11 +28,6 @@ namespace lime
 		return true;
 	}
 
-	void Gamepad::AddMapping(const char *content)
-	{
-		SDL_AddGamepadMapping(content);
-	}
-
 	value Gamepad::GetDeviceGUID(int id)
 	{
 		char guid[64];

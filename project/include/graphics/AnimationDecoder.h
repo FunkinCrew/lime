@@ -1,6 +1,5 @@
 #pragma once
 
-#include <graphics/ImageBuffer.h>
 #include <utils/File.h>
 
 namespace lime
@@ -13,7 +12,7 @@ namespace lime
 		~AnimationDecoder();
 
 		bool Open(File *file, const char *type);
-		bool GetFrame(ImageBuffer *imageBuffer, int *duration);
+		bool GetFrame(value frame);
 		int GetStatus();
 		bool Reset();
 

@@ -65,8 +65,8 @@ namespace lime
 		int GetStrikethroughPosition();
 		int GetStrikethroughThickness();
 		int GetUnitsPerEM();
-		int RenderGlyph(int index, Bytes *bytes, int offset, int flags);
-		int RenderGlyphs(int *indices, int numIndices, Bytes *bytes, int flags);
+		int RenderGlyph(int index, value buffer, int offset, int flags);
+		int RenderGlyphs(value indices, value buffer, int flags);
 		void SetSize(size_t size);
 
 		FT_Face face;

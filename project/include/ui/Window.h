@@ -91,7 +91,7 @@ namespace lime
 		int GetX();
 		int GetY();
 		void Move(int x, int y);
-		int Alert(int type, const char *message, const char *title, const char **buttons, int count);
+		int Alert(int type, value message, value title, value buttons);
 		void Close();
 		void ContextFlip();
 		void ContextMakeCurrent();

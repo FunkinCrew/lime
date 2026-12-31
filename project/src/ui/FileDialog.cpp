@@ -1,6 +1,6 @@
-#include <functional>
 #include <stdio.h>
 #include <string>
+#include <system/CFFI.h>
 #include <ui/FileDialog.h>
 #include <ui/Window.h>
 #include <vector>
@@ -10,8 +10,9 @@ namespace lime
 
 	struct FileDialogData
 	{
-		std::function<void(const char *const *, int, int)> callback;
+		AutoGCRoot *callback;
 		std::vector<SDL_DialogFileFilter> filters;
+		bool save = false;
 	};
 
 	struct MainThreadCallbackData
@@ -34,7 +35,25 @@ namespace lime
 			{
 				if (data->callback)
 				{
-					data->callback(mainData->filelist, mainData->filecount, mainData->filter);
+					value files;
+
+					if (data->save)
+					{
+						files = mainData->filecount > 0 ? alloc_string(mainData->filelist[0]) : alloc_null();
+					}
+					else
+					{
+						files = alloc_array(mainData->filecount);
+
+						for (int i = 0; i < mainData->filecount; ++i)
+						{
+							val_array_set_i(files, i, alloc_string(mainData->filelist[i]));
+						}
+					}
+
+					val_call2(data->callback->get(), files, alloc_int(mainData->filter));
+
+					delete data->callback;
 				}
 
 				for (auto &f : data->filters)
@@ -102,84 +121,76 @@ namespace lime
 		}
 	}
 
-	static std::vector<SDL_DialogFileFilter> buildFilters(const char **names, const char **patterns, int count)
+	static std::vector<SDL_DialogFileFilter> buildFilters(value names, value patterns, int count)
 	{
 		std::vector<SDL_DialogFileFilter> filters;
 
-		filters.reserve(count);
-
-		for (int i = 0; i < count; ++i)
+		if (!val_is_null(names) && !val_is_null(patterns))
 		{
-			SDL_DialogFileFilter f;
-			f.name = SDL_strdup(names[i]);
-			f.pattern = SDL_strdup(patterns[i]);
-			filters.push_back(f);
+			filters.reserve(count);
+
+			for (int i = 0; i < count; ++i)
+			{
+				SDL_DialogFileFilter f;
+				f.name = SDL_strdup(val_string(val_array_i(names, i)));
+				f.pattern = SDL_strdup(val_string(val_array_i(patterns, i)));
+				filters.push_back(f);
+			}
 		}
 
 		return filters;
 	}
 
-	void FileDialog::OpenDirectory(Window *window, const char *title, std::function<void(const char *const *, int, int)> callback, const char *defaultPath, bool allowMultiple)
+	void FileDialog::OpenDirectory(Window *window, value title, value callback, value defaultPath, bool allowMultiple)
 	{
 		SDL_PropertiesID props = SDL_CreateProperties();
 
-		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? static_cast<Window *>(window)->sdlWindow : nullptr);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, defaultPath);
+		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
 		SDL_SetBooleanProperty(props, SDL_PROP_FILE_DIALOG_MANY_BOOLEAN, allowMultiple);
-
-		if (title)
-		{
-			SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, title);
-		}
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
 
 		auto *dialogData = new FileDialogData;
-		dialogData->callback = std::move(callback);
+		dialogData->callback = val_is_null(callback) ? nullptr : new AutoGCRoot(callback);
 		SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_OPENFOLDER, dialogFileCallbackThunk, dialogData, props);
 
 		SDL_DestroyProperties(props);
 	}
 
-	void FileDialog::OpenFile(Window *window, const char *title, std::function<void(const char *const *, int, int)> callback, const char **names, const char **patterns, int filterCount, const char *defaultPath, bool allowMultiple)
+	void FileDialog::OpenFile(Window *window, value title, value callback, value names, value patterns, int filterCount, value defaultPath, bool allowMultiple)
 	{
 		auto *dialogData = new FileDialogData;
-		dialogData->callback = std::move(callback);
+		dialogData->callback = val_is_null(callback) ? nullptr : new AutoGCRoot(callback);
 		dialogData->filters = buildFilters(names, patterns, filterCount);
 
 		SDL_PropertiesID props = SDL_CreateProperties();
 
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, (void *)dialogData->filters.data());
 		SDL_SetNumberProperty(props, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, static_cast<int>(dialogData->filters.size()));
-		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? static_cast<Window *>(window)->sdlWindow : nullptr);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, defaultPath);
+		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
 		SDL_SetBooleanProperty(props, SDL_PROP_FILE_DIALOG_MANY_BOOLEAN, allowMultiple);
-
-		if (title)
-		{
-			SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, title);
-		}
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
 
 		SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_OPENFILE, dialogFileCallbackThunk, dialogData, props);
 
 		SDL_DestroyProperties(props);
 	}
 
-	void FileDialog::SaveFile(Window *window, const char *title, std::function<void(const char *const *, int, int)> callback, const char **names, const char **patterns, int filterCount, const char *defaultPath)
+	void FileDialog::SaveFile(Window *window, value title, value callback, value names, value patterns, int filterCount, value defaultPath)
 	{
 		auto *dialogData = new FileDialogData;
-		dialogData->callback = std::move(callback);
+		dialogData->callback = val_is_null(callback) ? nullptr : new AutoGCRoot(callback);
 		dialogData->filters = buildFilters(names, patterns, filterCount);
+		dialogData->save = true;
 
 		SDL_PropertiesID props = SDL_CreateProperties();
 
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, (void *)dialogData->filters.data());
 		SDL_SetNumberProperty(props, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, static_cast<int>(dialogData->filters.size()));
-		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? static_cast<Window *>(window)->sdlWindow : nullptr);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, defaultPath);
-
-		if (title)
-		{
-			SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, title);
-		}
+		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
 
 		SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_SAVEFILE, dialogFileCallbackThunk, dialogData, props);
 

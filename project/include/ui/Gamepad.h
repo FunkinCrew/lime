@@ -10,7 +10,6 @@ namespace lime
 	  public:
 		static bool Connect(int id);
 		static bool Disconnect(int id);
-		static void AddMapping(const char *content);
 		static value GetDeviceGUID(int id);
 		static value GetDeviceName(int id);
 		static int GetDeviceType(int id);

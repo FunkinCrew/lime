@@ -75,7 +75,6 @@
 			<depend name="include/system/CFFIPointer.h" />
 			<depend name="include/system/Clipboard.h" />
 			<depend name="include/system/DisplayMode.h" />
-			<depend name="include/system/JNI.h" />
 			<depend name="include/system/Mutex.h" />
 			<depend name="include/system/Sensor.h" />
 			<depend name="include/system/System.h" />
@@ -187,6 +186,12 @@
 			<compilerflag value="-DLIME_LZMA" />
 
 			<file name="src/utils/compress/LZMA.cpp" />
+
+		</section>
+
+		<section if="android">
+
+			<file name="src/bindings/jni/JNIBindings.cpp" />
 
 		</section>
 
@@ -306,7 +311,6 @@
 		<file name="src/system/CFFIPointer.cpp" />
 		<file name="src/system/Clipboard.cpp" />
 		<file name="src/system/DisplayMode.cpp" />
-		<file name="src/system/JNI.cpp" if="android" />
 		<file name="src/system/Mutex.cpp" />
 		<file name="src/system/Sensor.cpp" />
 		<file name="src/system/System.cpp" />

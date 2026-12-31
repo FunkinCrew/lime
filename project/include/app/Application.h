@@ -14,12 +14,12 @@ namespace lime
 	  public:
 		Application();
 
-		int Alert(int type, const char *message, const char *title, const char **buttons, int count);
-		int Exec();
 		void Init();
-		int Quit();
-		void SetFrameRate(double frameRate);
+		int Exec();
 		bool Update();
+		int Quit();
+		int Alert(int type, value message, value title, value buttons);
+		void SetFrameRate(double frameRate);
 		void RegisterWindow(Window *window);
 
 	  private:

@@ -310,102 +310,113 @@ namespace lime
 		return face->units_per_EM;
 	}
 
-	int Font::RenderGlyph(int index, Bytes *bytes, int offset, int flags)
+	int Font::RenderGlyph(int index, value buffer, int offset, int flags)
 	{
-		int loadFlags = FT_LOAD_FORCE_AUTOHINT | FT_LOAD_DEFAULT;
-
-		if (flags)
+		if (!val_is_null(buffer))
 		{
-			loadFlags |= flags;
-		}
+			Bytes bytes(buffer);
 
-		if (FT_Load_Glyph(face, index, loadFlags) == 0)
-		{
-			if (FT_Render_Glyph(face->glyph, FT_RENDER_MODE_LCD) == 0)
+			int loadFlags = FT_LOAD_FORCE_AUTOHINT | FT_LOAD_DEFAULT;
+
+			if (flags)
 			{
-				FT_Bitmap bitmap = face->glyph->bitmap;
+				loadFlags |= flags;
+			}
 
-				int height = bitmap.rows;
-				int width = bitmap.width / 3; // Due to each pixel now has 3 components (R, G, B)
-				int pitch = bitmap.pitch;
-
-				if (width == 0 || height == 0)
+			if (FT_Load_Glyph(face, index, loadFlags) == 0)
+			{
+				if (FT_Render_Glyph(face->glyph, FT_RENDER_MODE_LCD) == 0)
 				{
-					return 0;
-				}
+					FT_Bitmap bitmap = face->glyph->bitmap;
 
-				// We calculate the size needed for the glyph image, including metadata and 24-bit RGB color data
-				uint32_t size = sizeof(GlyphImage) + (width * height * 4);
+					int height = bitmap.rows;
+					int width = bitmap.width / 3; // Due to each pixel now has 3 components (R, G, B)
+					int pitch = bitmap.pitch;
 
-				if (bytes->length < size + offset)
-				{
-					bytes->Resize(size + offset);
-				}
-
-				GlyphImage *data = (GlyphImage *)(bytes->b + offset);
-
-				// We should initialize the GlyphImage struct here with zero to avoid uninitialized values
-				memset(data, 0, sizeof(GlyphImage));
-
-				data->index = index;
-				data->width = width;
-				data->height = height;
-				data->x = face->glyph->bitmap_left;
-				data->y = face->glyph->bitmap_top;
-
-				unsigned char *position = &data->data;
-
-				// Copy the bitmap data row by row, copying each RGB triplet and adding padding for 32-bit alignment
-				for (int i = 0; i < height; i++)
-				{
-					for (int j = 0; j < width; j++)
+					if (width == 0 || height == 0)
 					{
-						unsigned char r = bitmap.buffer[i * pitch + j * 3 + 0];
-						unsigned char g = bitmap.buffer[i * pitch + j * 3 + 1];
-						unsigned char b = bitmap.buffer[i * pitch + j * 3 + 2];
-						unsigned char a = (r + g + b) / 3;
-
-						// Red
-						position[(i * width + j) * 4 + 0] = r;
-						// Green
-						position[(i * width + j) * 4 + 1] = g;
-						// Blue
-						position[(i * width + j) * 4 + 2] = b;
-						// Alpha
-						position[(i * width + j) * 4 + 3] = a;
+						return 0;
 					}
-				}
 
-				return size;
+					// We calculate the size needed for the glyph image, including metadata and 24-bit RGB color data
+					uint32_t size = sizeof(GlyphImage) + (width * height * 4);
+
+					if (bytes.length < size + offset)
+					{
+						bytes.Resize(size + offset);
+					}
+
+					GlyphImage *data = (GlyphImage *)(bytes.b + offset);
+
+					// We should initialize the GlyphImage struct here with zero to avoid uninitialized values
+					memset(data, 0, sizeof(GlyphImage));
+
+					data->index = index;
+					data->width = width;
+					data->height = height;
+					data->x = face->glyph->bitmap_left;
+					data->y = face->glyph->bitmap_top;
+
+					unsigned char *position = &data->data;
+
+					// Copy the bitmap data row by row, copying each RGB triplet and adding padding for 32-bit alignment
+					for (int i = 0; i < height; i++)
+					{
+						for (int j = 0; j < width; j++)
+						{
+							unsigned char r = bitmap.buffer[i * pitch + j * 3 + 0];
+							unsigned char g = bitmap.buffer[i * pitch + j * 3 + 1];
+							unsigned char b = bitmap.buffer[i * pitch + j * 3 + 2];
+							unsigned char a = (r + g + b) / 3;
+
+							// Red
+							position[(i * width + j) * 4 + 0] = r;
+							// Green
+							position[(i * width + j) * 4 + 1] = g;
+							// Blue
+							position[(i * width + j) * 4 + 2] = b;
+							// Alpha
+							position[(i * width + j) * 4 + 3] = a;
+						}
+					}
+
+					return size;
+				}
 			}
 		}
 
 		return 0;
 	}
 
-	int Font::RenderGlyphs(int *indices, int numIndices, Bytes *bytes, int flags)
+	int Font::RenderGlyphs(value indices, value buffer, int flags)
 	{
-		int offset = 0;
-		int totalOffset = 4;
-		uint32_t count = 0;
-
-		for (int i = 0; i < numIndices; i++)
+		if (!val_is_null(indices) && !val_is_null(buffer))
 		{
-			offset = RenderGlyph(indices[i], bytes, totalOffset, flags);
+			int offset = 0;
+			int totalOffset = 4;
+			uint32_t count = 0;
 
-			if (offset > 0)
+			for (int i = 0; i < val_array_size(indices); i++)
 			{
-				totalOffset += offset;
-				count++;
+				offset = RenderGlyph(val_int(val_array_i(indices, i)), buffer, totalOffset, flags);
+
+				if (offset > 0)
+				{
+					totalOffset += offset;
+					count++;
+				}
 			}
+
+			if (count > 0)
+			{
+				Bytes bytes(buffer);
+				*(uint32_t *)(bytes.b) = count;
+			}
+
+			return totalOffset;
 		}
 
-		if (count > 0)
-		{
-			*(uint32_t *)(bytes->b) = count;
-		}
-
-		return totalOffset;
+		return 0;
 	}
 
 	void Font::SetSize(size_t size)
