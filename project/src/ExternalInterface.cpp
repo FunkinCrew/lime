@@ -1600,7 +1600,8 @@ namespace lime
 	bool lime_window_set_borderless(value window, bool borderless)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		return targetWindow->SetBorderless(borderless);
+		targetWindow->SetBorderless(borderless);
+		return borderless;
 	}
 
 	void lime_window_set_cursor(value window, int cursor)
@@ -1618,48 +1619,34 @@ namespace lime
 	bool lime_window_set_fullscreen(value window, bool fullscreen)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		return targetWindow->SetFullscreen(fullscreen);
+		targetWindow->SetFullscreen(fullscreen);
+		return fullscreen;
 	}
 
 	void lime_window_set_icon(value window, value buffer)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		ImageBuffer imageBuffer(buffer);
-		targetWindow->SetIcon(&imageBuffer);
+		targetWindow->SetIcon(buffer);
 	}
 
 	void lime_window_set_icon_with_alternatives(value window, value buffer, value altBuffers)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-
-		ImageBuffer imageBuffer = ImageBuffer(buffer);
-		std::vector<ImageBuffer *> altImageBuffers;
-
-		if (altBuffers)
-		{
-			int count = val_array_size(altBuffers);
-			altImageBuffers.reserve(count);
-
-			for (int i = 0; i < count; i++)
-			{
-				ImageBuffer altImageBuffer = ImageBuffer(val_array_i(altBuffers, i));
-				altImageBuffers.push_back(&altImageBuffer);
-			}
-		}
-
-		targetWindow->SetIconWithAlternatives(&imageBuffer, altImageBuffers.data(), altImageBuffers.size());
+		targetWindow->SetIconWithAlternatives(buffer, altBuffers);
 	}
 
 	bool lime_window_set_maximized(value window, bool maximized)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		return targetWindow->SetMaximized(maximized);
+		targetWindow->SetMaximized(maximized);
+		return maximized;
 	}
 
 	bool lime_window_set_minimized(value window, bool minimized)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		return targetWindow->SetMinimized(minimized);
+		targetWindow->SetMinimized(minimized);
+		return minimized;
 	}
 
 	void lime_window_set_mouse_lock(value window, bool mouseLock)
@@ -1689,31 +1676,14 @@ namespace lime
 	void lime_window_set_text_input_rect(value window, value rect)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		Rectangle _rect = Rectangle(rect);
-		targetWindow->SetTextInputRect(&_rect);
+		targetWindow->SetTextInputRect(rect);
 	}
 
 	value lime_window_set_title(value window, value title)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		const char *titleUtf8 = val_string(title);
-		const char *result = targetWindow->SetTitle(titleUtf8);
-
-		if (result)
-		{
-			value _result = alloc_string(result);
-
-			if (result != titleUtf8)
-			{
-				free((char *)result);
-			}
-
-			return _result;
-		}
-		else
-		{
-			return alloc_null();
-		}
+		targetWindow->SetTitle(val_string(title));
+		return title;
 	}
 
 	bool lime_window_set_visible(value window, bool visible)
@@ -1725,7 +1695,8 @@ namespace lime
 	bool lime_window_set_always_on_top(value window, bool alwaysOnTop)
 	{
 		Window *targetWindow = (Window *)val_data(window);
-		return targetWindow->SetAlwaysOnTop(alwaysOnTop);
+		targetWindow->SetAlwaysOnTop(alwaysOnTop);
+		return alwaysOnTop;
 	}
 
 	void lime_window_warp_mouse(value window, int x, int y)
