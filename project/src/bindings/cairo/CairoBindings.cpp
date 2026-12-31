@@ -219,8 +219,7 @@ namespace lime
 	{
 		double x, y;
 		cairo_get_current_point((cairo_t *)val_data(handle), &x, &y);
-		Vector2 vec2 = Vector2(x, y);
-		return vec2.Value();
+		return Vector2::Value(alloc_empty_object(), x, y);
 	}
 
 	value lime_cairo_get_dash(value handle)
@@ -319,8 +318,7 @@ namespace lime
 	{
 		cairo_matrix_t cm;
 		cairo_get_matrix((cairo_t *)val_data(handle), &cm);
-		Matrix3 mat3 = Matrix3(cm.xx, cm.yx, cm.xy, cm.yy, cm.x0, cm.y0);
-		return mat3.Value();
+		return Matrix3::Value(alloc_empty_object(), cm.xx, cm.yx, cm.xy, cm.yy, cm.x0, cm.y0);
 	}
 
 	double lime_cairo_get_miter_limit(value handle)
@@ -571,8 +569,7 @@ namespace lime
 	{
 		cairo_matrix_t cm;
 		cairo_pattern_get_matrix((cairo_pattern_t *)val_data(handle), &cm);
-		Matrix3 mat3 = Matrix3(cm.xx, cm.yx, cm.xy, cm.yy, cm.x0, cm.y0);
-		return mat3.Value();
+		return Matrix3::Value(alloc_empty_object(), cm.xx, cm.yx, cm.xy, cm.yy, cm.x0, cm.y0);
 	}
 
 	void lime_cairo_pattern_set_extend(value handle, int extend)

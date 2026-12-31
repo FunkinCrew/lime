@@ -391,16 +391,16 @@ namespace lime
 		return SDL_GetDisplayForWindow(sdlWindow);
 	}
 
-	void Window::GetDisplayMode(DisplayMode *displayMode)
+	value Window::GetDisplayMode()
 	{
 		const SDL_DisplayMode *mode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(sdlWindow));
 
 		if (mode)
 		{
-			displayMode->width = mode->w;
-			displayMode->height = mode->h;
-			displayMode->refreshRate = mode->refresh_rate;
+			return DisplayMode::Value(alloc_empty_object(), mode->w, mode->h, mode->refresh_rate);
 		}
+
+		return alloc_null();
 	}
 
 	int Window::GetHeight()
@@ -545,11 +545,13 @@ namespace lime
 		}
 	}
 
-	void Window::SetDisplayMode(DisplayMode *displayMode)
+	void Window::SetDisplayMode(value displayMode)
 	{
-		SDL_DisplayMode mode;
+		DisplayMode mode(displayMode);
 
-		if (SDL_GetClosestFullscreenDisplayMode(SDL_GetDisplayForWindow(sdlWindow), displayMode->width, displayMode->height, displayMode->refreshRate, true, &mode))
+		SDL_DisplayMode sdlDisplayMode;
+
+		if (SDL_GetClosestFullscreenDisplayMode(SDL_GetDisplayForWindow(sdlWindow), mode.width, mode.height, mode.refreshRate, true, &sdlDisplayMode))
 		{
 			SDL_SetWindowFullscreenMode(sdlWindow, &sdlDisplayMode);
 		}

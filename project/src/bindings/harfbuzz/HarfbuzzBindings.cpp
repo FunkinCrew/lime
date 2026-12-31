@@ -500,8 +500,7 @@ namespace lime
 		hb_position_t x;
 		hb_position_t y;
 		hb_font_get_glyph_advance_for_direction((hb_font_t *)val_data(font), (hb_codepoint_t)glyph, (hb_direction_t)direction, &x, &y);
-		Vector2 result = Vector2(x, y);
-		return result.Value();
+		return Vector2::Value(alloc_empty_object(), x, y);
 	}
 
 	value lime_hb_font_get_glyph_kerning_for_direction(value font, int firstGlyph, int secondGlyph, int direction)
@@ -509,8 +508,7 @@ namespace lime
 		hb_position_t x;
 		hb_position_t y;
 		hb_font_get_glyph_kerning_for_direction((hb_font_t *)val_data(font), (hb_codepoint_t)firstGlyph, (hb_codepoint_t)secondGlyph, (hb_direction_t)direction, &x, &y);
-		Vector2 result = Vector2(x, y);
-		return result.Value();
+		return Vector2::Value(alloc_empty_object(), x, y);
 	}
 
 	value lime_hb_font_get_glyph_origin_for_direction(value font, int glyph, int direction)
@@ -518,8 +516,7 @@ namespace lime
 		hb_position_t x;
 		hb_position_t y;
 		hb_font_get_glyph_origin_for_direction((hb_font_t *)val_data(font), (hb_codepoint_t)glyph, (hb_direction_t)direction, &x, &y);
-		Vector2 result = Vector2(x, y);
-		return result.Value();
+		return Vector2::Value(alloc_empty_object(), x, y);
 	}
 
 	value lime_hb_font_get_parent(value font)
@@ -533,8 +530,7 @@ namespace lime
 		int xppem = 0;
 		int yppem = 0;
 		hb_font_get_scale((hb_font_t *)val_data(font), &xppem, &yppem);
-		Vector2 result = Vector2(xppem, yppem);
-		return result.Value();
+		return Vector2::Value(alloc_empty_object(), xppem, yppem);
 	}
 
 	value lime_hb_font_get_scale(value font)
@@ -542,8 +538,7 @@ namespace lime
 		int xScale = 0;
 		int yScale = 0;
 		hb_font_get_scale((hb_font_t *)val_data(font), &xScale, &yScale);
-		Vector2 result = Vector2(xScale, yScale);
-		return result.Value();
+		return Vector2::Value(alloc_empty_object(), xScale, yScale);
 	}
 
 	int lime_hb_font_glyph_from_string(value font, value s)
@@ -756,8 +751,7 @@ namespace lime
 
 		if (hb_set_next_range((hb_set_t *)val_data(set), &first, &last))
 		{
-			Vector2 result = Vector2(first, last);
-			return result.Value();
+			return Vector2::Value(alloc_empty_object(), first, last);
 		}
 		else
 		{

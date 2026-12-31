@@ -485,13 +485,13 @@ namespace lime
 
 		SDL_GetDisplayBounds(id, &bounds);
 
-		alloc_field(display, val_id("bounds"), Rectangle(bounds.x, bounds.y, bounds.w, bounds.h).Value());
+		alloc_field(display, val_id("bounds"), Rectangle::Value(alloc_empty_object(), bounds.x, bounds.y, bounds.w, bounds.h));
 
 		SDL_Rect usable = {0, 0, 0, 0};
 
 		SDL_GetDisplayUsableBounds(id, &usable);
 
-		alloc_field(display, val_id("safeArea"), Rectangle(usable.x, usable.y, usable.w, usable.h).Value());
+		alloc_field(display, val_id("safeArea"), Rectangle::Value(alloc_empty_object(), usable.x, usable.y, usable.w, usable.h));
 
 		const SDL_DisplayMode *displayMode = SDL_GetCurrentDisplayMode(id);
 
@@ -514,15 +514,9 @@ namespace lime
 
 		alloc_field(display, val_id("orientation"), alloc_int((int)SDL_GetCurrentDisplayOrientation(id)));
 
-		DisplayMode mode;
-
 		if (displayMode)
 		{
-			mode.width = displayMode->w;
-			mode.height = displayMode->h;
-			mode.refreshRate = displayMode->refresh_rate;
-
-			alloc_field(display, val_id("currentMode"), mode.Value());
+			alloc_field(display, val_id("currentMode"), DisplayMode::Value(alloc_empty_object(), displayMode->w, displayMode->h, displayMode->refresh_rate));
 		}
 		else
 		{
@@ -537,13 +531,7 @@ namespace lime
 
 		for (int i = 0; i < numDisplayModes; i++)
 		{
-			const SDL_DisplayMode *sdlDisplayMode = displayModes[i];
-
-			mode.width = sdlDisplayMode->w;
-			mode.height = sdlDisplayMode->h;
-			mode.refreshRate = sdlDisplayMode->refresh_rate;
-
-			val_array_set_i(supportedModes, i, mode.Value());
+			val_array_set_i(supportedModes, i, DisplayMode::Value(alloc_empty_object(), displayModes[i]->w, displayModes[i]->h, displayModes[i]->refresh_rate));
 		}
 
 		alloc_field(display, val_id("supportedModes"), supportedModes);
