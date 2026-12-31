@@ -1571,14 +1571,6 @@ namespace lime
 		targetWindow->Move(x, y);
 	}
 
-	void lime_window_read_pixels(value window, value rect, value imageBuffer)
-	{
-		Window *targetWindow = (Window *)val_data(window);
-		ImageBuffer buffer(imageBuffer);
-		Rectangle rectangle(rect);
-		targetWindow->ReadPixels(&buffer, &rectangle);
-	}
-
 	void lime_window_resize(value window, int width, int height)
 	{
 		Window *targetWindow = (Window *)val_data(window);
@@ -1984,7 +1976,6 @@ namespace lime
 	DEFINE_PRIME1(lime_window_get_x);
 	DEFINE_PRIME1(lime_window_get_y);
 	DEFINE_PRIME3v(lime_window_move);
-	DEFINE_PRIME3v(lime_window_read_pixels);
 	DEFINE_PRIME3v(lime_window_resize);
 	DEFINE_PRIME3v(lime_window_set_minimum_size);
 	DEFINE_PRIME3v(lime_window_set_maximum_size);

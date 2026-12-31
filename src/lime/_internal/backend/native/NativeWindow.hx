@@ -424,16 +424,6 @@ class NativeWindow
 				imageBuffer = new ImageBuffer(data, width, height, 32, RGBA32);
 
 			default:
-				#if (!macro && lime_cffi)
-				imageBuffer = new ImageBuffer(new UInt8Array(Bytes.alloc(0)));
-
-				NativeCFFI.lime_window_read_pixels(handle, rect, imageBuffer);
-
-				if (imageBuffer != null)
-				{
-					imageBuffer.format = RGBA32;
-				}
-				#end
 		}
 
 		if (imageBuffer != null)

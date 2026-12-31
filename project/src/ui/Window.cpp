@@ -713,14 +713,6 @@ namespace lime
 		SDL_RaiseWindow(sdlWindow);
 	}
 
-	void Window::ReadPixels(ImageBuffer *buffer, Rectangle *rect)
-	{
-		if (context)
-		{
-			// TODO
-		}
-	}
-
 	void Window::WarpMouse(int x, int y)
 	{
 		SDL_WarpMouseInWindow(sdlWindow, x, y);

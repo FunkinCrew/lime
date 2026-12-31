@@ -96,7 +96,6 @@ namespace lime
 		void ContextFlip();
 		void ContextMakeCurrent();
 		void Focus();
-		void ReadPixels(ImageBuffer *buffer, Rectangle *rect);
 		void WarpMouse(int x, int y);
 	};
 
