@@ -822,10 +822,6 @@ namespace lime
 		applicationEvent.type = EXIT;
 		ApplicationEvent::Dispatch(&applicationEvent);
 
-#ifdef LIME_BGFX
-		BGFXBindings::Shutdown();
-#endif
-
 		SDL_Quit();
 
 		return 0;
