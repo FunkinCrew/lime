@@ -302,9 +302,13 @@ class NativeWindow
 		{
 			#if (!macro && lime_cffi)
 			var data:Dynamic = NativeCFFI.lime_window_get_display_mode(handle);
-			displayMode.width = data.width;
-			displayMode.height = data.height;
-			displayMode.refreshRate = data.refreshRate;
+
+			if (data != null)
+			{
+				displayMode.width = data.width;
+				displayMode.height = data.height;
+				displayMode.refreshRate = data.refreshRate;
+			}
 			#end
 		}
 
@@ -597,11 +601,9 @@ class NativeWindow
 			#if (!macro && lime_cffi)
 			NativeCFFI.lime_window_set_display_mode(handle, value);
 			#end
-
-			displayMode = value;
 		}
 
-		return displayMode;
+		return value;
 	}
 
 	public function setMouseLock(value:Bool):Bool
