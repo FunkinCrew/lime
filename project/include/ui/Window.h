@@ -52,7 +52,7 @@ namespace lime
 		SDL_GLContext context;
 #endif
 
-		Window(Application *application, int width, int height, int flags, const char *title);
+		Window(Application *application, int width, int height, int flags, value title);
 		~Window();
 
 		bool CreateRenderer();
@@ -85,7 +85,7 @@ namespace lime
 		bool GetTextInputEnabled();
 		void SetTextInputEnabled(bool enabled);
 		void SetTextInputRect(value rect);
-		void SetTitle(const char *title);
+		void SetTitle(value title);
 		void SetVisible(bool visible);
 		bool SetVSyncMode(int mode);
 		int GetX();

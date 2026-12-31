@@ -28,14 +28,14 @@ namespace lime
 		}
 	}
 
-	bool AnimationDecoder::Open(File *file, const char *type)
+	bool AnimationDecoder::Open(File *file, value type)
 	{
 		if (!file || !file->handle)
 		{
 			return false;
 		}
 
-		IMG_AnimationDecoder *decoder = IMG_CreateAnimationDecoder_IO((SDL_IOStream *)file->handle, false, type);
+		IMG_AnimationDecoder *decoder = IMG_CreateAnimationDecoder_IO((SDL_IOStream *)file->handle, false, val_string(type));
 
 		if (!decoder)
 		{

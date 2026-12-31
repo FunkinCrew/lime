@@ -146,9 +146,9 @@ namespace lime
 		SDL_PropertiesID props = SDL_CreateProperties();
 
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, val_string(defaultPath));
 		SDL_SetBooleanProperty(props, SDL_PROP_FILE_DIALOG_MANY_BOOLEAN, allowMultiple);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, val_string(title));
 
 		auto *dialogData = new FileDialogData;
 		dialogData->callback = val_is_null(callback) ? nullptr : new AutoGCRoot(callback);
@@ -168,9 +168,9 @@ namespace lime
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, (void *)dialogData->filters.data());
 		SDL_SetNumberProperty(props, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, static_cast<int>(dialogData->filters.size()));
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, val_string(defaultPath));
 		SDL_SetBooleanProperty(props, SDL_PROP_FILE_DIALOG_MANY_BOOLEAN, allowMultiple);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, val_string(title));
 
 		SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_OPENFILE, dialogFileCallbackThunk, dialogData, props);
 
@@ -189,8 +189,8 @@ namespace lime
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, (void *)dialogData->filters.data());
 		SDL_SetNumberProperty(props, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, static_cast<int>(dialogData->filters.size()));
 		SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, window ? window->sdlWindow : NULL);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, !val_is_null(defaultPath) ? val_string(defaultPath) : NULL);
-		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, !val_is_null(title) ? val_string(title) : NULL);
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, val_string(defaultPath));
+		SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, val_string(title));
 
 		SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_SAVEFILE, dialogFileCallbackThunk, dialogData, props);
 

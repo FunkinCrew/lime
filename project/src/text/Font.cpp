@@ -195,9 +195,11 @@ namespace lime
 		return alloc_null();
 	}
 
-	int Font::GetGlyphIndex(const char *character)
+	int Font::GetGlyphIndex(value character)
 	{
-		Uint32 charCode = SDL_StepUTF8(&character, NULL);
+		const char *text = val_string(character);
+
+		Uint32 charCode = SDL_StepUTF8(&text, NULL);
 
 		if (charCode == 0)
 		{
@@ -207,13 +209,15 @@ namespace lime
 		return FT_Get_Char_Index(face, charCode);
 	}
 
-	value Font::GetGlyphIndices(const char *characters)
+	value Font::GetGlyphIndices(value characters)
 	{
+		const char *text = val_string(characters);
+
 		value indices = alloc_array(0);
 
-		while (*characters != '\0')
+		while (*text != '\0')
 		{
-			Uint32 character = SDL_StepUTF8(&characters, NULL);
+			Uint32 character = SDL_StepUTF8(&text, NULL);
 
 			if (character == 0)
 				break;

@@ -15,7 +15,7 @@ namespace lime
 
 	static SystemCursor currentCursor = DEFAULT;
 
-	Window::Window(Application *application, int width, int height, int flags, const char *title)
+	Window::Window(Application *application, int width, int height, int flags, value title)
 	{
 #ifdef LIME_OPENGL
 		context = 0;
@@ -112,10 +112,7 @@ namespace lime
 
 		SDL_PropertiesID props = SDL_CreateProperties();
 
-		if (title && (*title))
-		{
-			SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title);
-		}
+		SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, val_string(title));
 
 		SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, width);
 		SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height);
@@ -134,7 +131,7 @@ namespace lime
 			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS, false);
 			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, 0);
 
-			sdlWindow = SDL_CreateWindow(title, width, height, sdlWindowFlags);
+			sdlWindow = SDL_CreateWindow(val_string(title), width, height, sdlWindowFlags);
 		}
 
 		if (!sdlWindow)
@@ -558,9 +555,9 @@ namespace lime
 		SDL_SetTextInputArea(sdlWindow, &bounds, 0);
 	}
 
-	void Window::SetTitle(const char *title)
+	void Window::SetTitle(value title)
 	{
-		SDL_SetWindowTitle(sdlWindow, title);
+		SDL_SetWindowTitle(sdlWindow, val_string(title));
 	}
 
 	void Window::SetVisible(bool visible)

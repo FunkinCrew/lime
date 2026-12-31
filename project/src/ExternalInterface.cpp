@@ -464,7 +464,7 @@ namespace lime
 		{
 			AnimationDecoder *decoder = new AnimationDecoder();
 
-			if (decoder->Open(file, val_string(type)))
+			if (decoder->Open(file, type))
 			{
 				return CFFIPointer(decoder, gc_animation_decoder);
 			}
@@ -487,7 +487,7 @@ namespace lime
 		{
 			AnimationDecoder *decoder = new AnimationDecoder();
 
-			if (decoder->Open(file, val_string(type)))
+			if (decoder->Open(file, type))
 			{
 				return CFFIPointer(decoder, gc_animation_decoder);
 			}
@@ -728,32 +728,32 @@ namespace lime
 
 	bool lime_system_show_toast(value message, int duration, int gravity, int xoffset, int yoffset)
 	{
-		return System::ShowToast(val_string(message), duration, gravity, xoffset, yoffset);
+		return System::ShowToast(message, duration, gravity, xoffset, yoffset);
 	}
 
 	bool lime_system_request_permission(value permission, value callback)
 	{
-		return System::RequestPermission(val_string(permission), callback);
+		return System::RequestPermission(permission, callback);
 	}
 
 	void lime_system_open_file(value path)
 	{
-		System::OpenFile(val_string(path));
+		System::OpenFile(path);
 	}
 
 	void lime_system_open_url(value url, value target)
 	{
-		System::OpenURL(val_string(url), val_string(target));
+		System::OpenURL(url, target);
 	}
 
 	value lime_system_get_hint(value key)
 	{
-		return System::GetHint(val_string(key));
+		return System::GetHint(key);
 	}
 
 	void lime_system_set_hint(value key, value hintValue)
 	{
-		System::SetHint(val_string(key), val_string(hintValue));
+		System::SetHint(key, hintValue);
 	}
 
 	value lime_system_get_preferred_locales()
@@ -763,7 +763,7 @@ namespace lime
 
 	value lime_system_get_directory(int type, value company, value title)
 	{
-		return System::GetDirectory((SystemDirectory)type, val_string(company), val_string(title));
+		return System::GetDirectory((SystemDirectory)type, company, title);
 	}
 
 	int lime_system_get_num_displays()
@@ -895,12 +895,12 @@ namespace lime
 
 	int lime_font_get_glyph_index(value font, value character)
 	{
-		return ((Font *)val_data(font))->GetGlyphIndex(val_string(character));
+		return ((Font *)val_data(font))->GetGlyphIndex(character);
 	}
 
 	value lime_font_get_glyph_indices(value font, value characters)
 	{
-		return ((Font *)val_data(font))->GetGlyphIndices(val_string(characters));
+		return ((Font *)val_data(font))->GetGlyphIndices(characters);
 	}
 
 	value lime_font_get_glyph_metrics(value font, int index)
@@ -1202,7 +1202,7 @@ namespace lime
 
 	value lime_window_create(value application, int width, int height, int flags, value title)
 	{
-		return CFFIPointer(new Window((Application *)val_data(application), width, height, flags, val_string(title)), gc_window);
+		return CFFIPointer(new Window((Application *)val_data(application), width, height, flags, title), gc_window);
 	}
 
 	void lime_window_set_always_on_top(value window, bool alwaysOnTop)
@@ -1352,7 +1352,7 @@ namespace lime
 
 	void lime_window_set_title(value window, value title)
 	{
-		((Window *)val_data(window))->SetTitle(val_string(title));
+		((Window *)val_data(window))->SetTitle(title);
 	}
 
 	void lime_window_set_visible(value window, bool visible)

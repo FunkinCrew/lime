@@ -54,8 +54,8 @@ namespace lime
 		int GetAscender();
 		int GetDescender();
 		value GetFamilyName();
-		int GetGlyphIndex(const char *character);
-		value GetGlyphIndices(const char *characters);
+		int GetGlyphIndex(value character);
+		value GetGlyphIndices(value characters);
 		value GetGlyphMetrics(int index);
 		value GetKerning(int leftIndex, int rightIndex);
 		int GetHeight();

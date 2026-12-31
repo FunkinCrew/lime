@@ -263,37 +263,37 @@ namespace lime
 		return allow;
 	}
 
-	bool System::ShowToast(const char *message, int duration, int gravity, int xoffset, int yoffset)
+	bool System::ShowToast(value message, int duration, int gravity, int xoffset, int yoffset)
 	{
 #ifdef ANDROID
-		return SDL_ShowAndroidToast(message, duration, gravity, xoffset, yoffset);
+		return SDL_ShowAndroidToast(val_string(message), duration, gravity, xoffset, yoffset);
 #else
 		return false;
 #endif
 	}
 
-	bool System::RequestPermission(const char *permission, value callback)
+	bool System::RequestPermission(value permission, value callback)
 	{
 #ifdef ANDROID
-		return SDL_RequestAndroidPermission(permission, requestAndroidPermissionCallback, new AutoGCRoot(callback));
+		return SDL_RequestAndroidPermission(val_string(permission), requestAndroidPermissionCallback, new AutoGCRoot(callback));
 #else
 		return false;
 #endif
 	}
 
-	void System::OpenFile(const char *path)
+	void System::OpenFile(value path)
 	{
-		SDL_OpenURL(path);
+		SDL_OpenURL(val_string(path));
 	}
 
-	void System::OpenURL(const char *url, const char *target)
+	void System::OpenURL(value url, value target)
 	{
-		SDL_OpenURL(url);
+		SDL_OpenURL(val_string(url));
 	}
 
-	value System::GetHint(const char *key)
+	value System::GetHint(value key)
 	{
-		std::string hintKey(key);
+		std::string hintKey(val_string(key));
 
 		if (hintKey.rfind("SDL_", 0) != 0)
 		{
@@ -310,16 +310,16 @@ namespace lime
 		return alloc_string(hint);
 	}
 
-	void System::SetHint(const char *key, const char *hintValue)
+	void System::SetHint(value key, value hintValue)
 	{
-		std::string hintKey(key);
+		std::string hintKey(val_string(key));
 
 		if (hintKey.rfind("SDL_", 0) != 0)
 		{
 			hintKey = "SDL_" + hintKey;
 		}
 
-		SDL_SetHint(hintKey.c_str(), hintValue);
+		SDL_SetHint(hintKey.c_str(), !val_is_null(hintValue) ? val_string(hintValue) : NULL);
 	}
 
 	value System::GetPreferredLocales()
@@ -351,7 +351,7 @@ namespace lime
 		return alloc_null();
 	}
 
-	value System::GetDirectory(SystemDirectory type, const char *company, const char *title)
+	value System::GetDirectory(SystemDirectory type, value company, value title)
 	{
 		switch (type)
 		{
@@ -369,7 +369,7 @@ namespace lime
 
 			case APPLICATION_STORAGE:
 			{
-				char *prefPath = SDL_GetPrefPath(company, title);
+				char *prefPath = SDL_GetPrefPath(val_string(company), val_string(title));
 
 				if (prefPath)
 				{
@@ -435,7 +435,7 @@ namespace lime
 
 			case CACHE:
 			{
-				char *cachePath = SDL_GetCachePath(company, title);
+				char *cachePath = SDL_GetCachePath(val_string(company), val_string(title));
 
 				if (cachePath)
 				{
