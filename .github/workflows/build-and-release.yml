@@ -95,6 +95,12 @@ jobs:
         with:
           name: Windows64-NDLL
           path: ndll/Windows64
+
+      - name: Download WindowsArm64-NDLL artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: WindowsArm64-NDLL
+          path: ndll/WindowsArm64
             
       - name: Download Windows-NDLL artifact
         uses: actions/download-artifact@v8

@@ -75,6 +75,10 @@ class RunScript
 				{
 					rebuildAliasExecutable('Windows64', 'HXCPP_M64', 'exe');
 				}
+				else if (architecture == ARM64)
+				{
+					rebuildAliasExecutable('WindowsArm64', 'HXCPP_ARM64', 'exe');
+				}
 				else if (architecture == X86)
 				{
 					rebuildAliasExecutable('Windows', 'HXCPP_M32', 'exe');
