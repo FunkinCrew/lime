@@ -2196,4 +2196,52 @@ class NativeCFFI
 	private static final lime_ma_log_level_to_string = CFFI.load("lime", "lime_ma_log_level_to_string", 1);
 	#end
 	#end
+	// HIDAPI bindings
+	#if (lime_cffi && !macro && lime_hidapi)
+	#if cpp
+	private static final lime_hid_init = Prime.load("lime", "lime_hid_init", "i");
+	private static final lime_hid_exit = Prime.load("lime", "lime_hid_exit", "i");
+	private static final lime_hid_ble_scan = Prime.load("lime", "lime_hid_ble_scan", "bv");
+	private static final lime_hid_device_change_count = Prime.load("lime", "lime_hid_device_change_count", "i");
+	private static final lime_hid_enumerate = Prime.load("lime", "lime_hid_enumerate", "iio");
+	private static final lime_hid_open = Prime.load("lime", "lime_hid_open", "iioo");
+	private static final lime_hid_open_path = Prime.load("lime", "lime_hid_open_path", "oo");
+	private static final lime_hid_write = Prime.load("lime", "lime_hid_write", "ooi");
+	private static final lime_hid_read_timeout = Prime.load("lime", "lime_hid_read_timeout", "ooii");
+	private static final lime_hid_read = Prime.load("lime", "lime_hid_read", "ooi");
+	private static final lime_hid_set_nonblocking = Prime.load("lime", "lime_hid_set_nonblocking", "oii");
+	private static final lime_hid_send_feature_report = Prime.load("lime", "lime_hid_send_feature_report", "ooi");
+	private static final lime_hid_get_feature_report = Prime.load("lime", "lime_hid_get_feature_report", "ooi");
+	private static final lime_hid_get_input_report = Prime.load("lime", "lime_hid_get_input_report", "ooi");
+	private static final lime_hid_close = Prime.load("lime", "lime_hid_close", "oi");
+	private static final lime_hid_get_manufacturer_string = Prime.load("lime", "lime_hid_get_manufacturer_string", "oo");
+	private static final lime_hid_get_product_string = Prime.load("lime", "lime_hid_get_product_string", "oo");
+	private static final lime_hid_get_serial_number_string = Prime.load("lime", "lime_hid_get_serial_number_string", "oo");
+	private static final lime_hid_get_indexed_string = Prime.load("lime", "lime_hid_get_indexed_string", "oio");
+	private static final lime_hid_get_device_info = Prime.load("lime", "lime_hid_get_device_info", "oo");
+	private static final lime_hid_get_report_descriptor = Prime.load("lime", "lime_hid_get_report_descriptor", "ooi");
+	#elseif neko
+	private static final lime_hid_init = CFFI.load("lime", "lime_hid_init", 0);
+	private static final lime_hid_exit = CFFI.load("lime", "lime_hid_exit", 0);
+	private static final lime_hid_ble_scan = CFFI.load("lime", "lime_hid_ble_scan", 1);
+	private static final lime_hid_device_change_count = CFFI.load("lime", "lime_hid_device_change_count", 0);
+	private static final lime_hid_enumerate = CFFI.load("lime", "lime_hid_enumerate", 2);
+	private static final lime_hid_open = CFFI.load("lime", "lime_hid_open", 3);
+	private static final lime_hid_open_path = CFFI.load("lime", "lime_hid_open_path", 1);
+	private static final lime_hid_write = CFFI.load("lime", "lime_hid_write", 2);
+	private static final lime_hid_read_timeout = CFFI.load("lime", "lime_hid_read_timeout", 3);
+	private static final lime_hid_read = CFFI.load("lime", "lime_hid_read", 2);
+	private static final lime_hid_set_nonblocking = CFFI.load("lime", "lime_hid_set_nonblocking", 2);
+	private static final lime_hid_send_feature_report = CFFI.load("lime", "lime_hid_send_feature_report", 2);
+	private static final lime_hid_get_feature_report = CFFI.load("lime", "lime_hid_get_feature_report", 2);
+	private static final lime_hid_get_input_report = CFFI.load("lime", "lime_hid_get_input_report", 2);
+	private static final lime_hid_close = CFFI.load("lime", "lime_hid_close", 1);
+	private static final lime_hid_get_manufacturer_string = CFFI.load("lime", "lime_hid_get_manufacturer_string", 1);
+	private static final lime_hid_get_product_string = CFFI.load("lime", "lime_hid_get_product_string", 1);
+	private static final lime_hid_get_serial_number_string = CFFI.load("lime", "lime_hid_get_serial_number_string", 1);
+	private static final lime_hid_get_indexed_string = CFFI.load("lime", "lime_hid_get_indexed_string", 2);
+	private static final lime_hid_get_device_info = CFFI.load("lime", "lime_hid_get_device_info", 1);
+	private static final lime_hid_get_report_descriptor = CFFI.load("lime", "lime_hid_get_report_descriptor", 2);
+	#end
+	#end
 }

@@ -28,6 +28,7 @@
 	<set name="LIME_PIXMAN" value="1" />
 	<set name="LIME_SDL" value="1" />
 	<set name="LIME_SDL_IMAGE" value="1" if="LIME_SDL" />
+	<set name="LIME_HIDAPI" value="1" if="LIME_SDL" />
 	<set name="LIME_ZLIB" value="1" />
 	<set name="LIME_BGFX" value="1" unless="LIME_OPENGL" />
 
@@ -186,6 +187,14 @@
 			<compilerflag value="-DLIME_LZMA" />
 
 			<file name="src/utils/compress/LZMA.cpp" />
+
+		</section>
+
+		<section if="LIME_HIDAPI">
+
+			<compilerflag value="-DLIME_HIDAPI" />
+
+			<file name="src/bindings/hidapi/HIDAPIBindings.cpp" />
 
 		</section>
 

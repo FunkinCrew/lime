@@ -20,6 +20,7 @@
 	<!-- <define name="lime-opengles" if="mobile" /> -->
 	<define name="lime-bgfx" if="native" unless="lime-opengl || lime-opengles" />
 	<define name="lime-webgl" if="html5" />
+	<define name="lime-hidapi" if="native" />
 
 	<haxedef name="no-compilation" />
 
