@@ -59,20 +59,10 @@ abstract MADecoder(MADataSource) from MADataSource to MADataSource
 	public function get_data_format():MADataFormat
 	{
 		#if (lime_cffi && lime_miniaudio && !macro)
-		var result:Dynamic = NativeCFFI.lime_ma_decoder_get_data_format(this);
-
-		if (result != null)
-		{
-			var dataFormat:MADataFormat = new MADataFormat();
-			dataFormat.format = result.format;
-			dataFormat.channels = result.channels;
-			dataFormat.sampleRate = result.sampleRate;
-			dataFormat.channelMap = result.sampleRate;
-			return dataFormat;
-		}
-		#end
-
+		return MADataFormat.fromDynamic(NativeCFFI.lime_ma_decoder_get_data_format(this));
+		#else
 		return null;
+		#end
 	}
 
 	public function get_cursor_in_pcm_frames():Int64

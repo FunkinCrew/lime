@@ -55,18 +55,10 @@ class Gamepad
 	public function getPowerInfo():PowerInfo
 	{
 		#if (lime_cffi && !macro)
-		var result:Dynamic = NativeCFFI.lime_gamepad_get_power_info(this.id);
-
-		if (result != null)
-		{
-			var powerInfo:PowerInfo = new PowerInfo();
-			powerInfo.percent = result.percent;
-			powerInfo.state = result.state;
-			return powerInfo;
-		}
-		#end
-
+		return PowerInfo.fromDynamic(NativeCFFI.lime_gamepad_get_power_info(this.id));
+		#else
 		return null;
+		#end
 	}
 
 	public function hasRumble():Bool

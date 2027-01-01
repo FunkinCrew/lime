@@ -50,22 +50,7 @@ class HID
 
 			for (info in devs)
 			{
-				final dev:HIDDeviceInfo = new HIDDeviceInfo();
-				dev.path = info.path;
-				dev.vendorId = info.vendorId;
-				dev.productId = info.productId;
-				dev.serialNumber = info.serialNumber;
-				dev.releaseNumber = info.releaseNumber;
-				dev.manufacturer = info.manufacturer;
-				dev.product = info.product;
-				dev.usagePage = info.usagePage;
-				dev.usage = info.usage;
-				dev.interfaceNumber = info.interfaceNumber;
-				dev.interfaceClass = info.interfaceClass;
-				dev.interfaceSubclass = info.interfaceSubclass;
-				dev.interfaceProtocol = info.interfaceProtocol;
-				dev.busType = info.busType;
-				result.push(dev);
+				result.push(HIDDeviceInfo.fromDynamic(info));
 			}
 
 			return result;

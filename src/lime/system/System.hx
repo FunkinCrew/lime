@@ -426,18 +426,10 @@ class System
 	public static function getPowerInfo():PowerInfo
 	{
 		#if (lime_cffi && !macro)
-		var result:Dynamic = NativeCFFI.lime_system_get_power_info();
-
-		if (result != null)
-		{
-			var powerInfo:PowerInfo = new PowerInfo();
-			powerInfo.percent = result.percent;
-			powerInfo.state = result.state;
-			return powerInfo;
-		}
-		#end
-
+		return PowerInfo.fromDynamic(NativeCFFI.lime_system_get_power_info());
+		#else
 		return null;
+		#end
 	}
 
 	#if (!lime_doc_gen || lime_cffi)

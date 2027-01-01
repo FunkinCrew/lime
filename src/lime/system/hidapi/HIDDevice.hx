@@ -138,30 +138,10 @@ abstract HIDDevice(CFFIPointer) from CFFIPointer to CFFIPointer
 	public function get_device_info():HIDDeviceInfo
 	{
 		#if (lime_cffi && !macro && lime_hidapi)
-		final info:Dynamic = NativeCFFI.lime_hid_get_device_info(this);
-
-		if (info != null)
-		{
-			final dev:HIDDeviceInfo = new HIDDeviceInfo();
-			dev.path = info.path;
-			dev.vendorId = info.vendorId;
-			dev.productId = info.productId;
-			dev.serialNumber = info.serialNumber;
-			dev.releaseNumber = info.releaseNumber;
-			dev.manufacturer = info.manufacturer;
-			dev.product = info.product;
-			dev.usagePage = info.usagePage;
-			dev.usage = info.usage;
-			dev.interfaceNumber = info.interfaceNumber;
-			dev.interfaceClass = info.interfaceClass;
-			dev.interfaceSubclass = info.interfaceSubclass;
-			dev.interfaceProtocol = info.interfaceProtocol;
-			dev.busType = info.busType;
-			return dev;
-		}
-		#end
-
+		return HIDDeviceInfo.fromDynamic(NativeCFFI.lime_hid_get_device_info(this));
+		#else
 		return null;
+		#end
 	}
 
 	public function get_report_descriptor(bytes:Bytes):Int
