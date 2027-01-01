@@ -26,7 +26,6 @@ import sys.io.Process;
 **/
 @:access(lime._internal.backend.native.NativeCFFI)
 @:access(lime.system.Display)
-@:access(lime.system.DisplayMode)
 #if (cpp && windows && !lime_disable_gpu_hint)
 @:cppFileCode('
 #if defined(HX_WINDOWS) && !defined(__MINGW32__)
@@ -322,10 +321,12 @@ class System
 
 			var supportedModes:Array<Dynamic> = NativeCFFI.lime_system_get_supported_display_modes(id);
 
-			for (mode in supportedModes)
+			if (supportedModes != null)
 			{
-				display.supportedModes.push(new DisplayMode(mode.width, mode.height, mode.refreshRate, mode.pixelDensity, mode.refreshRateNumerator,
-					mode.refreshRateDenominator));
+				for (mode in supportedModes)
+				{
+					display.supportedModes.push(DisplayMode.fromDynamic(mode));
+				}
 			}
 
 			if (display.supportedModes.length > 0)

@@ -2,6 +2,7 @@ package lime.system;
 
 import lime.math.Rectangle;
 
+@:access(lime.system.DisplayMode)
 class Display
 {
 	/** The id of the display. */

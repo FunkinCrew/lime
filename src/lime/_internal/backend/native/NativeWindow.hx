@@ -38,7 +38,6 @@ class NativeWindow
 
 	private var closing:Bool;
 	private var cursor:MouseCursor;
-	private var displayMode:DisplayMode;
 	private var frameRate:Float;
 	private var mouseLock:Bool;
 	private var parent:Window;
@@ -50,7 +49,6 @@ class NativeWindow
 		this.parent = parent;
 
 		cursor = DEFAULT;
-		displayMode = new DisplayMode();
 
 		var attributes = parent.__attributes;
 		var contextAttributes = Reflect.hasField(attributes, "context") ? attributes.context : {};
@@ -301,17 +299,11 @@ class NativeWindow
 		if (handle != null)
 		{
 			#if (!macro && lime_cffi)
-			var data:Dynamic = NativeCFFI.lime_window_get_display_mode(handle);
-
-			if (data != null)
-			{
-				displayMode = new DisplayMode(data.width, data.height, data.refreshRate, data.pixelDensity, data.refreshRateNumerator,
-					data.refreshRateDenominator);
-			}
+			return DisplayMode.fromDynamic(NativeCFFI.lime_window_get_display_mode(handle));
 			#end
 		}
 
-		return displayMode;
+		return null;
 	}
 
 	public function getFrameRate():Float

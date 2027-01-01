@@ -20,14 +20,23 @@ class DisplayMode
 	/** The precise refresh rate denominator. */
 	public var refreshRateDenominator(default, null):Int;
 
-	public function new(width:Int = 0, height:Int = 0, refreshRate:Float = 0, pixelDensity:Float = 1, refreshRateNumerator:Int = 0,
-			refreshRateDenominator:Int = 0):Void
+	@:noCompletion
+	private function new() {}
+
+	public static function fromDynamic(object:Dynamic):DisplayMode
 	{
-		this.width = width;
-		this.height = height;
-		this.pixelDensity = pixelDensity;
-		this.refreshRate = refreshRate;
-		this.refreshRateNumerator = refreshRateNumerator;
-		this.refreshRateDenominator = refreshRateDenominator;
+		if (object != null)
+		{
+			final result:DisplayMode = new DisplayMode();
+			result.width = object.width;
+			result.height = object.height;
+			result.pixelDensity = object.pixelDensity;
+			result.refreshRate = object.refreshRate;
+			result.refreshRateNumerator = object.refreshRateNumerator;
+			result.refreshRateDenominator = object.refreshRateDenominator;
+			return result;
+		}
+
+		return null;
 	}
 }
